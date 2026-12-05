@@ -1,0 +1,576 @@
+{
+  "authorship": {
+    "parts": [],
+    "places": []
+  },
+  "boundaries": [
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": ".github",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "casts",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "references",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "root",
+      "qualifyingSourceCommits": 1,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "scripts",
+      "qualifyingSourceCommits": 4,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": [
+          "scripts",
+          "test"
+        ]
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "src",
+      "qualifyingSourceCommits": 8,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "test",
+      "qualifyingSourceCommits": 6,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
+      "name": "workflows",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    }
+  ],
+  "churn": {
+    "definition": "commits is how many commits in the window touch the file, including merges and commits dropped from coupling. lines is added plus deleted in those commits.",
+    "files": [
+      {
+        "commits": 1,
+        "lines": 24,
+        "path": ".github/workflows/atlas.yml"
+      },
+      {
+        "commits": 8,
+        "lines": 16,
+        "path": ".gitignore"
+      },
+      {
+        "commits": 1,
+        "lines": 155,
+        "path": "BUILD_SPEC.md"
+      },
+      {
+        "commits": 1,
+        "lines": 41,
+        "path": "CHANGELOG.md"
+      },
+      {
+        "commits": 1,
+        "lines": 21,
+        "path": "LICENSE"
+      },
+      {
+        "commits": 7,
+        "lines": 459,
+        "path": "README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 11,
+        "path": "SECURITY.md"
+      },
+      {
+        "commits": 1,
+        "lines": 70,
+        "path": "atlas/README.md"
+      },
+      {
+        "commits": 1,
+        "lines": 30,
+        "path": "atlas/boundaries.yaml"
+      },
+      {
+        "commits": 1,
+        "lines": 143,
+        "path": "atlas/page.json"
+      },
+      {
+        "commits": 1,
+        "lines": 520,
+        "path": "atlas/statistics.json"
+      },
+      {
+        "commits": 1,
+        "lines": 2259,
+        "path": "atlas/structure.json"
+      },
+      {
+        "commits": 4,
+        "lines": 722,
+        "path": "casts/starter-fantasy.json"
+      },
+      {
+        "commits": 1,
+        "lines": 8,
+        "path": "casts/starter-fantasy.roster.json"
+      },
+      {
+        "commits": 4,
+        "lines": 130,
+        "path": "casts/starter-fantasy/ash-ghoul.json"
+      },
+      {
+        "commits": 3,
+        "lines": 114,
+        "path": "casts/starter-fantasy/brother-aldric.json"
+      },
+      {
+        "commits": 3,
+        "lines": 114,
+        "path": "casts/starter-fantasy/crypt-stalker.json"
+      },
+      {
+        "commits": 3,
+        "lines": 121,
+        "path": "casts/starter-fantasy/crypt-warden.json"
+      },
+      {
+        "commits": 3,
+        "lines": 126,
+        "path": "casts/starter-fantasy/pilgrim.json"
+      },
+      {
+        "commits": 3,
+        "lines": 115,
+        "path": "casts/starter-fantasy/sister-maren.json"
+      },
+      {
+        "commits": 6,
+        "lines": 7851,
+        "path": "package-lock.json"
+      },
+      {
+        "commits": 6,
+        "lines": 145,
+        "path": "package.json"
+      },
+      {
+        "commits": 2,
+        "lines": 0,
+        "path": "references/sfhd/goblin.png"
+      },
+      {
+        "commits": 2,
+        "lines": 0,
+        "path": "references/sfhd/knight.png"
+      },
+      {
+        "commits": 2,
+        "lines": 0,
+        "path": "references/sfhd/priest.png"
+      },
+      {
+        "commits": 2,
+        "lines": 0,
+        "path": "references/sfhd/sorcerer.png"
+      },
+      {
+        "commits": 2,
+        "lines": 0,
+        "path": "references/silhouette.png"
+      },
+      {
+        "commits": 1,
+        "lines": 63,
+        "path": "scripts/emit-graphs.mjs"
+      },
+      {
+        "commits": 2,
+        "lines": 84,
+        "path": "scripts/from-contracts.mjs"
+      },
+      {
+        "commits": 1,
+        "lines": 24,
+        "path": "scripts/gate-cast.sh"
+      },
+      {
+        "commits": 1,
+        "lines": 42,
+        "path": "scripts/gate-diag.mjs"
+      },
+      {
+        "commits": 2,
+        "lines": 122,
+        "path": "scripts/live-check.mjs"
+      },
+      {
+        "commits": 2,
+        "lines": 180,
+        "path": "scripts/make-silhouette.mjs"
+      },
+      {
+        "commits": 2,
+        "lines": 150,
+        "path": "scripts/siglip_lens.py"
+      },
+      {
+        "commits": 2,
+        "lines": 150,
+        "path": "scripts/smoke-local.mjs"
+      },
+      {
+        "commits": 2,
+        "lines": 538,
+        "path": "src/backends/cloud.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 354,
+        "path": "src/backends/file.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 434,
+        "path": "src/backends/local.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 146,
+        "path": "src/backends/types.ts"
+      },
+      {
+        "commits": 4,
+        "lines": 1204,
+        "path": "src/cli.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 574,
+        "path": "src/contracts.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 1008,
+        "path": "src/ensure.ts"
+      },
+      {
+        "commits": 3,
+        "lines": 354,
+        "path": "src/gate/accept.ts"
+      },
+      {
+        "commits": 5,
+        "lines": 617,
+        "path": "src/gate/lenses.ts"
+      },
+      {
+        "commits": 3,
+        "lines": 535,
+        "path": "src/gate/questions.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 102,
+        "path": "src/index.ts"
+      },
+      {
+        "commits": 3,
+        "lines": 452,
+        "path": "src/prompt/slots.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 258,
+        "path": "src/registry/registry.ts"
+      },
+      {
+        "commits": 3,
+        "lines": 304,
+        "path": "src/workflow/pin.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 268,
+        "path": "test/backends/cloud.test.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 286,
+        "path": "test/backends/fakeComfyServer.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 212,
+        "path": "test/backends/file.test.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 296,
+        "path": "test/backends/local.test.ts"
+      },
+      {
+        "commits": 3,
+        "lines": 282,
+        "path": "test/backends/pin.test.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 652,
+        "path": "test/cli/cli.test.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 708,
+        "path": "test/ensure/ensure.test.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 484,
+        "path": "test/ensure/fakes.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 0,
+        "path": "test/fixtures/candidate-a.png"
+      },
+      {
+        "commits": 2,
+        "lines": 0,
+        "path": "test/fixtures/candidate-b.png"
+      },
+      {
+        "commits": 2,
+        "lines": 0,
+        "path": "test/fixtures/candidate-c.png"
+      },
+      {
+        "commits": 2,
+        "lines": 0,
+        "path": "test/fixtures/canonical.png"
+      },
+      {
+        "commits": 2,
+        "lines": 0,
+        "path": "test/fixtures/reslot-fill-1.png"
+      },
+      {
+        "commits": 2,
+        "lines": 0,
+        "path": "test/fixtures/reslot-fill-2.png"
+      },
+      {
+        "commits": 2,
+        "lines": 0,
+        "path": "test/fixtures/reslot-pass.png"
+      },
+      {
+        "commits": 2,
+        "lines": 0,
+        "path": "test/fixtures/silhouette.png"
+      },
+      {
+        "commits": 2,
+        "lines": 0,
+        "path": "test/fixtures/variant-wounded.png"
+      },
+      {
+        "commits": 3,
+        "lines": 397,
+        "path": "test/gate/accept.test.ts"
+      },
+      {
+        "commits": 5,
+        "lines": 386,
+        "path": "test/gate/lenses.test.ts"
+      },
+      {
+        "commits": 3,
+        "lines": 239,
+        "path": "test/gate/questions.test.ts"
+      },
+      {
+        "commits": 3,
+        "lines": 351,
+        "path": "test/prompt/slots.test.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 288,
+        "path": "test/registry/registry.test.ts"
+      },
+      {
+        "commits": 4,
+        "lines": 64,
+        "path": "tsconfig.json"
+      },
+      {
+        "commits": 4,
+        "lines": 32,
+        "path": "vitest.config.ts"
+      },
+      {
+        "commits": 2,
+        "lines": 272,
+        "path": "workflows/qwen-edit.variant.json"
+      },
+      {
+        "commits": 3,
+        "lines": 210,
+        "path": "workflows/qwen-sfhd.portrait.json"
+      }
+    ]
+  },
+  "confidence": {
+    "level": "low",
+    "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
+  },
+  "generatedAt": "2026-12-05T18:33:04.523Z",
+  "generatedFrom": {
+    "commit": "30c8b9c758bcbc55607a09bf759d63bef4f27be7"
+  },
+  "packageImports": {
+    "filesWithLeftOutImports": 0,
+    "importSitesNotPackageNames": 0,
+    "importSitesPackageInternal": 0,
+    "importSitesResolvedInRepository": 0,
+    "namesLeftOut": {},
+    "namesLeftOutOmitted": 0
+  },
+  "pairs": [],
+  "parameters": {
+    "appliedChangesetLimit": 18.75,
+    "changeset": 50,
+    "changesetFraction": 0.25,
+    "cohesionDrop": 0.2,
+    "couplingPopulation": "source",
+    "fallenShared": 3,
+    "floor": "fallen",
+    "floorHeld": false,
+    "floorTrigger": "both",
+    "headDate": "2026-12-05T13:32:35-05:00",
+    "inScopeFiles": 75,
+    "pinnedStart": null,
+    "priorFloor": "fallen",
+    "qualifyingCommits": 22,
+    "qualifyingMinimum": 30,
+    "revisions": 5,
+    "shared": 10,
+    "sharedFloorUsed": 3,
+    "since": "2026-06-08T18:32:35.000Z",
+    "sourceExtensions": [
+      ".js",
+      ".mjs",
+      ".cjs",
+      ".jsx",
+      ".ts",
+      ".tsx",
+      ".mts",
+      ".cts",
+      ".py",
+      ".rs",
+      ".gd"
+    ],
+    "sourceFileReach": 20,
+    "sourceFileRise": 25,
+    "sourceFilesReachingStrongFloor": 0,
+    "strength": 0.5,
+    "windowDays": 180
+  },
+  "strengthDefinition": "strength is the shared qualifying commits divided by either. either is the number of qualifying commits that touch either file."
+}
