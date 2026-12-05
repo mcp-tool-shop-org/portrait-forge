@@ -1,0 +1,202 @@
+{
+  "authored": [
+    ".github/",
+    "casts/",
+    "root",
+    "workflows/"
+  ],
+  "breaks": [
+    {
+      "doors": 1,
+      "importedBy": [
+        "scripts"
+      ],
+      "importedByTests": [
+        "test"
+      ],
+      "kind": "part",
+      "name": "src",
+      "partLabel": "src"
+    }
+  ],
+  "changes": {
+    "fileCounts": {
+      "added": 3,
+      "assigned": 0,
+      "changed": 0,
+      "moved": 0,
+      "parts": 2,
+      "removed": 0,
+      "unassigned": 0
+    },
+    "items": [
+      {
+        "kind": "door",
+        "sentence": "Atlas (.github/workflows/atlas.yml) is a new door. It starts on a pull request to main except when only **/*.md changes; on a push to main except when only **/*.md changes; or by hand. It runs no file this map can see.",
+        "subjects": [
+          ".github/workflows/atlas.yml"
+        ]
+      },
+      {
+        "kind": "part",
+        "sentence": ".github is a new part, drawn from `.github/**`.",
+        "subjects": [
+          ".github"
+        ]
+      },
+      {
+        "kind": "counts",
+        "sentence": "3 files added, across 2 parts.",
+        "subjects": []
+      }
+    ],
+    "since": {
+      "commit": "c7ee42d03d745b88a13a7bc60f199b23839ad341",
+      "generatedAt": "2026-12-05T18:32:07.081Z"
+    },
+    "unchanged": false
+  },
+  "changesTogether": [],
+  "changesTogetherNote": [
+    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
+  ],
+  "changesTogetherWithTests": 0,
+  "commit": "30c8b9c758bcbc55607a09bf759d63bef4f27be7",
+  "defaultBranch": "main",
+  "derived": "8 parts, mostly TypeScript (28 files), JavaScript (6), Python (1) and shell (1). Work enters through 2 doors; the busiest is portrait-forge, which reaches 1 part. portrait-forge is a command of a private package (nothing ships it).",
+  "doors": [
+    {
+      "builtFrom": "the repository root",
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": "package.json",
+      "id": "package.json#portrait-forge",
+      "kind": "command",
+      "landings": [],
+      "name": "portrait-forge",
+      "privatePackage": true,
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 13
+        }
+      ],
+      "runs": [
+        "src/cli.ts"
+      ],
+      "runsCount": 1,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [],
+      "unshipped": true
+    },
+    {
+      "checks": [],
+      "checksCount": 0,
+      "checksMore": 0,
+      "file": ".github/workflows/atlas.yml",
+      "id": ".github/workflows/atlas.yml",
+      "landings": [],
+      "name": "Atlas",
+      "pushes": false,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
+      "runsMore": 0,
+      "sends": [],
+      "stages": [],
+      "triggers": [
+        "on a pull request to main except when only **/*.md changes",
+        "on a push to main except when only **/*.md changes",
+        "or by hand"
+      ]
+    }
+  ],
+  "duplicates": [],
+  "duplicatesLead": null,
+  "duplicatesNote": [],
+  "edges": [],
+  "engine": "1.28.0",
+  "generated": [
+    {
+      "place": "references/silhouette.png",
+      "writers": [
+        "scripts/make-silhouette.mjs"
+      ]
+    }
+  ],
+  "generatedAt": "2026-12-05T18:33:04.523Z",
+  "limits": [
+    "1 write and 1 read use paths built at run time and are not named here.",
+    "20 writes and 20 reads go to a path their caller passes, not to this repository.",
+    "2 writes go to the directory the command is run in (_smoke/) or a path their caller passes, not to this repository.",
+    "1 command is built at run time and not followed.",
+    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
+  ],
+  "mainDoor": "package.json#portrait-forge",
+  "partLabels": {
+    ".github": ".github",
+    "casts": "casts",
+    "references": "references",
+    "root": "the repository root",
+    "scripts": "scripts",
+    "src": "src",
+    "test": "test",
+    "workflows": "workflows"
+  },
+  "parts": 8,
+  "readers": [],
+  "repo": "mcp-tool-shop-org/portrait-forge",
+  "sequences": [
+    {
+      "entry": "main",
+      "file": "src/cli.ts",
+      "inner": [],
+      "part": "src",
+      "partLabel": "src",
+      "phrase": "`main`",
+      "steps": [
+        {
+          "count": 4,
+          "name": null,
+          "part": "src",
+          "partLabel": "src",
+          "phrase": "`ensure.ts`"
+        }
+      ]
+    }
+  ],
+  "startDoor": "package.json#portrait-forge",
+  "startHere": [
+    "src/cli.ts",
+    "src/ensure.ts",
+    "src/contracts.ts"
+  ],
+  "summary": null,
+  "summaryFrom": null,
+  "testFiles": 22,
+  "testedBy": {
+    "scripts": 0,
+    "src": 12
+  },
+  "testedCodeParts": 2,
+  "unnamedWrites": 1,
+  "unread": [],
+  "unreadFiles": 0,
+  "unreadNote": [],
+  "untested": [
+    {
+      "part": "scripts",
+      "partLabel": "scripts",
+      "testedBy": 0
+    }
+  ],
+  "untestedNote": [
+    "11 test files run in no workflow: test/backends/cloud.test.ts, test/backends/file.test.ts, test/backends/local.test.ts and 8 more."
+  ],
+  "written": 1
+}
