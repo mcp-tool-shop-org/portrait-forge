@@ -48,20 +48,39 @@ export function workflowSha256(raw: string): string {
  * submitted silently.
  */
 export function fillSlots(raw: string, slots: WorkflowSlots): Record<string, unknown> {
-  const filled = raw.replace(SLOT_TOKEN, (_match, key: string) => {
-    if (!(key in slots)) {
-      throw new Error(`portrait-forge: missing slot value for {{${key}}}`);
-    }
-    const value = slots[key];
-    return typeof value === 'number' || typeof value === 'bigint' ? String(value) : JSON.stringify(value);
-  });
-  const leftover = filled.match(UNFILLED_TOKEN);
+  // Check for unquoted/malformed slot tokens in the template structure before
+  // substituting user values so legitimate prompt strings containing `{{...}}`
+  // do not trigger a false-positive unfilled-slot error.
+  const leftover = raw.replace(SLOT_TOKEN, '""').match(UNFILLED_TOKEN);
   if (leftover) {
     throw new Error(`portrait-forge: unfilled slot remains: ${leftover[0]}`);
   }
-  const parsed = JSON.parse(filled) as Record<string, unknown>;
-  delete parsed._meta;
-  return parsed;
+  const filled = raw.replace(SLOT_TOKEN, (_match, key: string) => {
+    if (!Object.hasOwn(slots, key)) {
+      throw new Error(`portrait-forge: missing slot value for {{${key}}}`);
+    }
+    const value = slots[key];
+    if (typeof value === 'number') {
+      if (!Number.isFinite(value)) {
+        throw new Error(`portrait-forge: non-finite number for slot {{${key}}}`);
+      }
+      return String(value);
+    }
+    if (typeof value === 'bigint') {
+      return String(value);
+    }
+    if (typeof value === 'string') {
+      return JSON.stringify(value);
+    }
+    throw new Error(`portrait-forge: invalid slot value for {{${key}}}`);
+  });
+  const parsed = JSON.parse(filled) as unknown;
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error('portrait-forge: workflow must parse to a JSON object');
+  }
+  const graph = parsed as Record<string, unknown>;
+  delete graph._meta;
+  return graph;
 }
 
 /** Load a workflow file, hash it, and fill its slots in one call. */

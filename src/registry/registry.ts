@@ -6,7 +6,7 @@
 // that the orchestrator (Builder C's src/ensure.ts) calls -- this module
 // does not itself drive a backend or the gate.
 import { promises as fs } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export interface LoraRef {
@@ -55,17 +55,41 @@ export interface RegistryPaths {
   variantPath(kind: string): string;
 }
 
+function assertSafeSegment(parentDir: string, segment: string, label: string): string {
+  if (
+    typeof segment !== 'string' ||
+    segment.trim().length === 0 ||
+    segment === '.' ||
+    segment === '..' ||
+    /[/\\:\0]/.test(segment)
+  ) {
+    throw new Error(`portrait-forge: invalid ${label}: ${JSON.stringify(segment)}`);
+  }
+  const parentResolved = resolve(parentDir);
+  const childResolved = resolve(parentResolved, segment);
+  if (!childResolved.startsWith(parentResolved + sep)) {
+    throw new Error(`portrait-forge: ${label} escapes registry root: ${JSON.stringify(segment)}`);
+  }
+  return segment;
+}
+
 /** design law §5: `<root>/<packId>/<entityId>/canonical.png`,
  * `variants/<kind>.png`, `manifest.json`. */
 export function registryPaths(root: string, packId: string, entityId: string): RegistryPaths {
-  const entityDir = join(root, packId, entityId);
+  const safePack = assertSafeSegment(root, packId, 'packId');
+  const packDir = join(root, safePack);
+  const safeEntity = assertSafeSegment(packDir, entityId, 'entityId');
+  const entityDir = join(packDir, safeEntity);
   const variantsDir = join(entityDir, 'variants');
   return {
     entityDir,
     canonicalPath: join(entityDir, 'canonical.png'),
     variantsDir,
     manifestPath: join(entityDir, 'manifest.json'),
-    variantPath: (kind: string) => join(variantsDir, `${kind}.png`),
+    variantPath: (kind: string) => {
+      const safeKind = assertSafeSegment(variantsDir, kind, 'variant kind');
+      return join(variantsDir, `${safeKind}.png`);
+    },
   };
 }
 

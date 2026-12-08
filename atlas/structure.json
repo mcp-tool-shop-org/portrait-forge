@@ -9,8 +9,20 @@
       "externals": 0,
       "files": [
         {
-          "hash": "010dd12e5530ddffdbd8c129a75af236dc1fa0ab97991078414b8ac90b0ecb9d",
+          "hash": "19bc18f0ba57171cb5937d56d08c2424ba64752c935bc14072bebdcbc48d629f",
+          "path": ".github/dependabot.yml"
+        },
+        {
+          "hash": "62661abb3536f63e7dd4229012642ec6d843da36fbd8c163c17926d8040a8812",
           "path": ".github/workflows/atlas.yml"
+        },
+        {
+          "hash": "fdcfa3c0f21b0253935637eed0cd0e0c393003608ce12a61c6920026b5a8571f",
+          "path": ".github/workflows/ci.yml"
+        },
+        {
+          "hash": "149d6090b61c38d7e738fd6c95c0f061eced229b0c34c7ed3a990082b3e17ef3",
+          "path": ".github/workflows/scorecard.yml"
         }
       ],
       "globs": [
@@ -134,23 +146,27 @@
           "path": "CHANGELOG.md"
         },
         {
+          "hash": "be02625328c2f43e8746d5d0cbb05895fc88e929b28e0b7e87d9a1581be46c80",
+          "path": "CONTRIBUTING.md"
+        },
+        {
           "hash": "367e5141e4f5884e5791c4021f33a9faa958840a5decf44e1b273a87aad1c459",
           "path": "LICENSE"
         },
         {
-          "hash": "41c3f3ffb464adacbfc59b3b425bec538ea2949314efe6dab89d62e86908afba",
+          "hash": "ebaafcdbd458b55c41854a383406657aea0c00f4cb81066e0443aba2c8e0da81",
           "path": "README.md"
         },
         {
-          "hash": "b1b1183ad5ecc9a045e61386f068fa6c4ab19cb5ef428cc3872b5b6d590ddce5",
+          "hash": "fb6bc9b4cdcbea90ee050043bddcd59b4050c3d4bdcda8837673e9b1b1629138",
           "path": "SECURITY.md"
         },
         {
-          "hash": "29cd819c07234fe739d506116a3ba7eb6bf04b303ea012fc479cebe4f7694b17",
+          "hash": "f86ad1376c91e412b5c95464c5de23d8a52d1182c460066ab493c2ececebf8e8",
           "path": "package-lock.json"
         },
         {
-          "hash": "f0b3be304509b8b3b76ec578df1244a53254511c68c745f79d91460abef6c827",
+          "hash": "57e7e7709ed45b5ddfd80f3a644e6bbafeacd5f399d9d107fd14230841f081bb",
           "path": "package.json"
         },
         {
@@ -189,7 +205,8 @@
       "name": "root",
       "origin": "authored",
       "role": "config",
-      "testedBy": 0,
+      "testedBy": 1,
+      "testedByScript": true,
       "unresolvedSites": 0
     },
     {
@@ -413,10 +430,15 @@
             {
               "in": "run",
               "kind": "throw",
-              "line": 249
+              "line": 245
+            },
+            {
+              "in": "run",
+              "kind": "throw",
+              "line": 257
             }
           ],
-          "hash": "4cf10f04a23618cbe558951e5b0cc59300ac7a865d6ad20cbbbffa00406e7d9e",
+          "hash": "1424672a2957da47bd99343343f413ef81d971248bade5df8a50cead19ad1e3a",
           "importsFiles": [
             "src/backends/types.ts"
           ],
@@ -447,15 +469,20 @@
             {
               "in": "run",
               "kind": "throw",
-              "line": 157
+              "line": 133
             },
             {
               "in": "run",
               "kind": "throw",
               "line": 164
+            },
+            {
+              "in": "run",
+              "kind": "throw",
+              "line": 171
             }
           ],
-          "hash": "38dbe1ae3a6a329e96ecf8a8bcf59f2a4a37683f5af386b9257923a86f9b9552",
+          "hash": "4903abfb6ed107db1db4438f8d4a759932dc26dcef9385d5685daaf6a1c64fc2",
           "importsFiles": [
             "src/backends/types.ts"
           ],
@@ -527,9 +554,14 @@
               "in": "run",
               "kind": "throw",
               "line": 202
+            },
+            {
+              "in": "run",
+              "kind": "throw",
+              "line": 211
             }
           ],
-          "hash": "197a3876f34a8928f10332b92f898be2c1e90a0ad51351025f36cca76e5abfd0",
+          "hash": "bbe7aff882c9c4af21174861ba39c8e12e8b76fb09ad40c2ef49ef09e25bd05b",
           "importsFiles": [
             "src/backends/types.ts"
           ],
@@ -568,37 +600,17 @@
             {
               "in": "readEntity",
               "kind": "catch",
-              "line": 96
+              "line": 97
             },
             {
               "in": "readEntity",
               "kind": "throw",
-              "line": 97
+              "line": 98
             },
             {
-              "in": "readEntities",
+              "in": "readEntity",
               "kind": "throw",
-              "line": 105
-            },
-            {
-              "in": "readEntities",
-              "kind": "catch",
-              "line": 109
-            },
-            {
-              "in": "readEntities",
-              "kind": "throw",
-              "line": 110
-            },
-            {
-              "in": "readEntities",
-              "kind": "catch",
-              "line": 118
-            },
-            {
-              "in": "readEntities",
-              "kind": "throw",
-              "line": 119
+              "line": 112
             },
             {
               "in": "readEntities",
@@ -606,62 +618,102 @@
               "line": 125
             },
             {
+              "in": "readEntities",
+              "kind": "catch",
+              "line": 129
+            },
+            {
+              "in": "readEntities",
+              "kind": "throw",
+              "line": 130
+            },
+            {
+              "in": "readEntities",
+              "kind": "catch",
+              "line": 138
+            },
+            {
+              "in": "readEntities",
+              "kind": "throw",
+              "line": 139
+            },
+            {
+              "in": "readEntities",
+              "kind": "throw",
+              "line": 145
+            },
+            {
+              "in": "readEntities",
+              "kind": "throw",
+              "line": 158
+            },
+            {
               "in": "listPlates",
               "kind": "catch",
-              "line": 224
+              "line": 264
             },
             {
               "in": "loraSha256",
               "kind": "catch",
-              "line": 234
+              "line": 274
             },
             {
               "in": "checkBackend",
               "kind": "catch",
-              "line": 420
+              "line": 460
             },
             {
-              "in": "cmdEnsure",
-              "kind": "throw",
-              "line": 441
-            },
-            {
-              "in": "cmdVariant",
-              "kind": "throw",
-              "line": 462
-            },
-            {
-              "in": "cmdVariant",
-              "kind": "throw",
-              "line": 464
-            },
-            {
-              "in": "cmdCheck",
+              "in": "parsePositiveIntFlag",
               "kind": "throw",
               "line": 482
             },
             {
-              "in": "cmdCast",
+              "in": "parseWaitMsFlag",
+              "kind": "throw",
+              "line": 491
+            },
+            {
+              "in": "cmdEnsure",
               "kind": "throw",
               "line": 499
             },
             {
+              "in": "cmdVariant",
+              "kind": "throw",
+              "line": 519
+            },
+            {
+              "in": "cmdVariant",
+              "kind": "throw",
+              "line": 521
+            },
+            {
+              "in": "cmdCheck",
+              "kind": "throw",
+              "line": 538
+            },
+            {
+              "in": "cmdCast",
+              "kind": "throw",
+              "line": 555
+            },
+            {
               "in": "cmdAccept",
               "kind": "throw",
-              "line": 517
+              "line": 573
             },
             {
               "in": "main",
               "kind": "catch",
-              "line": 541
+              "line": 597
             },
             {
               "in": "main",
               "kind": "catch",
-              "line": 559
+              "line": 615
             }
           ],
-          "hash": "8fbd7f3c3876551f2984faba62b66c1be61660a942a1cea87a51f29b845c5019",
+          "hash": "77538d7dd942d1886fe7d8924287052714c3e78f37d1603c5140ddc935712e65",
           "importsFiles": [
             "src/backends/cloud.ts",
             "src/backends/file.ts",
@@ -681,17 +733,17 @@
             {
               "calls": [
                 {
-                  "line": 448,
+                  "line": 505,
                   "name": "makeBackend",
                   "target": null
                 },
                 {
-                  "line": 449,
+                  "line": 506,
                   "name": "buildEnsureDeps",
                   "target": null
                 },
                 {
-                  "line": 451,
+                  "line": 508,
                   "name": "ensurePortrait",
                   "target": {
                     "file": "src/ensure.ts"
@@ -706,17 +758,17 @@
             {
               "calls": [
                 {
-                  "line": 470,
+                  "line": 526,
                   "name": "makeBackend",
                   "target": null
                 },
                 {
-                  "line": 471,
+                  "line": 527,
                   "name": "buildEnsureDeps",
                   "target": null
                 },
                 {
-                  "line": 473,
+                  "line": 529,
                   "name": "ensureVariant",
                   "target": {
                     "file": "src/ensure.ts"
@@ -731,12 +783,12 @@
             {
               "calls": [
                 {
-                  "line": 484,
+                  "line": 540,
                   "name": "checkBackend",
                   "target": null
                 },
                 {
-                  "line": 488,
+                  "line": 544,
                   "name": "checkLenses",
                   "target": null
                 }
@@ -749,17 +801,17 @@
             {
               "calls": [
                 {
-                  "line": 502,
+                  "line": 558,
                   "name": "makeBackend",
                   "target": null
                 },
                 {
-                  "line": 503,
+                  "line": 559,
                   "name": "buildEnsureDeps",
                   "target": null
                 },
                 {
-                  "line": 507,
+                  "line": 563,
                   "name": "ensurePortrait",
                   "target": {
                     "file": "src/ensure.ts"
@@ -774,12 +826,12 @@
             {
               "calls": [
                 {
-                  "line": 520,
+                  "line": 576,
                   "name": "buildEnsureDeps",
                   "target": null
                 },
                 {
-                  "line": 522,
+                  "line": 578,
                   "name": "acceptCandidates",
                   "target": {
                     "file": "src/ensure.ts"
@@ -794,13 +846,13 @@
             {
               "calls": [
                 {
-                  "line": 448,
+                  "line": 505,
                   "name": "makeBackend",
                   "target": null,
                   "via": "cmdEnsure"
                 },
                 {
-                  "line": 449,
+                  "line": 506,
                   "name": "buildEnsureDeps",
                   "target": null,
                   "via": "cmdEnsure"
@@ -848,7 +900,7 @@
                       "target": null
                     }
                   ],
-                  "line": 451,
+                  "line": 508,
                   "name": "ensurePortrait",
                   "target": {
                     "file": "src/ensure.ts"
@@ -856,13 +908,13 @@
                   "via": "cmdEnsure"
                 },
                 {
-                  "line": 470,
+                  "line": 526,
                   "name": "makeBackend",
                   "target": null,
                   "via": "cmdVariant"
                 },
                 {
-                  "line": 471,
+                  "line": 527,
                   "name": "buildEnsureDeps",
                   "target": null,
                   "via": "cmdVariant"
@@ -890,7 +942,7 @@
                       "target": null
                     }
                   ],
-                  "line": 473,
+                  "line": 529,
                   "name": "ensureVariant",
                   "target": {
                     "file": "src/ensure.ts"
@@ -898,25 +950,25 @@
                   "via": "cmdVariant"
                 },
                 {
-                  "line": 484,
+                  "line": 540,
                   "name": "checkBackend",
                   "target": null,
                   "via": "cmdCheck"
                 },
                 {
-                  "line": 488,
+                  "line": 544,
                   "name": "checkLenses",
                   "target": null,
                   "via": "cmdCheck"
                 },
                 {
-                  "line": 502,
+                  "line": 558,
                   "name": "makeBackend",
                   "target": null,
                   "via": "cmdCast"
                 },
                 {
-                  "line": 503,
+                  "line": 559,
                   "name": "buildEnsureDeps",
                   "target": null,
                   "via": "cmdCast"
@@ -964,7 +1016,7 @@
                       "target": null
                     }
                   ],
-                  "line": 507,
+                  "line": 563,
                   "name": "ensurePortrait",
                   "target": {
                     "file": "src/ensure.ts"
@@ -972,7 +1024,7 @@
                   "via": "cmdCast"
                 },
                 {
-                  "line": 520,
+                  "line": 576,
                   "name": "buildEnsureDeps",
                   "target": null,
                   "via": "cmdAccept"
@@ -1010,7 +1062,7 @@
                       "target": null
                     }
                   ],
-                  "line": 522,
+                  "line": 578,
                   "name": "acceptCandidates",
                   "target": {
                     "file": "src/ensure.ts"
@@ -1294,15 +1346,15 @@
             {
               "in": "rankCandidates",
               "kind": "throw",
-              "line": 115
+              "line": 116
             },
             {
               "in": "styleGate",
               "kind": "throw",
-              "line": 165
+              "line": 166
             }
           ],
-          "hash": "c3fcbe6bd4f73094f11b2120ab2f05ea89f1dabe747246ac6168d30f6f1ce80c",
+          "hash": "3ea9bd8820eb27c1bb0149adb8959f7bec652c5608afd93bc33ae391fa7c3db9",
           "importOrder": [
             "src/gate/questions.ts",
             "src/gate/lenses.ts"
@@ -1328,10 +1380,10 @@
             {
               "in": "chatJson",
               "kind": "throw",
-              "line": 265
+              "line": 271
             }
           ],
-          "hash": "c3cc680eaeb241e7ac34e6431b0b889abe148e9bd907c1a940a7a0db9faba26f",
+          "hash": "018e2954819bcd7c121a686910b6612a7780c351bb7858693ae8cebf73db0d11",
           "importsFiles": [
             "src/gate/questions.ts"
           ],
@@ -1345,10 +1397,10 @@
             {
               "in": "buildQuestions",
               "kind": "throw",
-              "line": 247
+              "line": 260
             }
           ],
-          "hash": "5afda1fd0b7f09d95ba24a91308abe63f6e48905c0984447ffd56058e6e35242",
+          "hash": "aba3d25a4b3bd763f6a046603ea0952587a9edd482ebefb6f8488c1239f298cd",
           "importsFiles": [
             "src/prompt/slots.ts"
           ],
@@ -1375,7 +1427,7 @@
             "deriveSeed",
             "descriptionHash"
           ],
-          "hash": "ee41da2753030334a1ffba5787f1bc387adda3bd85e3d050eef4c0103aa0f7d9",
+          "hash": "19067b4d2be6fb0a8fe817d60bef3278452d52cde46dd29975c807293116edf7",
           "path": "src/prompt/slots.ts"
         },
         {
@@ -1390,17 +1442,27 @@
           ],
           "failurePaths": [
             {
+              "in": "assertSafeSegment",
+              "kind": "throw",
+              "line": 66
+            },
+            {
+              "in": "assertSafeSegment",
+              "kind": "throw",
+              "line": 71
+            },
+            {
               "in": "readManifest",
               "kind": "catch",
-              "line": 78
+              "line": 102
             },
             {
               "in": "readManifest",
               "kind": "throw",
-              "line": 80
+              "line": 104
             }
           ],
-          "hash": "ae65f05814c065769343013e173bce5803cf876bd1615fc730561f39d56acfdb",
+          "hash": "e996fefd8bceea9c8ea0fa881cc190d0ef58a7364b4a2b9602af19532cdf27d8",
           "path": "src/registry/registry.ts"
         },
         {
@@ -1415,15 +1477,30 @@
             {
               "in": "fillSlots",
               "kind": "throw",
-              "line": 53
+              "line": 56
             },
             {
               "in": "fillSlots",
               "kind": "throw",
               "line": 60
+            },
+            {
+              "in": "fillSlots",
+              "kind": "throw",
+              "line": 65
+            },
+            {
+              "in": "fillSlots",
+              "kind": "throw",
+              "line": 75
+            },
+            {
+              "in": "fillSlots",
+              "kind": "throw",
+              "line": 79
             }
           ],
-          "hash": "f8f165018772347bf0ab2c12f2426898f5cca16c2ba1a9b775e381a45420e623",
+          "hash": "3b569642d7b5fbb3c745194d403f31d621e338291dd26090c5f68527bd628d9d",
           "path": "src/workflow/pin.ts"
         }
       ],
@@ -1453,7 +1530,10 @@
       "outsideReads": 14,
       "outsideWrites": 17,
       "role": "code",
-      "testedBy": 12,
+      "testRunners": [
+        "vitest"
+      ],
+      "testedBy": 13,
       "unresolvedSites": 0
     },
     {
@@ -1773,6 +1853,78 @@
           "path": "test/fixtures/variant-wounded.png"
         },
         {
+          "hash": "d9e4d3e2a790467490460421a889a99d454ed37028c4627c56fa95427382b0f9",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 4,
+              "names": [
+                {
+                  "name": "*"
+                }
+              ],
+              "purl": "pkg:npm/fast-check",
+              "specifier": "fast-check",
+              "typeOnly": false
+            },
+            {
+              "form": "import",
+              "line": 5,
+              "names": [
+                {
+                  "name": "describe"
+                },
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importOrder": [
+            "src/prompt/slots.ts",
+            "src/gate/questions.ts",
+            "src/workflow/pin.ts",
+            "src/registry/registry.ts",
+            "src/gate/accept.ts",
+            "src/gate/lenses.ts",
+            "src/cli.ts",
+            "test/ensure/fakes.ts",
+            "src/ensure.ts"
+          ],
+          "importsFiles": [
+            "src/cli.ts",
+            "src/ensure.ts",
+            "src/gate/accept.ts",
+            "src/gate/lenses.ts",
+            "src/gate/questions.ts",
+            "src/prompt/slots.ts",
+            "src/registry/registry.ts",
+            "src/workflow/pin.ts",
+            "test/ensure/fakes.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/fast-check"
+            },
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "test/fuzz/property-based.test.ts",
+          "testFramework": "vitest"
+        },
+        {
           "hash": "d6e83c65d6b62b1c8b2254cb7f135daf3e9b4c956ca34cab9ddb71ce462b97f9",
           "importNames": [
             {
@@ -1963,6 +2115,9 @@
       "name": "test",
       "origin": "authored",
       "role": "test",
+      "testRunners": [
+        "vitest"
+      ],
       "testedBy": 0,
       "unresolvedSites": 0
     },
@@ -2033,7 +2188,7 @@
                   "range": ">=22.0.0 <23.0.0-0"
                 }
               ],
-              "step": "1",
+              "step": "Setup Node.js",
               "uses": "actions/setup-node",
               "version": "22"
             }
@@ -2089,6 +2244,326 @@
       "uses": [
         "actions/checkout",
         "actions/setup-node"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "npm"
+          ],
+          "step": "Install dependencies"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "npm"
+          ],
+          "step": "Verify (typecheck + test)"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "npm"
+          ],
+          "step": "Build"
+        },
+        {
+          "dir": "",
+          "job": "verify",
+          "programs": [
+            "npm"
+          ],
+          "step": "Security audit"
+        }
+      ],
+      "elsewhere": [],
+      "file": ".github/workflows/ci.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "verify",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ],
+          "setup": [
+            {
+              "ranges": [
+                {
+                  "from": "22",
+                  "range": ">=22.0.0 <23.0.0-0"
+                }
+              ],
+              "step": "Setup Node.js",
+              "uses": "actions/setup-node",
+              "version": "22"
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [
+        {
+          "job": "verify",
+          "path": "tsconfig.json"
+        }
+      ],
+      "name": "CI",
+      "permissions": [
+        "contents:read"
+      ],
+      "pushes": false,
+      "reach": [
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 14
+        },
+        {
+          "boundary": "test",
+          "depth": 0,
+          "files": 14
+        }
+      ],
+      "readers": [],
+      "runs": [
+        {
+          "built": true,
+          "directory": true,
+          "job": "verify",
+          "matched": true,
+          "path": "src/",
+          "runKind": "executes",
+          "via": "tsc tsconfig.json"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "test/backends/cloud.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "test/backends/file.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "test/backends/local.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "test/backends/pin.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "directory": true,
+          "job": "verify",
+          "matched": true,
+          "path": "test/cli/",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "job": "verify",
+          "matched": true,
+          "path": "test/ensure/ensure.test.ts",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "directory": true,
+          "job": "verify",
+          "matched": true,
+          "path": "test/fuzz/",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "directory": true,
+          "job": "verify",
+          "matched": true,
+          "path": "test/gate/",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "directory": true,
+          "job": "verify",
+          "matched": true,
+          "path": "test/prompt/",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        },
+        {
+          "directory": true,
+          "job": "verify",
+          "matched": true,
+          "path": "test/registry/",
+          "runKind": "executes",
+          "via": "vitest vitest.config.ts"
+        }
+      ],
+      "runsCount": 11,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "tests": [
+        {
+          "config": "vitest.config.ts",
+          "files": 12,
+          "job": "verify",
+          "runner": "vitest",
+          "step": "Verify (typecheck + test)",
+          "through": [
+            "npm run verify",
+            "npm test"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "pull_request",
+          "paths": [
+            ".github/workflows/**",
+            "package-lock.json",
+            "package.json",
+            "references/**",
+            "src/**",
+            "test/**",
+            "tsconfig.json",
+            "vitest.config.ts",
+            "workflows/**"
+          ]
+        },
+        {
+          "branches": [
+            "main"
+          ],
+          "event": "push",
+          "paths": [
+            ".github/workflows/**",
+            "package-lock.json",
+            "package.json",
+            "references/**",
+            "src/**",
+            "test/**",
+            "tsconfig.json",
+            "vitest.config.ts",
+            "workflows/**"
+          ]
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/setup-node"
+      ],
+      "usesWorkflowToken": false
+    },
+    {
+      "checksCount": 0,
+      "commands": [],
+      "elsewhere": [],
+      "file": ".github/workflows/scorecard.yml",
+      "jobs": [
+        {
+          "basis": "declared",
+          "name": "analysis",
+          "runsOn": [
+            {
+              "labels": [
+                "ubuntu-latest"
+              ],
+              "platform": {
+                "cpu": "x64",
+                "libc": "glibc",
+                "os": "linux"
+              }
+            }
+          ]
+        }
+      ],
+      "landings": [],
+      "mentions": [],
+      "name": "OpenSSF Scorecard",
+      "permissions": [
+        "actions:read",
+        "contents:read",
+        "id-token:write",
+        "security-events:write"
+      ],
+      "pushes": false,
+      "reach": [],
+      "readers": [],
+      "runs": [],
+      "runsCount": 0,
+      "secrets": [],
+      "sends": {
+        "deploysPages": false,
+        "dispatchesTo": [],
+        "opensIssues": false,
+        "opensIssuesOnFailure": false,
+        "opensPullRequests": false,
+        "publishes": false,
+        "publishesTo": [],
+        "releases": false
+      },
+      "stages": [],
+      "triggers": [
+        {
+          "event": "branch_protection_rule"
+        },
+        {
+          "cron": "23 11 * * 1",
+          "event": "schedule"
+        },
+        {
+          "event": "workflow_dispatch"
+        }
+      ],
+      "uses": [
+        "actions/checkout",
+        "actions/upload-artifact",
+        "github/codeql-action/upload-sarif",
+        "ossf/scorecard-action"
       ],
       "usesWorkflowToken": false
     },
@@ -2152,8 +2627,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "30c8b9c758bcbc55607a09bf759d63bef4f27be7",
-    "tracked": 70
+    "commit": "6a925755946a43619b8b069241d0a15fbfef04a8",
+    "tracked": 75
   },
   "landings": [
     {
@@ -2242,6 +2717,16 @@
         }
       ],
       "target": "test/fixtures",
+      "writers": []
+    },
+    {
+      "readers": [
+        {
+          "by": ".github/workflows/ci.yml",
+          "confidence": "config"
+        }
+      ],
+      "target": "tsconfig.json",
       "writers": []
     },
     {
@@ -2348,6 +2833,16 @@
       "field": "devDependencies",
       "kind": "registry",
       "manifest": "package.json",
+      "name": "fast-check",
+      "purl": "pkg:npm/fast-check",
+      "range": "^4.11.0",
+      "version": "4.11.0",
+      "versionFrom": "package-lock.json"
+    },
+    {
+      "field": "devDependencies",
+      "kind": "registry",
+      "manifest": "package.json",
       "name": "typescript",
       "purl": "pkg:npm/typescript",
       "range": "^5.6.0",
@@ -2369,19 +2864,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 22,
-  "testsNotRun": [
-    "test/backends/cloud.test.ts",
-    "test/backends/file.test.ts",
-    "test/backends/local.test.ts",
-    "test/backends/pin.test.ts",
-    "test/cli/cli.test.ts",
-    "test/ensure/ensure.test.ts",
-    "test/gate/accept.test.ts",
-    "test/gate/lenses.test.ts",
-    "test/gate/questions.test.ts",
-    "test/prompt/slots.test.ts",
-    "test/registry/registry.test.ts"
-  ],
+  "testFiles": 23,
   "unassigned": []
 }

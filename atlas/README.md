@@ -1,38 +1,44 @@
 # portrait-forge: how it works
 
-Mapped at 2026-12-05 from commit 30c8b9c by Atlas 1.28.0.
+Mapped at 2026-12-08 from commit 6a92575 by Atlas 1.28.0.
 
 ## What this is
 
-8 parts, mostly TypeScript (28 files), JavaScript (6), Python (1) and shell (1). Work enters through 2 doors; the busiest is portrait-forge, which reaches 1 part. portrait-forge is a command of a private package (nothing ships it).
+8 parts, mostly TypeScript (29 files), JavaScript (6), Python (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 2 parts. portrait-forge is a command of a private package (nothing ships it).
 
-## What changed since 2026-12-05 (c7ee42d)
+## What changed since 2026-12-05 (30c8b9c)
 
-- Atlas (.github/workflows/atlas.yml) is a new door. It starts on a pull request to main except when only **/*.md changes; on a push to main except when only **/*.md changes; or by hand. It runs no file this map can see.
-- .github is a new part, drawn from `.github/**`.
-- 3 files added, across 2 parts.
+- CI (.github/workflows/ci.yml) is a new door. It starts on a pull request to main touching 9 paths; on a push to main touching 9 paths; or by hand. It runs test/backends/cloud.test.ts, test/backends/file.test.ts, test/backends/local.test.ts and 7 more. It builds src/.
+- OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`23 11 * * 1`), Monday at 11:23 UTC; or by hand. It runs no file this map can see.
+- tsconfig.json is now read by .github/workflows/ci.yml.
+- 5 files added and 15 changed content, across 4 parts.
 
 ## What comes in
 
-1. **portrait-forge** (a command of a private package, which nothing ships). Runs src/cli.ts.
+1. **CI.** On a pull request to main touching 9 paths; on a push to main touching 9 paths; or by hand. Runs test/backends/cloud.test.ts, test/backends/file.test.ts, test/backends/local.test.ts and 9 more; builds src/.
 2. **Atlas.** On a pull request to main except when only **/*.md changes; on a push to main except when only **/*.md changes; or by hand. Runs no file this map can see.
+3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`23 11 * * 1`), Monday at 11:23 UTC; or by hand. Runs no file this map can see.
+4. **portrait-forge** (a command of a private package, which nothing ships). Runs src/cli.ts.
 
-## What happens through portrait-forge
+## What happens through CI
 
-1. The command runs src/cli.ts in src.
-   1. Inside src/cli.ts, `main` does, in order: `ensure.ts` (4 steps).
+1. The workflow runs 12 files in test; it builds src/ in src.
 
 ## Who reads the results
 
-portrait-forge writes nothing this map can see.
+CI writes nothing this map can see.
 
 ## The other doors
 
 **Atlas** runs no file this map can see.
 
+**OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
+
+**portrait-forge** (a command of a private package, which nothing ships) runs src/cli.ts.
+
 ## What breaks what
 
-- **src** is imported by 1 part (scripts), and by 1 more only from tests; it sits on the path of 1 door.
+- **src** is imported by 1 part (scripts), and by 1 more only from tests; it sits on the path of 2 doors.
 
 ## What tends to change together
 
@@ -43,8 +49,6 @@ Window: 180 days; a pair counts from 3 shared commits, since the window holds fe
 ## What no test touches
 
 - **scripts** is imported by no test.
-
-11 test files run in no workflow: test/backends/cloud.test.ts, test/backends/file.test.ts, test/backends/local.test.ts and 8 more.
 
 ## Written but never read
 
@@ -64,9 +68,9 @@ People write .github/ and the repository root. The data in casts/ and workflows/
 
 ## Where to start
 
-src/cli.ts → src/ensure.ts → src/contracts.ts
+.github/workflows/ci.yml → src/cli.ts → src/ensure.ts → src/contracts.ts
 
-Read those in order to follow one run of portrait-forge end to end.
+Read those in order to follow one pull request end to end.
 
 ## What this map cannot see
 

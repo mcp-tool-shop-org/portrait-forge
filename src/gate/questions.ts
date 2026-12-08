@@ -97,12 +97,17 @@ function normalize(value: string): string {
   return value.trim().toLowerCase();
 }
 
+function nonEmpty(value: string | undefined): string | undefined {
+  const trimmed = value?.trim();
+  return trimmed && trimmed.length > 0 ? trimmed : undefined;
+}
+
 /** True when `candidate` shares words with anything in this entity's own
  * description -- used both to keep a distractor from overlapping the real
  * entity and to keep an alternative phrase from equalling its own target. */
 function overlapsEntity(candidate: string, desc: EntityDescription): boolean {
   const haystack = normalize(
-    [desc.species, desc.bodyClass, desc.garb, desc.face, desc.hair, desc.age, desc.mood, ...desc.tags]
+    [desc.species, desc.bodyClass, desc.garb, desc.face, desc.hair, desc.age, desc.mood, ...(desc.tags ?? [])]
       .filter((v): v is string => Boolean(v))
       .join(' '),
   );
@@ -128,7 +133,12 @@ function pickDeterministic<T extends string>(pool: readonly T[], desc: EntityDes
  * for use as `image_verify` contrast alternatives. Always non-empty. */
 function pickAlternatives<T extends string>(pool: readonly T[], actual: string, max = 3): string[] {
   const actualNorm = normalize(actual);
-  const filtered = pool.filter((p) => normalize(p) !== actualNorm && !actualNorm.includes(normalize(p)));
+  const filtered = pool.filter((p) => {
+    const pNorm = normalize(p);
+    if (pNorm === actualNorm || actualNorm.includes(pNorm)) return false;
+    if (actualNorm.length >= 3 && pNorm.includes(actualNorm)) return false;
+    return true;
+  });
   const usable = filtered.length > 0 ? filtered : pool;
   return usable.slice(0, max);
 }
@@ -137,8 +147,11 @@ function signaturePropText(desc: EntityDescription): string {
   // Convention: a tag of the form `prop:<value>` names the signature prop
   // (design law §1: "fillers come from ... tags"). Falls back to a plain,
   // positively phrased generic when no such tag exists.
-  const tag = desc.tags.find((t) => t.toLowerCase().startsWith('prop:'));
-  if (tag) return tag.slice('prop:'.length).trim();
+  const tag = (desc.tags ?? []).find((t) => t.toLowerCase().startsWith('prop:'));
+  if (tag) {
+    const value = nonEmpty(tag.slice('prop:'.length));
+    if (value) return value;
+  }
   return 'a plain handheld item';
 }
 
@@ -149,12 +162,12 @@ function signaturePropText(desc: EntityDescription): string {
  */
 export function buildQuestions(desc: EntityDescription): Question[] {
   if (desc.contract) return buildContractQuestions(desc);
-  const speciesText = desc.species ?? desc.bodyClass ?? 'a humanoid figure';
-  const ageText = desc.age ?? 'an adult stage of life';
-  const hairText = desc.hair ?? 'a plain hairstyle';
-  const garbText = desc.garb ?? 'plain clothing';
+  const speciesText = nonEmpty(desc.species) ?? nonEmpty(desc.bodyClass) ?? 'a humanoid figure';
+  const ageText = nonEmpty(desc.age) ?? 'an adult stage of life';
+  const hairText = nonEmpty(desc.hair) ?? 'a plain hairstyle';
+  const garbText = nonEmpty(desc.garb) ?? 'plain clothing';
   const propText = signaturePropText(desc);
-  const moodText = desc.mood ?? 'a calm expression';
+  const moodText = nonEmpty(desc.mood) ?? 'a calm expression';
 
   const speciesDistractor = pickDeterministic(SPECIES_POOL, desc, 'species-distractor');
   const propDistractor = pickDeterministic(PROP_POOL, desc, 'prop-distractor');
@@ -260,26 +273,34 @@ export function buildQuestions(desc: EntityDescription): Question[] {
  * expected-no claims (padded from the generic pools), and vice versa.
  */
 function buildContractQuestions(desc: EntityDescription): Question[] {
-  const atoms = desc.contract?.atoms ?? [];
-  const yesClaims = atoms.filter((a) => a.expected === 'yes').map((a) => a.claim);
-  const noClaims = atoms.filter((a) => a.expected === 'no').map((a) => a.claim);
+  const atoms = (desc.contract?.atoms ?? []).filter((a) => a.claim.trim().length > 0);
+  const yesClaims = atoms.filter((a) => a.expected === 'yes').map((a) => a.claim.trim());
+  const noClaims = atoms.filter((a) => a.expected === 'no').map((a) => a.claim.trim());
   const pad = (list: string[], self: string): string[] => {
-    const out = list.filter((c) => c !== self).slice(0, 3);
+    const selfNorm = normalize(self);
+    const out: string[] = [];
+    for (const c of list) {
+      if (out.length >= 3) break;
+      if (normalize(c) !== selfNorm && !out.includes(c)) out.push(c);
+    }
     for (const pool of [SPECIES_POOL, PROP_POOL]) {
       for (const p of pool) {
         if (out.length >= 3) break;
-        if (p !== self && !out.includes(p)) out.push(p);
+        if (normalize(p) !== selfNorm && !out.includes(p)) out.push(p);
       }
     }
     return out;
   };
-  return atoms.map((a) => ({
-    id: a.id,
-    text: `This portrait shows ${a.claim}.`,
-    targetPhrase: a.claim,
-    contrastAlternatives: pad(a.expected === 'yes' ? noClaims : yesClaims, a.claim),
-    expected: a.expected,
-    required: a.required,
-    kind: 'contract' as const,
-  }));
+  return atoms.map((a) => {
+    const claim = a.claim.trim();
+    return {
+      id: a.id,
+      text: `This portrait shows ${claim}.`,
+      targetPhrase: claim,
+      contrastAlternatives: pad(a.expected === 'yes' ? noClaims : yesClaims, claim),
+      expected: a.expected,
+      required: a.required,
+      kind: 'contract' as const,
+    };
+  });
 }

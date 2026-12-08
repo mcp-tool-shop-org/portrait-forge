@@ -91,14 +91,34 @@ async function readEntity(value: string | undefined): Promise<EntityDescription>
       );
     }
   }
+  let parsed: unknown;
   try {
-    return JSON.parse(text) as EntityDescription;
+    parsed = JSON.parse(text);
   } catch (err) {
     throw new ConfigError(
       `--entity is not valid JSON: ${err instanceof Error ? err.message : String(err)}`,
       'the entity must be a JSON object matching EntityDescription',
     );
   }
+  if (
+    !parsed ||
+    typeof parsed !== 'object' ||
+    Array.isArray(parsed) ||
+    typeof (parsed as Record<string, unknown>).id !== 'string' ||
+    !(parsed as Record<string, unknown>).id ||
+    typeof (parsed as Record<string, unknown>).packId !== 'string' ||
+    !(parsed as Record<string, unknown>).packId
+  ) {
+    throw new ConfigError(
+      '--entity must be a JSON object with non-empty string id and packId',
+      'pass a valid EntityDescription JSON object',
+    );
+  }
+  const obj = parsed as Record<string, unknown>;
+  if (!Array.isArray(obj.tags)) {
+    obj.tags = [];
+  }
+  return obj as unknown as EntityDescription;
 }
 
 async function readEntities(filePath: string | undefined): Promise<EntityDescription[]> {
@@ -123,6 +143,26 @@ async function readEntities(filePath: string | undefined): Promise<EntityDescrip
   }
   if (!Array.isArray(parsed)) {
     throw new ConfigError('--file must contain a JSON array', 'wrap the entity descriptions in [ ... ]');
+  }
+  for (let i = 0; i < parsed.length; i++) {
+    const item = parsed[i] as Record<string, unknown> | null;
+    if (
+      !item ||
+      typeof item !== 'object' ||
+      Array.isArray(item) ||
+      typeof item.id !== 'string' ||
+      !item.id ||
+      typeof item.packId !== 'string' ||
+      !item.packId
+    ) {
+      throw new ConfigError(
+        `--file entry at index ${i} must be a JSON object with non-empty string id and packId`,
+        'fix the entity description in the cast array',
+      );
+    }
+    if (!Array.isArray(item.tags)) {
+      item.tags = [];
+    }
   }
   return parsed as EntityDescription[];
 }
@@ -435,22 +475,39 @@ export async function composeRealDeps(): Promise<ComposedDeps> {
 // Command handlers
 // ---------------------------------------------------------------------------
 
+function parsePositiveIntFlag(raw: string | undefined, name: string): number | undefined {
+  if (raw === undefined) return undefined;
+  const n = Number(raw);
+  if (!Number.isInteger(n) || n < 1) {
+    throw new UsageError(`${name} must be a positive integer`, usage());
+  }
+  return n;
+}
+
+function parseWaitMsFlag(raw: string | undefined): number | undefined {
+  if (raw === undefined) return undefined;
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n < 0) {
+    throw new UsageError('--wait-ms must be a non-negative finite number', usage());
+  }
+  return n;
+}
+
 async function cmdEnsure(args: string[], composed: ComposedDeps): Promise<number> {
   const desc = await readEntity(flag(args, '--entity'));
   const backendName = flag(args, '--backend');
   if (!isBackendName(backendName)) throw new UsageError('ensure needs --backend local|cloud|file', usage());
   const registryRoot = flag(args, '--registry') ?? composed.registryRootDefault;
-  const n = flag(args, '--n');
+  const N = parsePositiveIntFlag(flag(args, '--n'), '--n');
   const outDir = flag(args, '--out');
-  const waitMsRaw = flag(args, '--wait-ms');
-  const waitMs = waitMsRaw ? Number(waitMsRaw) : undefined;
+  const waitMs = parseWaitMsFlag(flag(args, '--wait-ms'));
 
   const backend = await composed.makeBackend(backendName, { outDir, waitMs });
   const { deps, lenses } = await composed.buildEnsureDeps(join(composed.workflowDir, 'qwen-sfhd.portrait.json'));
 
   const result = await ensurePortrait(desc, {
     backend, registryRoot, lenses, workflowDir: composed.workflowDir,
-    N: n ? Number(n) : undefined, deps,
+    N, deps,
   });
   report(result, desc.id);
   return result.status === 'silhouette' ? 4 : 0;
@@ -464,8 +521,7 @@ async function cmdVariant(args: string[], composed: ComposedDeps): Promise<numbe
   if (!isBackendName(backendName)) throw new UsageError('variant needs --backend local|cloud|file', usage());
   const registryRoot = flag(args, '--registry') ?? composed.registryRootDefault;
   const outDir = flag(args, '--out');
-  const waitMsRaw = flag(args, '--wait-ms');
-  const waitMs = waitMsRaw ? Number(waitMsRaw) : undefined;
+  const waitMs = parseWaitMsFlag(flag(args, '--wait-ms'));
 
   const backend = await composed.makeBackend(backendName, { outDir, waitMs });
   const { deps, lenses } = await composed.buildEnsureDeps(join(composed.workflowDir, 'qwen-edit.variant.json'));
