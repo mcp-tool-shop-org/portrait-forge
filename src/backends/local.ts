@@ -206,9 +206,17 @@ export class LocalComfyBackend implements Backend {
           );
         }
         const buf = Buffer.from(await viewRes.arrayBuffer());
-        const destPath = path.join(opts.outDir, img.filename);
+        const safeName = path.basename(img.filename);
+        if (!safeName || safeName === '.' || safeName === '..' || safeName !== img.filename) {
+          throw makeError(
+            ERROR_CODES.GENERATION_FAILED,
+            `portrait-forge: ComfyUI returned unsafe output filename '${img.filename}'`,
+            'output filename must be a plain filename without path separators',
+          );
+        }
+        const destPath = path.join(opts.outDir, safeName);
         await fs.writeFile(destPath, buf);
-        images.push({ path: destPath, filename: img.filename });
+        images.push({ path: destPath, filename: safeName });
       }
     }
 

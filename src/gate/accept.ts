@@ -57,7 +57,8 @@ export async function judge(candidates: Candidate[], questions: Question[], lens
     for (const question of questions) {
       const perLens = await Promise.all(
         lenses.map(async (lens, li) => {
-          const pre = batched[li]?.[question.id];
+          const map = batched[li];
+          const pre = map && Object.hasOwn(map, question.id) ? map[question.id] : undefined;
           const { answer } = pre ?? (await lens.ask(candidate.imagePath, question));
           return { family: lens.family, answer };
         }),
@@ -168,11 +169,11 @@ export async function styleGate(
   let bestPlate = referencePlates[0];
   for (const plate of referencePlates) {
     const { score } = await siglipLens.same(imagePath, plate);
-    const s = score ?? -Infinity;
+    const s = typeof score === 'number' && Number.isFinite(score) ? score : -Infinity;
     if (s > bestScore) {
       bestScore = s;
       bestPlate = plate;
     }
   }
-  return { passed: bestScore >= threshold, bestScore, bestPlate };
+  return { passed: Number.isFinite(bestScore) && bestScore >= threshold, bestScore, bestPlate };
 }

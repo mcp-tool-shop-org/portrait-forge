@@ -1,5 +1,11 @@
 # Security Policy
 
+## Supported Versions
+
+| Version | Supported |
+|---------|-----------|
+| 0.1.x   | Yes       |
+
 ## Reporting a Vulnerability
 
 Please report security vulnerabilities privately using GitHub's private vulnerability reporting:
@@ -8,4 +14,14 @@ Please report security vulnerabilities privately using GitHub's private vulnerab
 
 Please do not report security vulnerabilities through public GitHub issues, discussions, or pull requests.
 
-We will acknowledge your report as soon as possible and keep you informed of progress toward a fix and disclosure.
+### Response Timeline
+
+| Action | Target |
+|--------|--------|
+| Acknowledge report | 48 hours |
+| Fix / disclosure target | 90 days |
+
+## Scope & Dependency Scanning
+
+- `portrait-forge` operates on local entity descriptions, pinned ComfyUI workflow graphs, local vision lenses, and a local filesystem portrait registry; no telemetry is collected.
+- Production and development dependencies are audited in CI via `npm audit --audit-level=high`.

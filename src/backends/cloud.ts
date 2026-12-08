@@ -240,9 +240,17 @@ export class CloudComfyBackend implements Backend {
         );
       }
       const buf = Buffer.from(await viewRes.arrayBuffer());
-      const destPath = path.join(opts.outDir, imgRef.filename);
+      const safeName = path.basename(imgRef.filename);
+      if (!safeName || safeName === '.' || safeName === '..' || safeName !== imgRef.filename) {
+        throw makeError(
+          ERROR_CODES.GENERATION_FAILED,
+          `portrait-forge: Comfy Cloud returned unsafe output filename '${imgRef.filename}'`,
+          'output filename must be a plain filename without path separators',
+        );
+      }
+      const destPath = path.join(opts.outDir, safeName);
       await fs.writeFile(destPath, buf);
-      images.push({ path: destPath, filename: imgRef.filename });
+      images.push({ path: destPath, filename: safeName });
     }
 
     if (images.length === 0) {

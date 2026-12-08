@@ -126,7 +126,8 @@ function isMajor(desc: EntityDescription): boolean {
 export function buildPrompt(desc: EntityDescription): BuiltPrompt {
   if (desc.contract) return buildContractPrompt(desc);
   const speciesBodyClass = [desc.species, desc.bodyClass]
-    .filter((v): v is string => Boolean(v && v.trim()))
+    .map((v) => v?.trim() ?? '')
+    .filter(Boolean)
     .join(' ');
   const age = (desc.age ?? '').trim();
   const face = (desc.face ?? '').trim();
@@ -234,7 +235,7 @@ export function descriptionHash(desc: EntityDescription): string {
     garb: desc.garb ?? null,
     mood: desc.mood ?? null,
     palette: desc.palette ?? null,
-    tags: [...desc.tags].sort(),
+    tags: [...(desc.tags ?? [])].sort(),
     faction: desc.faction ?? null,
     shapeTilt: desc.shapeTilt ?? null,
     major: isMajor(desc),

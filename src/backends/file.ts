@@ -129,6 +129,13 @@ export class FileDropBackend implements Backend {
 
     const { seed, prefix: extractedPrefix } = this.extractGraphMeta(graph);
     const prefix = extractedPrefix ?? `portrait-forge-${Date.now()}`;
+    if (!prefix || prefix === '.' || prefix === '..' || /[/\\:\0]/.test(prefix)) {
+      throw makeError(
+        ERROR_CODES.GENERATION_FAILED,
+        `portrait-forge: unsafe filename_prefix '${prefix}' in graph`,
+        'SaveImage filename_prefix must be a plain filename prefix without path separators',
+      );
+    }
     const promptId = `file:${prefix}`;
 
     const graphPath = path.join(opts.outDir, `${prefix}.graph.json`);

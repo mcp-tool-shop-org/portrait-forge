@@ -244,6 +244,12 @@ export function createOllamaLens(options: OllamaLensOptions = {}): PairwiseLens 
     return buf.toString('base64');
   }
 
+  function asRecord(value: unknown): Record<string, unknown> {
+    return value !== null && typeof value === 'object' && !Array.isArray(value)
+      ? (value as Record<string, unknown>)
+      : {};
+  }
+
   async function chatJson(prompt: string, images: string[], numPredict = 64): Promise<Record<string, unknown>> {
     const res = await fetchFn(`${host}/api/chat`, {
       method: 'POST',
@@ -265,8 +271,8 @@ export function createOllamaLens(options: OllamaLensOptions = {}): PairwiseLens 
       throw new Error(`ollama /api/chat failed: ${res.status} ${res.statusText}`);
     }
     const body = (await res.json()) as { message?: { content?: string } };
-    const content = body.message?.content ?? '{}';
-    return JSON.parse(content) as Record<string, unknown>;
+    const content = body?.message?.content ?? '{}';
+    return asRecord(JSON.parse(content));
   }
 
   return {
@@ -292,11 +298,12 @@ export function createOllamaLens(options: OllamaLensOptions = {}): PairwiseLens 
         'strictly as JSON of the form {"answers": {"<id>": "yes" | "no", ...}} using the ids in brackets.\n' +
         list;
       const parsed = await chatJson(prompt, [b64], 16 * questions.length + 32);
-      const raw = (parsed.answers ?? parsed) as Record<string, unknown>;
+      const raw = parsed.answers !== undefined ? asRecord(parsed.answers) : parsed;
       const out: Record<string, LensAnswer> = {};
       for (const q of questions) {
+        if (!Object.hasOwn(raw, q.id)) continue;
         const v = raw[q.id];
-        if (v === undefined) continue; // judge() falls back to ask() for this id
+        if (v === undefined || v === null) continue; // judge() falls back to ask() for this id
         const answer = String(v).trim().toLowerCase();
         out[q.id] = { answer: answer === 'yes' || answer === 'true' ? 'yes' : 'no' };
       }
