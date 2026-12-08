@@ -1,6 +1,7 @@
 # portrait-forge
 
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/mcp-tool-shop-org/portrait-forge/badge)](https://scorecard.dev/viewer/?uri=github.com/mcp-tool-shop-org/portrait-forge)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17841/badge)](https://www.bestpractices.dev/projects/17841)
 
 > **On hold (Director ruling 2026-09-02).** The cast-sheet workflow this repo
 > was first driven with implies a fixed roster; the game needs portraits made
