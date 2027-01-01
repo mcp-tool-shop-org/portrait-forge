@@ -157,9 +157,20 @@ describe('createOllamaLens', () => {
     expect((await lensNo.ask('/a.png', makeQuestion())).answer).toBe('no');
   });
 
-  it('treats any non-"yes" answer as "no" (never throws on a malformed answer)', async () => {
-    const lens = createOllamaLens({ fetchFn: makeFetch({ answer: 'maybe' }), readImage });
-    expect((await lens.ask('/a.png', makeQuestion())).answer).toBe('no');
+  it.each([null, 'maybe', '', 0, 1, ['no'], { answer: true }].map(value => ({ value })))('rejects ambiguous value $value', async ({ value }) => {
+    const lens = createOllamaLens({ fetchFn: makeFetch({ answer: value, same: value }), readImage });
+    expect((await lens.ask('/a.png', makeQuestion())).answer).toBe('unknown');
+    expect((await lens.same('/a.png', '/b.png')).same).toBe(false);
+  });
+
+  it.each([
+    [false, 'no'], [' False ', 'no'], ['NO', 'no'],
+    [true, 'yes'], [' TRUE ', 'yes'], ['Yes', 'yes'],
+  ])('reads %j consistently in single, batch and identity replies', async (value, expected) => {
+    const lens = createOllamaLens({ fetchFn: makeFetch({ answer: value, same: value, answers: { species: value } }), readImage });
+    expect((await lens.ask('/a.png', makeQuestion())).answer).toBe(expected);
+    expect((await lens.askMany!('/a.png', [makeQuestion()])).species.answer).toBe(expected);
+    expect((await lens.same('/a.png', '/b.png')).same).toBe(expected === 'yes');
   });
 
   it('answers same() with a boolean', async () => {
@@ -178,6 +189,7 @@ describe('createOllamaLens', () => {
     const fetchFn = vi.fn(async () => ({ ok: false, status: 500, statusText: 'Internal Server Error' })) as unknown as typeof fetch;
     const lens = createOllamaLens({ fetchFn, readImage });
     await expect(lens.ask('/a.png', makeQuestion())).rejects.toThrow(/500/);
+    await expect(lens.askMany!('/a.png', [makeQuestion()])).rejects.toThrow(/500/);
   });
 });
 

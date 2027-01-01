@@ -405,11 +405,16 @@ describe('fuzz: judge, styleGate, and Ollama JSON lens parsing', () => {
           kind: 'species' as const,
         };
         const single = await lens.ask('/a.png', q);
-        expect(['yes', 'no']).toContain(single.answer);
+        const raw = payload && typeof payload === 'object' && !Array.isArray(payload) ? payload : {};
+        const token = (v: unknown) => typeof v === 'string' ? v.trim().toLowerCase() : v;
+        const positive = (v: unknown) => [true, 'true', 'yes'].includes(token(v) as string | boolean);
+        const negative = (v: unknown) => [false, 'false', 'no'].includes(token(v) as string | boolean);
+        const answer = 'answer' in raw ? raw.answer : undefined;
+        expect(single.answer).toBe(positive(answer) ? 'yes' : negative(answer) ? 'no' : 'unknown');
         const batch = await lens.askMany!('/a.png', [q]);
         expect(typeof batch).toBe('object');
         const sameness = await lens.same('/a.png', '/b.png');
-        expect(typeof sameness.same).toBe('boolean');
+        expect(sameness.same).toBe(positive('same' in raw ? raw.same : undefined));
         const pw = await lens.pairwise('/a.png', '/b.png', 'desc');
         expect(['a', 'b']).toContain(pw.winner);
       }),

@@ -91,11 +91,13 @@ export type BuildVariantQuestions = (desc: EntityDescription, kind: string) => Q
 // Builder B — src/gate/lenses.ts
 // ---------------------------------------------------------------------------
 
-/** NEEDS: src/gate/lenses.ts: export type Lens (verbatim per spec). */
+/** An unknown observation cannot satisfy either question polarity. */
+export type LensVote = 'yes' | 'no' | 'unknown';
+
 export type Lens = {
   name: string;
   family: 'siglip' | 'ollama';
-  ask(imagePath: string, q: Question): Promise<{ answer: 'yes' | 'no'; score?: number }>;
+  ask(imagePath: string, q: Question): Promise<{ answer: LensVote; score?: number }>;
   same(imageA: string, imageB: string): Promise<{ same: boolean; score?: number }>;
 };
 
@@ -122,7 +124,7 @@ export type Candidate = {
  *  confirm field names so ensure.ts's manifest-writing code (which reads
  *  `verdict.candidate`, `verdict.requiredPassed`, `verdict.answers`) lines up
  *  without an adapter. */
-export type LensAnswer = { lens: string; answer: 'yes' | 'no'; score?: number };
+export type LensAnswer = { lens: string; answer: LensVote; score?: number };
 export type QuestionVerdict = { question: Question; lensAnswers: LensAnswer[] };
 export type Verdict = {
   candidate: Candidate;
@@ -250,7 +252,7 @@ export type Manifest = {
   backend: 'local' | 'cloud' | 'file';
   model: string;
   accepted: {
-    questions: Array<{ q: string; expected: 'yes' | 'no'; answer: 'yes' | 'no' }>;
+    questions: Array<{ q: string; expected: 'yes' | 'no'; answer: LensVote }>;
     styleScore: number;
   };
   /** variant kind -> identity score. */

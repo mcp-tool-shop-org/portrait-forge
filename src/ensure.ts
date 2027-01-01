@@ -19,7 +19,7 @@ import { createHash } from 'node:crypto';
 import { readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import type {
-  EntityDescription, PromptResult, Candidate, Verdict, Lens,
+  EntityDescription, PromptResult, Candidate, Verdict, Lens, LensVote,
   Backend, WorkflowPin, Manifest, RegistryOps,
   BuildPrompt, BuildQuestions, BuildVariantQuestions, Judge, StyleGate,
   DescriptionHash, DeriveSeed,
@@ -267,7 +267,7 @@ export async function ensurePortrait(desc: EntityDescription, opts: EnsureOption
         questions: accepted.answers.map((a) => ({
           q: a.question.text,
           expected: a.question.expected,
-          answer: a.lensAnswers[0]?.answer ?? a.question.expected,
+          answer: a.lensAnswers[0]?.answer ?? 'unknown',
         })),
         status: 'accepted',
       });
@@ -297,7 +297,7 @@ function buildManifest(args: {
   deps: EnsureDeps;
   seed: number;
   styleScore: number;
-  questions: Array<{ q: string; expected: 'yes' | 'no'; answer: 'yes' | 'no' }>;
+  questions: Array<{ q: string; expected: 'yes' | 'no'; answer: LensVote }>;
   status: 'accepted' | 'silhouette';
 }): Manifest {
   const constants = args.deps.pin.pinnedConstants();
@@ -480,7 +480,7 @@ export async function acceptCandidates(
         questions: accepted.answers.map((a) => ({
           q: a.question.text,
           expected: a.question.expected,
-          answer: a.lensAnswers[0]?.answer ?? a.question.expected,
+          answer: a.lensAnswers[0]?.answer ?? 'unknown',
         })),
         status: 'accepted',
       });

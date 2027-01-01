@@ -36,6 +36,7 @@ export type {
   Verdict,
   QuestionVerdict,
   LensAnswer,
+  LensVote,
   Judge,
   StyleGate,
   Backend,
