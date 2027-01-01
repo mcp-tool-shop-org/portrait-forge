@@ -43,6 +43,51 @@ afterEach(async () => {
 });
 
 describe('CloudComfyBackend key handling', () => {
+  it.each(['http://cloud.comfy.org', 'https://unrelated.example', 'https://cloud.comfy.org/path',
+    'https://user@cloud.comfy.org', 'invalid'])('rejects an untrusted API endpoint %s', baseUrl => {
+    expect(() => new CloudComfyBackend({ baseUrl, apiKey: API_KEY })).toThrow(/origin/);
+  });
+
+  it('does not send the API key to signed storage, even across multiple hops', async () => {
+    const requests: Request[] = [];
+    const replies = [
+      Response.json({ prompt_id: 'job/part 1' }),
+      Response.json({ status: 'success', outputs: { node: { images: [{ filename: 'face.png' }] } } }),
+      new Response(null, { status: 302, headers: { location: '/signed' } }),
+      Response.redirect('https://storage.example/first', 307),
+      Response.redirect('https://storage.example/final', 303),
+      new Response('fixture'),
+    ];
+    const backend = new CloudComfyBackend({
+      apiKey: API_KEY, maxRetries: 0,
+      fetchImpl: async (input, init) => {
+        requests.push(new Request(input, init));
+        return replies.shift()!;
+      },
+    });
+    outDir = await fs.mkdtemp(path.join(os.tmpdir(), 'pf-signed-'));
+    const result = await backend.run({}, { outDir });
+    expect(await fs.readFile(result.images[0].path, 'utf8')).toBe('fixture');
+    expect(requests[1].url).toContain('/api/job/job%2Fpart%201/status');
+    expect(requests.every(r => r.redirect === 'manual')).toBe(true);
+    expect(requests.map(r => r.headers.has('X-API-Key'))).toEqual([true, true, true, true, false, false]);
+  });
+
+  it('refuses a plaintext storage redirect without issuing another request', async () => {
+    const replies = [
+      Response.json({ prompt_id: 'job' }),
+      Response.json({ status: 'success', outputs: { node: { images: [{ filename: 'face.png' }] } } }),
+      Response.redirect('http://storage.example/file', 302),
+    ];
+    let calls = 0;
+    const backend = new CloudComfyBackend({
+      apiKey: API_KEY, maxRetries: 0,
+      fetchImpl: async () => replies[calls++],
+    });
+    outDir = await fs.mkdtemp(path.join(os.tmpdir(), 'pf-storage-'));
+    await expect(backend.run({}, { outDir })).rejects.toThrow(/redirect/);
+    expect(calls).toBe(3);
+  });
   it('throws E_CLOUD_KEY_MISSING when no API key is configured', async () => {
     const prevEnv = process.env.COMFY_CLOUD_API_KEY;
     delete process.env.COMFY_CLOUD_API_KEY;
