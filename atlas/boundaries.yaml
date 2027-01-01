@@ -1,5 +1,9 @@
 summary: ""
 boundaries:
+  - name: .githooks
+    globs:
+      - .githooks/**
+    role: config
   - name: .github
     globs:
       - .github/**
