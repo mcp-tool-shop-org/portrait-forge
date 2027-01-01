@@ -23,22 +23,43 @@ import { readFile, mkdir } from 'node:fs/promises';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  ensurePortrait, ensureVariant, acceptCandidates,
-  ConfigError, BackendUnreachableError, LensFailureError, NoCanonicalError, VariantRejectedError,
-  defaultReslot, defaultEditPrompt,
-  type EnsureDeps, type EnsureResult,
+  ensurePortrait,
+  ensureVariant,
+  acceptCandidates,
+  ConfigError,
+  BackendUnreachableError,
+  LensFailureError,
+  NoCanonicalError,
+  VariantRejectedError,
+  defaultReslot,
+  defaultEditPrompt,
+  type EnsureDeps,
+  type EnsureResult,
 } from './ensure.js';
 import type { EntityDescription, Backend, Lens, Manifest, PinnedConstants, Question } from './contracts.js';
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { isAbsolute } from 'node:path';
 import { readdir } from 'node:fs/promises';
-import { buildPrompt, descriptionHash, deriveSeed, type EntityDescription as RealEntityDescription } from './prompt/slots.js';
+import {
+  buildPrompt,
+  descriptionHash,
+  deriveSeed,
+  type EntityDescription as RealEntityDescription,
+} from './prompt/slots.js';
 import { buildQuestions, type Question as RealQuestion } from './gate/questions.js';
 import { judge as judgeReal, rankCandidates, styleGate as styleGateReal } from './gate/accept.js';
 import { createSiglipLens, createOllamaLens, type Lens as RealLens } from './gate/lenses.js';
 import { loadWorkflow, workflowSha256, fillSlots, pinnedConstants } from './workflow/pin.js';
-import { registryPaths, readManifest, writeManifest, writeCanonical, writeVariant, writeSilhouette, type Manifest as RegistryManifest } from './registry/registry.js';
+import {
+  registryPaths,
+  readManifest,
+  writeManifest,
+  writeCanonical,
+  writeVariant,
+  writeSilhouette,
+  type Manifest as RegistryManifest,
+} from './registry/registry.js';
 import { LocalComfyBackend } from './backends/local.js';
 import { CloudComfyBackend } from './backends/cloud.js';
 import { FileDropBackend } from './backends/file.js';
@@ -71,7 +92,12 @@ function flag(args: string[], name: string): string | undefined {
 
 class UsageError extends Error {
   readonly code = 'E_USAGE';
-  constructor(message: string, readonly hint: string) { super(message); }
+  constructor(
+    message: string,
+    readonly hint: string,
+  ) {
+    super(message);
+  }
 }
 
 async function readEntity(value: string | undefined): Promise<EntityDescription> {
@@ -171,7 +197,9 @@ function readStdin(): Promise<string> {
   return new Promise((resolvePromise, rejectPromise) => {
     let data = '';
     process.stdin.setEncoding('utf8');
-    process.stdin.on('data', (chunk) => { data += chunk; });
+    process.stdin.on('data', (chunk) => {
+      data += chunk;
+    });
     process.stdin.on('end', () => resolvePromise(data));
     process.stdin.on('error', rejectPromise);
   });
@@ -204,7 +232,9 @@ function exitForError(err: unknown): number {
 
 function report(result: EnsureResult, label: string): void {
   if (result.status === 'silhouette') {
-    process.stdout.write(`${label}: gate failed after all rounds -- wrote silhouette (${result.imagePath})\n`);
+    process.stdout.write(
+      `${label}: gate failed after all rounds -- wrote silhouette (${result.imagePath})\n`,
+    );
   } else {
     process.stdout.write(`${label}: ${result.status} -> ${result.imagePath}\n`);
   }
@@ -227,8 +257,14 @@ export interface ComposedDeps {
    *  (the canonical portrait workflow, or the variant edit workflow), plus
    *  the lens list every command needs alongside it. */
   buildEnsureDeps(workflowPath: string): Promise<{ deps: EnsureDeps; lenses: Lens[] }>;
-  makeBackend(name: 'local' | 'cloud' | 'file', fileOpts?: { outDir?: string; waitMs?: number }): Promise<Backend>;
-  checkBackend(name: 'local' | 'cloud' | 'file', fileOpts?: { outDir?: string; waitMs?: number }): Promise<{ ok: boolean; detail?: string }>;
+  makeBackend(
+    name: 'local' | 'cloud' | 'file',
+    fileOpts?: { outDir?: string; waitMs?: number },
+  ): Promise<Backend>;
+  checkBackend(
+    name: 'local' | 'cloud' | 'file',
+    fileOpts?: { outDir?: string; waitMs?: number },
+  ): Promise<{ ok: boolean; detail?: string }>;
   checkLenses(lenses: Lens[]): Promise<Array<{ name: string; ok: boolean; detail?: string }>>;
   workflowDir: string;
   registryRootDefault: string;
@@ -267,10 +303,14 @@ export async function composeRealDeps(): Promise<ComposedDeps> {
   }
 
   async function loraSha256(loraName: string): Promise<string> {
-    const paths = [process.env.PORTRAIT_FORGE_LORA_PATH, join(localLorasDir, loraName)].filter((x): x is string => Boolean(x));
+    const paths = [process.env.PORTRAIT_FORGE_LORA_PATH, join(localLorasDir, loraName)].filter(
+      (x): x is string => Boolean(x),
+    );
     for (const candidate of paths) {
       try {
-        return createHash('sha256').update(await readFile(candidate)).digest('hex');
+        return createHash('sha256')
+          .update(await readFile(candidate))
+          .digest('hex');
       } catch {
         /* try the next location */
       }
@@ -280,7 +320,13 @@ export async function composeRealDeps(): Promise<ComposedDeps> {
 
   function nodeClassesOf(template: string): string[] {
     const graph = JSON.parse(template) as Record<string, { class_type?: string }>;
-    return [...new Set(Object.values(graph).map((n) => n.class_type).filter((c): c is string => typeof c === 'string'))];
+    return [
+      ...new Set(
+        Object.values(graph)
+          .map((n) => n.class_type)
+          .filter((c): c is string => typeof c === 'string'),
+      ),
+    ];
   }
 
   async function buildEnsureDeps(workflowPath: string): Promise<{ deps: EnsureDeps; lenses: Lens[] }> {
@@ -307,7 +353,9 @@ export async function composeRealDeps(): Promise<ComposedDeps> {
         }
       : {
           models: [constants.portrait.baseModel],
-          loras: [{ name: constants.portrait.lora, sha256: loraSha, strength: constants.portrait.styleStrength }],
+          loras: [
+            { name: constants.portrait.lora, sha256: loraSha, strength: constants.portrait.styleStrength },
+          ],
           sampler: constants.portrait.sampler,
           scheduler: constants.portrait.scheduler,
           steps: constants.portrait.steps,
@@ -318,7 +366,11 @@ export async function composeRealDeps(): Promise<ComposedDeps> {
     const deps: EnsureDeps = {
       buildPrompt: (desc) => {
         const built = buildPrompt(desc as RealEntityDescription);
-        return { positive: built.positive, negative: built.negative, slots: built.slots as unknown as Record<string, string> };
+        return {
+          positive: built.positive,
+          negative: built.negative,
+          slots: built.slots as unknown as Record<string, string>,
+        };
       },
       descriptionHash: (desc) => descriptionHash(desc as RealEntityDescription),
       // deriveSeed yields the first 8 bytes of a SHA-256 as a bigint; JSON
@@ -344,7 +396,10 @@ export async function composeRealDeps(): Promise<ComposedDeps> {
         // against the description the questions encode (every expected-yes
         // target phrase).
         const ollamaLens = rl.find((l) => l.family === 'ollama') ?? rl[0];
-        const description = rq.filter((q) => q.expected === 'yes').map((q) => q.targetPhrase).join(', ');
+        const description = rq
+          .filter((q) => q.expected === 'yes')
+          .map((q) => q.targetPhrase)
+          .join(', ');
         const ranked = await rankCandidates(verdicts, ollamaLens, description);
         return ranked.map((v) => ({
           candidate: byId.get(v.candidateId)!,
@@ -371,13 +426,20 @@ export async function composeRealDeps(): Promise<ComposedDeps> {
         fillSlots: (slots) =>
           fillSlots(
             template,
-            Object.fromEntries(Object.entries(slots).map(([k, v]) => [k, k === 'seed' && /^\d+$/.test(v) ? Number(v) : v])),
+            Object.fromEntries(
+              Object.entries(slots).map(([k, v]) => [k, k === 'seed' && /^\d+$/.test(v) ? Number(v) : v]),
+            ),
           ),
       },
       registryOps: {
         paths: (rootDir, packId, entityId) => {
           const rp = registryPaths(rootDir, packId, entityId);
-          return { canonical: rp.canonicalPath, variantsDir: rp.variantsDir, manifest: rp.manifestPath, silhouette: rp.canonicalPath };
+          return {
+            canonical: rp.canonicalPath,
+            variantsDir: rp.variantsDir,
+            manifest: rp.manifestPath,
+            silhouette: rp.canonicalPath,
+          };
         },
         readManifest: async (rootDir, packId, entityId) =>
           (await readManifest(registryPaths(rootDir, packId, entityId))) as unknown as Manifest | null,
@@ -427,7 +489,11 @@ export async function composeRealDeps(): Promise<ComposedDeps> {
             node.inputs!.image = up.subfolder ? `${up.subfolder}/${up.filename}` : up.filename;
           }
         }
-        const r = await real.run(g, { outDir: opts.outDir ?? outDirDefault, timeoutMs: opts.waitMs, workflowSha256: sha });
+        const r = await real.run(g, {
+          outDir: opts.outDir ?? outDirDefault,
+          timeoutMs: opts.waitMs,
+          workflowSha256: sha,
+        });
         return { images: r.images, promptId: r.promptId, durationMs: r.durationMs };
       },
     };
@@ -437,26 +503,43 @@ export async function composeRealDeps(): Promise<ComposedDeps> {
     return loadWorkflow(join(workflowDir, 'qwen-sfhd.portrait.json'));
   }
 
-  async function makeReal(name: 'local' | 'cloud' | 'file', fileOpts?: { outDir?: string; waitMs?: number }): Promise<{ real: RealBackend; outDir: string }> {
-    if (name === 'local') return { real: new LocalComfyBackend(), outDir: fileOpts?.outDir ?? candidatesDirDefault };
-    if (name === 'cloud') return { real: new CloudComfyBackend(), outDir: fileOpts?.outDir ?? candidatesDirDefault };
+  async function makeReal(
+    name: 'local' | 'cloud' | 'file',
+    fileOpts?: { outDir?: string; waitMs?: number },
+  ): Promise<{ real: RealBackend; outDir: string }> {
+    if (name === 'local')
+      return { real: new LocalComfyBackend(), outDir: fileOpts?.outDir ?? candidatesDirDefault };
+    if (name === 'cloud')
+      return { real: new CloudComfyBackend(), outDir: fileOpts?.outDir ?? candidatesDirDefault };
     const outDir = fileOpts?.outDir ?? join(registryRootDefault, '_smoke');
-    return { real: new FileDropBackend({ defaultTimeoutMs: fileOpts?.waitMs, uploadsDir: join(outDir, 'uploads') }), outDir };
+    return {
+      real: new FileDropBackend({ defaultTimeoutMs: fileOpts?.waitMs, uploadsDir: join(outDir, 'uploads') }),
+      outDir,
+    };
   }
 
-  async function makeBackend(name: 'local' | 'cloud' | 'file', fileOpts?: { outDir?: string; waitMs?: number }): Promise<Backend> {
+  async function makeBackend(
+    name: 'local' | 'cloud' | 'file',
+    fileOpts?: { outDir?: string; waitMs?: number },
+  ): Promise<Backend> {
     const { real, outDir } = await makeReal(name, fileOpts);
     await mkdir(outDir, { recursive: true }).catch(() => {});
     return adaptBackend(real, outDir, workflowSha256(await portraitTemplate()));
   }
 
-  async function checkBackend(name: 'local' | 'cloud' | 'file', fileOpts?: { outDir?: string; waitMs?: number }): Promise<{ ok: boolean; detail?: string }> {
+  async function checkBackend(
+    name: 'local' | 'cloud' | 'file',
+    fileOpts?: { outDir?: string; waitMs?: number },
+  ): Promise<{ ok: boolean; detail?: string }> {
     try {
       const { real } = await makeReal(name, fileOpts);
       const portrait = nodeClassesOf(await portraitTemplate());
       const variant = nodeClassesOf(await loadWorkflow(join(workflowDir, 'qwen-edit.variant.json')));
       await real.checkReady([...new Set([...portrait, ...variant])]);
-      return { ok: true, detail: `${real.name} backend ready (${portrait.length} portrait + ${variant.length} variant node classes)` };
+      return {
+        ok: true,
+        detail: `${real.name} backend ready (${portrait.length} portrait + ${variant.length} variant node classes)`,
+      };
     } catch (err) {
       return { ok: false, detail: err instanceof Error ? err.message : String(err) };
     }
@@ -465,7 +548,11 @@ export async function composeRealDeps(): Promise<ComposedDeps> {
   async function checkLenses(lenses: Lens[]): Promise<Array<{ name: string; ok: boolean; detail?: string }>> {
     // The lens contract has no probe verb; a real probe would load SigLIP2
     // and a vision model, which `check` must not do on a busy GPU.
-    return lenses.map((lens) => ({ name: lens.name, ok: true, detail: 'constructed (not probed -- run `ensure` to exercise)' }));
+    return lenses.map((lens) => ({
+      name: lens.name,
+      ok: true,
+      detail: 'constructed (not probed -- run `ensure` to exercise)',
+    }));
   }
 
   return { buildEnsureDeps, makeBackend, checkBackend, checkLenses, workflowDir, registryRootDefault };
@@ -503,11 +590,17 @@ async function cmdEnsure(args: string[], composed: ComposedDeps): Promise<number
   const waitMs = parseWaitMsFlag(flag(args, '--wait-ms'));
 
   const backend = await composed.makeBackend(backendName, { outDir, waitMs });
-  const { deps, lenses } = await composed.buildEnsureDeps(join(composed.workflowDir, 'qwen-sfhd.portrait.json'));
+  const { deps, lenses } = await composed.buildEnsureDeps(
+    join(composed.workflowDir, 'qwen-sfhd.portrait.json'),
+  );
 
   const result = await ensurePortrait(desc, {
-    backend, registryRoot, lenses, workflowDir: composed.workflowDir,
-    N, deps,
+    backend,
+    registryRoot,
+    lenses,
+    workflowDir: composed.workflowDir,
+    N,
+    deps,
   });
   report(result, desc.id);
   return result.status === 'silhouette' ? 4 : 0;
@@ -524,10 +617,16 @@ async function cmdVariant(args: string[], composed: ComposedDeps): Promise<numbe
   const waitMs = parseWaitMsFlag(flag(args, '--wait-ms'));
 
   const backend = await composed.makeBackend(backendName, { outDir, waitMs });
-  const { deps, lenses } = await composed.buildEnsureDeps(join(composed.workflowDir, 'qwen-edit.variant.json'));
+  const { deps, lenses } = await composed.buildEnsureDeps(
+    join(composed.workflowDir, 'qwen-edit.variant.json'),
+  );
 
   const result = await ensureVariant(desc, kind, {
-    backend, registryRoot, lenses, workflowDir: composed.workflowDir, deps,
+    backend,
+    registryRoot,
+    lenses,
+    workflowDir: composed.workflowDir,
+    deps,
   });
   report(result, `${desc.id}/${kind}`);
   return result.status === 'silhouette' ? 4 : 0;
@@ -538,7 +637,9 @@ async function cmdCheck(args: string[], composed: ComposedDeps): Promise<number>
   if (!isBackendName(backendName)) throw new UsageError('check needs --backend local|cloud|file', usage());
   const outDir = flag(args, '--out');
   const backendResult = await composed.checkBackend(backendName, { outDir });
-  process.stdout.write(`backend ${backendName}: ${backendResult.ok ? 'ok' : 'FAILED'}${backendResult.detail ? ` -- ${backendResult.detail}` : ''}\n`);
+  process.stdout.write(
+    `backend ${backendName}: ${backendResult.ok ? 'ok' : 'FAILED'}${backendResult.detail ? ` -- ${backendResult.detail}` : ''}\n`,
+  );
   if (!backendResult.ok) return 3;
 
   const lensResults = await composed.checkLenses([]);
@@ -556,11 +657,19 @@ async function cmdCast(args: string[], composed: ComposedDeps): Promise<number> 
   const registryRoot = flag(args, '--registry') ?? composed.registryRootDefault;
 
   const backend = await composed.makeBackend(backendName, {});
-  const { deps, lenses } = await composed.buildEnsureDeps(join(composed.workflowDir, 'qwen-sfhd.portrait.json'));
+  const { deps, lenses } = await composed.buildEnsureDeps(
+    join(composed.workflowDir, 'qwen-sfhd.portrait.json'),
+  );
 
   let sawSilhouette = false;
   for (const desc of entities) {
-    const result = await ensurePortrait(desc, { backend, registryRoot, lenses, workflowDir: composed.workflowDir, deps });
+    const result = await ensurePortrait(desc, {
+      backend,
+      registryRoot,
+      lenses,
+      workflowDir: composed.workflowDir,
+      deps,
+    });
     report(result, desc.id);
     if (result.status === 'silhouette') sawSilhouette = true;
   }
@@ -573,7 +682,9 @@ async function cmdAccept(args: string[], composed: ComposedDeps): Promise<number
   if (!candidateDir) throw new UsageError('accept needs --candidates <dir>', usage());
   const registryRoot = flag(args, '--registry') ?? composed.registryRootDefault;
 
-  const { deps, lenses } = await composed.buildEnsureDeps(join(composed.workflowDir, 'qwen-sfhd.portrait.json'));
+  const { deps, lenses } = await composed.buildEnsureDeps(
+    join(composed.workflowDir, 'qwen-sfhd.portrait.json'),
+  );
 
   const result = await acceptCandidates(desc, candidateDir, { registryRoot, lenses, deps });
   report(result, desc.id);
@@ -593,20 +704,29 @@ export async function main(argv: string[], overrides?: ComposedDeps): Promise<nu
 
   let composed: ComposedDeps;
   try {
-    composed = overrides ?? await composeRealDeps();
+    composed = overrides ?? (await composeRealDeps());
   } catch (err) {
-    process.stderr.write(`error: could not initialize -- ${err instanceof Error ? err.message : String(err)}\n`);
-    process.stderr.write('hint: this is expected before the other builders\' modules (src/prompt/**, src/gate/**, src/registry/**, src/workflow/**, src/backends/**) are merged\n');
+    process.stderr.write(
+      `error: could not initialize -- ${err instanceof Error ? err.message : String(err)}\n`,
+    );
+    process.stderr.write(
+      "hint: this is expected before the other builders' modules (src/prompt/**, src/gate/**, src/registry/**, src/workflow/**, src/backends/**) are merged\n",
+    );
     return 2;
   }
 
   try {
     switch (verb) {
-      case 'ensure': return await cmdEnsure(argv.slice(1), composed);
-      case 'variant': return await cmdVariant(argv.slice(1), composed);
-      case 'check': return await cmdCheck(argv.slice(1), composed);
-      case 'cast': return await cmdCast(argv.slice(1), composed);
-      case 'accept': return await cmdAccept(argv.slice(1), composed);
+      case 'ensure':
+        return await cmdEnsure(argv.slice(1), composed);
+      case 'variant':
+        return await cmdVariant(argv.slice(1), composed);
+      case 'check':
+        return await cmdCheck(argv.slice(1), composed);
+      case 'cast':
+        return await cmdCast(argv.slice(1), composed);
+      case 'accept':
+        return await cmdAccept(argv.slice(1), composed);
       default: {
         process.stderr.write(`error: unknown command '${verb}'\n${usage()}\n`);
         return 1;
@@ -625,5 +745,7 @@ export async function main(argv: string[], overrides?: ComposedDeps): Promise<nu
 // dist/cli.js run directly, or `node src/cli.ts` via a loader) -- not when
 // a test imports { main } from this module.
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
-  main(process.argv.slice(2)).then((code) => { process.exitCode = code; });
+  main(process.argv.slice(2)).then((code) => {
+    process.exitCode = code;
+  });
 }

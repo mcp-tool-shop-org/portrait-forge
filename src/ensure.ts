@@ -20,10 +20,23 @@ import { readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { needsRegeneration } from './registry/registry.js';
 import type {
-  EntityDescription, PromptResult, Candidate, Verdict, Lens, LensVote,
-  Backend, WorkflowPin, Manifest, RegistryOps,
-  BuildPrompt, BuildQuestions, BuildVariantQuestions, Judge, StyleGate,
-  DescriptionHash, DeriveSeed,
+  EntityDescription,
+  PromptResult,
+  Candidate,
+  Verdict,
+  Lens,
+  LensVote,
+  Backend,
+  WorkflowPin,
+  Manifest,
+  RegistryOps,
+  BuildPrompt,
+  BuildQuestions,
+  BuildVariantQuestions,
+  Judge,
+  StyleGate,
+  DescriptionHash,
+  DeriveSeed,
 } from './contracts.js';
 
 // ---------------------------------------------------------------------------
@@ -31,13 +44,19 @@ import type {
 // ---------------------------------------------------------------------------
 
 export class EnsureError extends Error {
-  constructor(readonly code: string, message: string, readonly hint: string) {
+  constructor(
+    readonly code: string,
+    message: string,
+    readonly hint: string,
+  ) {
     super(message);
   }
 }
 /** Maps to CLI exit 2 (config). */
 export class ConfigError extends EnsureError {
-  constructor(message: string, hint: string) { super('E_CONFIG', message, hint); }
+  constructor(message: string, hint: string) {
+    super('E_CONFIG', message, hint);
+  }
 }
 /** Maps to CLI exit 3 (backend unreachable). Every `backend.run()` call in
  *  this file is wrapped so a thrown error from Builder A's real backend
@@ -45,12 +64,16 @@ export class ConfigError extends EnsureError {
  *  E_COMFY_NODE_MISSING, E_CLOUD_KEY_MISSING per BUILD_SPEC.md) is
  *  normalized to this one code before it reaches the CLI. */
 export class BackendUnreachableError extends EnsureError {
-  constructor(message: string, hint: string) { super('E_BACKEND', message, hint); }
+  constructor(message: string, hint: string) {
+    super('E_BACKEND', message, hint);
+  }
 }
 /** Maps to CLI exit 5 (lens failure). Every lens-mediated call
  *  (styleGate, judge, Lens.same) is wrapped the same way. */
 export class LensFailureError extends EnsureError {
-  constructor(message: string, hint: string) { super('E_LENS', message, hint); }
+  constructor(message: string, hint: string) {
+    super('E_LENS', message, hint);
+  }
 }
 /** ensureVariant with no accepted canonical on record yet. */
 export class NoCanonicalError extends EnsureError {
@@ -174,9 +197,13 @@ export async function ensurePortrait(desc: EntityDescription, opts: EnsureOption
 
   const hash = deps.descriptionHash(desc);
   const existing = await deps.registryOps.readManifest(opts.registryRoot, desc.packId, desc.id);
-  if (existing && !needsRegeneration(existing, hash, {
-    workflowSha256: deps.pin.sha256, loras: deps.pin.pinnedConstants().loras,
-  })) {
+  if (
+    existing &&
+    !needsRegeneration(existing, hash, {
+      workflowSha256: deps.pin.sha256,
+      loras: deps.pin.pinnedConstants().loras,
+    })
+  ) {
     const paths = deps.registryOps.paths(opts.registryRoot, desc.packId, desc.id);
     return { status: 'cached', manifest: existing, imagePath: paths.canonical };
   }
@@ -261,7 +288,10 @@ export async function ensurePortrait(desc: EntityDescription, opts: EnsureOption
     const accepted = verdicts.find((v) => v.requiredPassed) ?? null;
     if (accepted) {
       const manifest = buildManifest({
-        hash, promptResult, backend: opts.backend.name, deps,
+        hash,
+        promptResult,
+        backend: opts.backend.name,
+        deps,
         seed: accepted.candidate.seed,
         styleScore: styleScores.get(accepted.candidate.index) ?? 0,
         questions: accepted.answers.map((a) => ({
@@ -272,7 +302,10 @@ export async function ensurePortrait(desc: EntityDescription, opts: EnsureOption
         status: 'accepted',
       });
       const imagePath = await deps.registryOps.writeCanonical(
-        opts.registryRoot, desc.packId, desc.id, accepted.candidate.imagePath,
+        opts.registryRoot,
+        desc.packId,
+        desc.id,
+        accepted.candidate.imagePath,
       );
       await deps.registryOps.writeManifest(opts.registryRoot, desc.packId, desc.id, manifest);
       return { status: 'accepted', manifest, imagePath };
@@ -282,8 +315,14 @@ export async function ensurePortrait(desc: EntityDescription, opts: EnsureOption
   // design §3: "then the entity keeps a silhouette card (no wrong face ever
   // ships — 36's inconsistency cost)."
   const manifest = buildManifest({
-    hash, promptResult: lastPromptResult ?? deps.buildPrompt(desc), backend: opts.backend.name, deps,
-    seed: seedBase, styleScore: 0, questions: [], status: 'silhouette',
+    hash,
+    promptResult: lastPromptResult ?? deps.buildPrompt(desc),
+    backend: opts.backend.name,
+    deps,
+    seed: seedBase,
+    styleScore: 0,
+    questions: [],
+    status: 'silhouette',
   });
   const imagePath = await deps.registryOps.writeSilhouette(opts.registryRoot, desc.packId, desc.id);
   await deps.registryOps.writeManifest(opts.registryRoot, desc.packId, desc.id, manifest);
@@ -333,7 +372,8 @@ export async function ensureVariant(
   }
 
   const editPrompt = deps.editPrompt(desc, kind);
-  const seed = deps.deriveSeed(desc.packId, desc.id, canonicalManifest.descriptionHash) + kindSeedOffset(kind);
+  const seed =
+    deps.deriveSeed(desc.packId, desc.id, canonicalManifest.descriptionHash) + kindSeedOffset(kind);
   const prefix = `${desc.packId}-${desc.id}-variant-${kind}`;
   const graph = deps.pin.fillSlots({
     canonical_image: paths.canonical,
@@ -395,7 +435,13 @@ export async function ensureVariant(
   const values = Object.values(identityScores);
   const avgIdentity = values.length > 0 ? values.reduce((a, b) => a + b, 0) / values.length : 1;
 
-  const variantPath = await deps.registryOps.writeVariant(opts.registryRoot, desc.packId, desc.id, kind, image.path);
+  const variantPath = await deps.registryOps.writeVariant(
+    opts.registryRoot,
+    desc.packId,
+    desc.id,
+    kind,
+    image.path,
+  );
   const manifest: Manifest = {
     ...canonicalManifest,
     identity: { ...canonicalManifest.identity, [kind]: avgIdentity },
@@ -469,12 +515,18 @@ export async function acceptCandidates(
     try {
       verdicts = await deps.judge(styled, questions, opts.lenses);
     } catch (err) {
-      throw new LensFailureError(`judge failed: ${msgOf(err)}`, 'confirm both lenses (siglip, ollama) are reachable');
+      throw new LensFailureError(
+        `judge failed: ${msgOf(err)}`,
+        'confirm both lenses (siglip, ollama) are reachable',
+      );
     }
     const accepted = verdicts.find((v) => v.requiredPassed) ?? null;
     if (accepted) {
       const manifest = buildManifest({
-        hash, promptResult, backend: backendName, deps,
+        hash,
+        promptResult,
+        backend: backendName,
+        deps,
         seed: accepted.candidate.seed,
         styleScore: styleScores.get(accepted.candidate.index) ?? 0,
         questions: accepted.answers.map((a) => ({
@@ -485,7 +537,10 @@ export async function acceptCandidates(
         status: 'accepted',
       });
       const imagePath = await deps.registryOps.writeCanonical(
-        opts.registryRoot, desc.packId, desc.id, accepted.candidate.imagePath,
+        opts.registryRoot,
+        desc.packId,
+        desc.id,
+        accepted.candidate.imagePath,
       );
       await deps.registryOps.writeManifest(opts.registryRoot, desc.packId, desc.id, manifest);
       return { status: 'accepted', manifest, imagePath };
@@ -495,8 +550,14 @@ export async function acceptCandidates(
   // design §3: no candidate passed style + questions -> silhouette, same as
   // ensurePortrait's exhausted-rounds outcome ("no wrong face ever ships").
   const manifest = buildManifest({
-    hash, promptResult, backend: backendName, deps,
-    seed: seedBase, styleScore: 0, questions: [], status: 'silhouette',
+    hash,
+    promptResult,
+    backend: backendName,
+    deps,
+    seed: seedBase,
+    styleScore: 0,
+    questions: [],
+    status: 'silhouette',
   });
   const imagePath = await deps.registryOps.writeSilhouette(opts.registryRoot, desc.packId, desc.id);
   await deps.registryOps.writeManifest(opts.registryRoot, desc.packId, desc.id, manifest);

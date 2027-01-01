@@ -6,19 +6,48 @@ import { createOllamaLens, type Lens } from '../../src/gate/lenses.js';
 import type { Question } from '../../src/gate/questions.js';
 
 const questions: Question[] = [
-  { id: 'face', kind: 'contract', text: 'Face visible?', expected: 'yes', required: true, targetPhrase: 'face', contrastAlternatives: [] },
-  { id: 'hat', kind: 'contract', text: 'Wearing a hat?', expected: 'no', required: true, targetPhrase: 'hat', contrastAlternatives: [] },
+  {
+    id: 'face',
+    kind: 'contract',
+    text: 'Face visible?',
+    expected: 'yes',
+    required: true,
+    targetPhrase: 'face',
+    contrastAlternatives: [],
+  },
+  {
+    id: 'hat',
+    kind: 'contract',
+    text: 'Wearing a hat?',
+    expected: 'no',
+    required: true,
+    targetPhrase: 'hat',
+    contrastAlternatives: [],
+  },
 ];
 
 const other: Lens = {
-  name: 'siglip', family: 'siglip',
-  async ask(_, q) { return { answer: q.expected }; },
-  async same() { return { same: true }; },
+  name: 'siglip',
+  family: 'siglip',
+  async ask(_, q) {
+    return { answer: q.expected };
+  },
+  async same() {
+    return { same: true };
+  },
 };
 
 it.each([
-  { name: 'truncated', responses: ['{"answers":{"face":', '{"answer":"yes"}', '{"answer":"no"}'], passed: true },
-  { name: 'partly malformed', responses: ['{"answers":{"face":true,"hat":"maybe"}}', '{"answer":"no"}'], passed: true },
+  {
+    name: 'truncated',
+    responses: ['{"answers":{"face":', '{"answer":"yes"}', '{"answer":"no"}'],
+    passed: true,
+  },
+  {
+    name: 'partly malformed',
+    responses: ['{"answers":{"face":true,"hat":"maybe"}}', '{"answer":"no"}'],
+    passed: true,
+  },
   { name: 'ambiguous retry', responses: ['{"answers":{"face":true}}', '{"answer":["no"]}'], passed: false },
   { name: 'truncated retry', responses: ['{"answers":{"face":true}}', '{"answer":'], passed: false },
 ])('judge handles $name over HTTP with bounded retries', async ({ responses, passed }) => {

@@ -9,8 +9,18 @@
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import type {
-  Backend, Lens, Manifest, RegistryOps, Question, Verdict, QuestionVerdict,
-  WorkflowPin, PinnedConstants, EntityDescription, PromptResult, RunResult,
+  Backend,
+  Lens,
+  Manifest,
+  RegistryOps,
+  Question,
+  Verdict,
+  QuestionVerdict,
+  WorkflowPin,
+  PinnedConstants,
+  EntityDescription,
+  PromptResult,
+  RunResult,
 } from '../../src/contracts.js';
 
 // ---------------------------------------------------------------------------
@@ -21,9 +31,16 @@ import type {
  *  slots that affect the image." */
 export function fakeDescriptionHash(desc: EntityDescription): string {
   const canonical = JSON.stringify({
-    species: desc.species, bodyClass: desc.bodyClass, age: desc.age, face: desc.face,
-    hair: desc.hair, garb: desc.garb, mood: desc.mood, palette: desc.palette,
-    shapeTilt: desc.shapeTilt, kind: desc.kind,
+    species: desc.species,
+    bodyClass: desc.bodyClass,
+    age: desc.age,
+    face: desc.face,
+    hair: desc.hair,
+    garb: desc.garb,
+    mood: desc.mood,
+    palette: desc.palette,
+    shapeTilt: desc.shapeTilt,
+    kind: desc.kind,
   });
   return createHash('sha256').update(canonical).digest('hex');
 }
@@ -39,14 +56,28 @@ export function fakeDeriveSeed(packId: string, entityId: string, hash: string): 
 export function fakeBuildPrompt(desc: EntityDescription): PromptResult {
   const shot = desc.tags?.includes('wide-shot') ? 'three-quarter' : 'bust';
   const slots: Record<string, string> = {
-    species: desc.species ?? '', age: desc.age ?? '', face: desc.face ?? '',
-    hair: desc.hair ?? '', garb: desc.garb ?? '', mood: desc.mood ?? '',
-    palette: desc.palette ?? '', shot,
+    species: desc.species ?? '',
+    age: desc.age ?? '',
+    face: desc.face ?? '',
+    hair: desc.hair ?? '',
+    garb: desc.garb ?? '',
+    mood: desc.mood ?? '',
+    palette: desc.palette ?? '',
+    shot,
   };
   const positive = [
-    'sfhd style', desc.species ?? desc.bodyClass ?? '', desc.age ?? '', desc.face ?? '',
-    desc.hair ?? '', desc.garb ?? '', desc.mood ?? '', desc.palette ?? '', shot,
-  ].filter(Boolean).join(', ');
+    'sfhd style',
+    desc.species ?? desc.bodyClass ?? '',
+    desc.age ?? '',
+    desc.face ?? '',
+    desc.hair ?? '',
+    desc.garb ?? '',
+    desc.mood ?? '',
+    desc.palette ?? '',
+    shot,
+  ]
+    .filter(Boolean)
+    .join(', ');
   return { positive, negative: 'blurry, extra limbs, wrong species', slots };
 }
 
@@ -57,14 +88,56 @@ export function fakeBuildPrompt(desc: EntityDescription): PromptResult {
 /** design §3: 8 questions, no negation, >= 2 expected 'no'. */
 export function fakeBuildQuestions(desc: EntityDescription): Question[] {
   return [
-    { id: 'q-species', text: `Does the character appear to be a ${desc.species ?? 'human'}?`, expected: 'yes', required: true, kind: 'species' },
-    { id: 'q-garment', text: `Is the character wearing ${desc.garb ?? 'plain clothing'}?`, expected: 'yes', required: true, kind: 'garment' },
-    { id: 'q-hair', text: `Does the character have ${desc.hair ?? 'hair'}?`, expected: 'yes', required: false, kind: 'hair' },
-    { id: 'q-mood', text: `Does the character's expression read as ${desc.mood ?? 'neutral'}?`, expected: 'yes', required: false, kind: 'mood' },
-    { id: 'q-age', text: `Does the character look ${desc.age ?? 'adult'}?`, expected: 'yes', required: false, kind: 'age' },
+    {
+      id: 'q-species',
+      text: `Does the character appear to be a ${desc.species ?? 'human'}?`,
+      expected: 'yes',
+      required: true,
+      kind: 'species',
+    },
+    {
+      id: 'q-garment',
+      text: `Is the character wearing ${desc.garb ?? 'plain clothing'}?`,
+      expected: 'yes',
+      required: true,
+      kind: 'garment',
+    },
+    {
+      id: 'q-hair',
+      text: `Does the character have ${desc.hair ?? 'hair'}?`,
+      expected: 'yes',
+      required: false,
+      kind: 'hair',
+    },
+    {
+      id: 'q-mood',
+      text: `Does the character's expression read as ${desc.mood ?? 'neutral'}?`,
+      expected: 'yes',
+      required: false,
+      kind: 'mood',
+    },
+    {
+      id: 'q-age',
+      text: `Does the character look ${desc.age ?? 'adult'}?`,
+      expected: 'yes',
+      required: false,
+      kind: 'age',
+    },
     { id: 'q-sex', text: 'Does the character appear male?', expected: 'yes', required: false, kind: 'sex' },
-    { id: 'q-distractor-species', text: 'Is the character a dragon?', expected: 'no', required: true, kind: 'distractor' },
-    { id: 'q-distractor-prop', text: 'Is the character holding a lute?', expected: 'no', required: false, kind: 'distractor' },
+    {
+      id: 'q-distractor-species',
+      text: 'Is the character a dragon?',
+      expected: 'no',
+      required: true,
+      kind: 'distractor',
+    },
+    {
+      id: 'q-distractor-prop',
+      text: 'Is the character holding a lute?',
+      expected: 'no',
+      required: false,
+      kind: 'distractor',
+    },
   ];
 }
 
@@ -72,7 +145,13 @@ export function fakeBuildQuestions(desc: EntityDescription): Question[] {
  *  comment); one extra required question naming the variant kind. */
 export function fakeBuildVariantQuestions(desc: EntityDescription, kind: string): Question[] {
   return [
-    { id: 'v-kind', text: `Does the character appear ${kind.replace(/-/g, ' ')}?`, expected: 'yes', required: true, kind: 'mood' },
+    {
+      id: 'v-kind',
+      text: `Does the character appear ${kind.replace(/-/g, ' ')}?`,
+      expected: 'yes',
+      required: true,
+      kind: 'mood',
+    },
   ];
 }
 
@@ -86,7 +165,12 @@ export type LensScript = Record<string, Record<string, 'yes' | 'no'>>;
 /** "imageA|imageB" -> forced sameness (missing = true). */
 export type SameScript = Record<string, boolean>;
 
-export function makeFakeLens(name: string, family: 'siglip' | 'ollama', script: LensScript = {}, sameScript: SameScript = {}): Lens {
+export function makeFakeLens(
+  name: string,
+  family: 'siglip' | 'ollama',
+  script: LensScript = {},
+  sameScript: SameScript = {},
+): Lens {
   return {
     name,
     family,
@@ -108,8 +192,12 @@ export function makeThrowingLens(name: string, family: 'siglip' | 'ollama'): Len
   return {
     name,
     family,
-    async ask() { throw new Error(`${name} unreachable`); },
-    async same() { throw new Error(`${name} unreachable`); },
+    async ask() {
+      throw new Error(`${name} unreachable`);
+    },
+    async same() {
+      throw new Error(`${name} unreachable`);
+    },
   };
 }
 
@@ -147,10 +235,16 @@ export async function fakeJudge(
   }
   // rank by passed count (design §3); requiredPassed winners first so
   // ensure.ts's `.find(v => v.requiredPassed)` picks the best qualifier.
-  return verdicts.sort((a, b) => Number(b.requiredPassed) - Number(a.requiredPassed) || b.passedCount - a.passedCount);
+  return verdicts.sort(
+    (a, b) => Number(b.requiredPassed) - Number(a.requiredPassed) || b.passedCount - a.passedCount,
+  );
 }
 
-export async function fakeStyleGate(imagePath: string, _referencePlates: string[], rejectPaths: Set<string> = new Set()) {
+export async function fakeStyleGate(
+  imagePath: string,
+  _referencePlates: string[],
+  rejectPaths: Set<string> = new Set(),
+) {
   return { pass: !rejectPaths.has(imagePath), score: rejectPaths.has(imagePath) ? 0.2 : 0.88 };
 }
 
@@ -162,7 +256,11 @@ export function makeFakePin(): WorkflowPin {
   const constants: PinnedConstants = {
     models: ['qwen_image_2512_bf16.safetensors'],
     loras: [{ name: 'sfhd_style_v1', sha256: 'fixture-lora-sha256', strength: 0.8 }],
-    sampler: 'euler', scheduler: 'normal', steps: 20, cfg: 4, size: [832, 1216],
+    sampler: 'euler',
+    scheduler: 'normal',
+    steps: 20,
+    cfg: 4,
+    size: [832, 1216],
   };
   return {
     sha256: 'fixture-workflow-sha256',
@@ -194,7 +292,9 @@ export function makeFakeBackend(
 export function makeThrowingBackend(name: 'local' | 'cloud' | 'file', message: string): Backend {
   return {
     name,
-    async run() { throw new Error(message); },
+    async run() {
+      throw new Error(message);
+    },
   };
 }
 

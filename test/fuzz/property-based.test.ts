@@ -108,13 +108,24 @@ describe('fuzz: prompt slots & hashing', () => {
 
   it('descriptionHash is 64-hex, tag-order invariant, and independent of id/name/packId', () => {
     fc.assert(
-      fc.property(entityArb, fc.stringMatching(/^[a-z0-9_-]{1,12}$/), fc.stringMatching(/^[a-z0-9_-]{1,12}$/), (desc, otherId, otherPack) => {
-        const h1 = descriptionHash(desc);
-        const reversedTags = { ...desc, tags: [...desc.tags].reverse(), id: otherId, name: 'Other', packId: otherPack };
-        const h2 = descriptionHash(reversedTags);
-        expect(h1).toMatch(/^[0-9a-f]{64}$/);
-        expect(h2).toBe(h1);
-      }),
+      fc.property(
+        entityArb,
+        fc.stringMatching(/^[a-z0-9_-]{1,12}$/),
+        fc.stringMatching(/^[a-z0-9_-]{1,12}$/),
+        (desc, otherId, otherPack) => {
+          const h1 = descriptionHash(desc);
+          const reversedTags = {
+            ...desc,
+            tags: [...desc.tags].reverse(),
+            id: otherId,
+            name: 'Other',
+            packId: otherPack,
+          };
+          const h2 = descriptionHash(reversedTags);
+          expect(h1).toMatch(/^[0-9a-f]{64}$/);
+          expect(h2).toBe(h1);
+        },
+      ),
       { numRuns: 100 },
     );
   });
@@ -173,7 +184,9 @@ describe('fuzz: acceptance gate questions', () => {
         for (const q of qs) {
           expect(q.targetPhrase.trim().length).toBeGreaterThan(0);
           expect(q.contrastAlternatives.length).toBeGreaterThan(0);
-          expect(q.contrastAlternatives.map((a) => a.toLowerCase())).not.toContain(q.targetPhrase.toLowerCase());
+          expect(q.contrastAlternatives.map((a) => a.toLowerCase())).not.toContain(
+            q.targetPhrase.toLowerCase(),
+          );
           // Generated question text never contains negation unless the entity's own filler happened to include it
           if (q.kind === 'distractor') {
             expect(q.text).not.toMatch(NEGATION_RE);
@@ -225,7 +238,9 @@ describe('fuzz: workflow pin & slot substitution', () => {
           expect(graph._meta).toBeUndefined();
           expect((graph['8'] as { inputs: { text: string } }).inputs.text).toBe(positive);
           expect((graph['9'] as { inputs: { text: string } }).inputs.text).toBe(negative);
-          expect((graph['13'] as { inputs: { filename_prefix: string } }).inputs.filename_prefix).toBe(prefix);
+          expect((graph['13'] as { inputs: { filename_prefix: string } }).inputs.filename_prefix).toBe(
+            prefix,
+          );
           expect(workflowSha256(template)).toMatch(/^[0-9a-f]{64}$/);
         },
       ),
@@ -238,13 +253,18 @@ describe('fuzz: workflow pin & slot substitution', () => {
     expect(() => fillSlots(protoTemplate, {})).toThrow(/missing slot/);
 
     for (const badNum of [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY]) {
-      expect(() =>
-        fillSlots(template, { seed: badNum, positive: 'a', negative: 'b', prefix: 'p' }),
-      ).toThrow(/non-finite/);
+      expect(() => fillSlots(template, { seed: badNum, positive: 'a', negative: 'b', prefix: 'p' })).toThrow(
+        /non-finite/,
+      );
     }
 
     expect(() =>
-      fillSlots(template, { seed: undefined as unknown as string, positive: 'a', negative: 'b', prefix: 'p' }),
+      fillSlots(template, {
+        seed: undefined as unknown as string,
+        positive: 'a',
+        negative: 'b',
+        prefix: 'p',
+      }),
     ).toThrow(/invalid slot/);
 
     expect(() => fillSlots('{"seed": {{seed}}}', { seed: 1 })).toThrow(/unfilled slot/);
@@ -256,7 +276,9 @@ describe('fuzz: registry path safety & staleness', () => {
   const root = path.join(os.tmpdir(), 'portrait-forge-fuzz-reg');
 
   it('valid segments stay strictly inside registry root', () => {
-    const safeSeg = fc.stringMatching(/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,20}$/).filter((s) => s !== '.' && s !== '..');
+    const safeSeg = fc
+      .stringMatching(/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,20}$/)
+      .filter((s) => s !== '.' && s !== '..');
     fc.assert(
       fc.property(safeSeg, safeSeg, safeSeg, (packId, entityId, kind) => {
         const paths = registryPaths(root, packId, entityId);
@@ -285,7 +307,12 @@ describe('fuzz: registry path safety & staleness', () => {
     fc.assert(
       fc.property(fc.string({ maxLength: 64 }), fc.string({ maxLength: 64 }), (h1, h2) => {
         expect(needsRegeneration(null, h2)).toBe(true);
-        const fakeManifest = { descriptionHash: h1, status: 'accepted' as const, workflowSha256: 'wf', loras: [] };
+        const fakeManifest = {
+          descriptionHash: h1,
+          status: 'accepted' as const,
+          workflowSha256: 'wf',
+          loras: [],
+        };
         expect(needsRegeneration(fakeManifest, h2)).toBe(h1 !== h2);
         expect(needsRegeneration({ ...fakeManifest, status: 'silhouette' }, h1)).toBe(true);
       }),
@@ -356,7 +383,10 @@ describe('fuzz: judge, styleGate, and Ollama JSON lens parsing', () => {
   it('styleGate handles arbitrary numeric/NaN/undefined scores safely', async () => {
     await fc.assert(
       fc.asyncProperty(
-        fc.array(fc.oneof(fc.double({ min: -1, max: 2 }), fc.constant(undefined)), { minLength: 1, maxLength: 5 }),
+        fc.array(fc.oneof(fc.double({ min: -1, max: 2 }), fc.constant(undefined)), {
+          minLength: 1,
+          maxLength: 5,
+        }),
         fc.double({ min: 0, max: 1, noNaN: true }),
         async (scores, threshold) => {
           const plates = scores.map((_, i) => `/plate-${i}.png`);
@@ -407,7 +437,7 @@ describe('fuzz: judge, styleGate, and Ollama JSON lens parsing', () => {
         };
         const single = await lens.ask('/a.png', q);
         const raw = payload && typeof payload === 'object' && !Array.isArray(payload) ? payload : {};
-        const token = (v: unknown) => typeof v === 'string' ? v.trim().toLowerCase() : v;
+        const token = (v: unknown) => (typeof v === 'string' ? v.trim().toLowerCase() : v);
         const positive = (v: unknown) => [true, 'true', 'yes'].includes(token(v) as string | boolean);
         const negative = (v: unknown) => [false, 'false', 'no'].includes(token(v) as string | boolean);
         const answer = 'answer' in raw ? raw.answer : undefined;
@@ -479,7 +509,15 @@ describe('fuzz: CLI input validation', () => {
 
       for (const badN of ['0', '-1', 'abc', '1.5', 'Infinity']) {
         const code = await main(
-          ['ensure', '--entity', '{"id":"x","packId":"p","kind":"npc","name":"X","tags":[]}', '--backend', 'local', '--n', badN],
+          [
+            'ensure',
+            '--entity',
+            '{"id":"x","packId":"p","kind":"npc","name":"X","tags":[]}',
+            '--backend',
+            'local',
+            '--n',
+            badN,
+          ],
           composed,
         );
         expect(code).toBe(1);
@@ -487,7 +525,15 @@ describe('fuzz: CLI input validation', () => {
 
       for (const badWait of ['-5', 'abc', 'NaN', 'Infinity']) {
         const code = await main(
-          ['ensure', '--entity', '{"id":"x","packId":"p","kind":"npc","name":"X","tags":[]}', '--backend', 'local', '--wait-ms', badWait],
+          [
+            'ensure',
+            '--entity',
+            '{"id":"x","packId":"p","kind":"npc","name":"X","tags":[]}',
+            '--backend',
+            'local',
+            '--wait-ms',
+            badWait,
+          ],
           composed,
         );
         expect(code).toBe(1);

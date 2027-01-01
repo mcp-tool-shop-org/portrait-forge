@@ -160,7 +160,11 @@ export class LocalComfyBackend implements Backend {
     let history: HistoryEntry | undefined;
     while (Date.now() < deadline) {
       if (opts.signal?.aborted) {
-        throw makeError(ERROR_CODES.GENERATION_FAILED, 'portrait-forge: run aborted', 'the caller cancelled the request');
+        throw makeError(
+          ERROR_CODES.GENERATION_FAILED,
+          'portrait-forge: run aborted',
+          'the caller cancelled the request',
+        );
       }
       const histRes = await this.fetchWithRetry(`${this.baseUrl}/history/${promptId}`);
       if (histRes.ok) {

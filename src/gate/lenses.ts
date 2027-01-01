@@ -105,7 +105,8 @@ export interface SiglipLensOptions {
 export function createSiglipLens(options: SiglipLensOptions = {}): Lens {
   const pythonPath = options.pythonPath ?? process.env.SIGLIP_PYTHON ?? DEFAULT_PYTHON_PATH;
   const scriptPath = options.scriptPath ?? DEFAULT_SCRIPT_PATH;
-  const spawnFn: SpawnFn = options.spawnFn ?? ((cmd, args) => spawn(cmd, args, { stdio: ['pipe', 'pipe', 'pipe'] }));
+  const spawnFn: SpawnFn =
+    options.spawnFn ?? ((cmd, args) => spawn(cmd, args, { stdio: ['pipe', 'pipe', 'pipe'] }));
 
   let child: ChildProcessLike | null = null;
   let buffer = '';
@@ -245,7 +246,8 @@ export function createOllamaLens(options: OllamaLensOptions = {}): PairwiseLens 
   const readImage = options.readImage ?? defaultReadImage;
   const envKeepAlive = process.env.PORTRAIT_FORGE_OLLAMA_KEEP_ALIVE;
   const keepAlive: string | number =
-    options.keepAlive ?? (envKeepAlive === undefined ? '5m' : /^\d+$/.test(envKeepAlive) ? Number(envKeepAlive) : envKeepAlive);
+    options.keepAlive ??
+    (envKeepAlive === undefined ? '5m' : /^\d+$/.test(envKeepAlive) ? Number(envKeepAlive) : envKeepAlive);
 
   async function toBase64(imagePath: string): Promise<string> {
     const buf = await readImage(imagePath);
@@ -258,7 +260,11 @@ export function createOllamaLens(options: OllamaLensOptions = {}): PairwiseLens 
       : {};
   }
 
-  async function chatJson(prompt: string, images: string[], numPredict = 64): Promise<Record<string, unknown> | undefined> {
+  async function chatJson(
+    prompt: string,
+    images: string[],
+    numPredict = 64,
+  ): Promise<Record<string, unknown> | undefined> {
     const res = await fetchFn(`${host}/api/chat`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },

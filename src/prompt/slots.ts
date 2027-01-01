@@ -10,13 +10,7 @@ import { createHash } from 'node:crypto';
 export type EntityKind = 'npc' | 'monster' | 'petitioner' | 'player';
 
 // design law §3: "the pack's shape-language tilt (the bible §3)."
-export type ShapeTilt =
-  | 'rounded'
-  | 'balanced'
-  | 'angular'
-  | 'jagged'
-  | 'asymmetric'
-  | 'broken';
+export type ShapeTilt = 'rounded' | 'balanced' | 'angular' | 'jagged' | 'asymmetric' | 'broken';
 
 export interface EntityDescription {
   id: string;
@@ -185,8 +179,14 @@ export function buildPrompt(desc: EntityDescription): BuiltPrompt {
  */
 function buildContractPrompt(desc: EntityDescription): BuiltPrompt {
   const atoms = desc.contract?.atoms ?? [];
-  const yes = atoms.filter((a) => a.expected === 'yes').map((a) => a.claim.trim()).filter(isNonEmpty);
-  const no = atoms.filter((a) => a.expected === 'no').map((a) => a.claim.trim()).filter(isNonEmpty);
+  const yes = atoms
+    .filter((a) => a.expected === 'yes')
+    .map((a) => a.claim.trim())
+    .filter(isNonEmpty);
+  const no = atoms
+    .filter((a) => a.expected === 'no')
+    .map((a) => a.claim.trim())
+    .filter(isNonEmpty);
   const shot = shotFor(desc);
   const slots: SlotValues = {
     styleToken: STYLE_TOKEN,
@@ -229,26 +229,28 @@ function sortKeysDeep(value: unknown): unknown {
 export function descriptionHash(desc: EntityDescription): string {
   // Contract path: the atoms are the whole description; the slot fields are
   // ignored by buildPrompt, so they must not move the hash either.
-  const relevant = desc.contract ? {
-    contract: { id: desc.contract.id, atoms: desc.contract.atoms },
-    ...(desc.tags?.includes('wide-shot') ? { wideShot: true } : {}),
-    kind: desc.kind,
-    major: isMajor(desc),
-  } : {
-    kind: desc.kind,
-    species: desc.species ?? null,
-    bodyClass: desc.bodyClass ?? null,
-    age: desc.age ?? null,
-    face: desc.face ?? null,
-    hair: desc.hair ?? null,
-    garb: desc.garb ?? null,
-    mood: desc.mood ?? null,
-    palette: desc.palette ?? null,
-    tags: [...(desc.tags ?? [])].sort(),
-    faction: desc.faction ?? null,
-    shapeTilt: desc.shapeTilt ?? null,
-    major: isMajor(desc),
-  };
+  const relevant = desc.contract
+    ? {
+        contract: { id: desc.contract.id, atoms: desc.contract.atoms },
+        ...(desc.tags?.includes('wide-shot') ? { wideShot: true } : {}),
+        kind: desc.kind,
+        major: isMajor(desc),
+      }
+    : {
+        kind: desc.kind,
+        species: desc.species ?? null,
+        bodyClass: desc.bodyClass ?? null,
+        age: desc.age ?? null,
+        face: desc.face ?? null,
+        hair: desc.hair ?? null,
+        garb: desc.garb ?? null,
+        mood: desc.mood ?? null,
+        palette: desc.palette ?? null,
+        tags: [...(desc.tags ?? [])].sort(),
+        faction: desc.faction ?? null,
+        shapeTilt: desc.shapeTilt ?? null,
+        major: isMajor(desc),
+      };
   const canonical = JSON.stringify(sortKeysDeep(relevant));
   return createHash('sha256').update(canonical).digest('hex');
 }

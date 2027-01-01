@@ -72,11 +72,21 @@ export class CloudComfyBackend implements Backend {
     const raw = opts.baseUrl ?? process.env.COMFY_CLOUD_URL ?? DEFAULT_BASE_URL;
     const endpoint = URL.canParse(raw) ? new URL(raw) : null;
     const loopback = endpoint && opts.baseUrl && ['127.0.0.1', '[::1]'].includes(endpoint.hostname);
-    if (!endpoint || endpoint.username || endpoint.password || endpoint.search || endpoint.hash ||
-        endpoint.pathname !== '/' || (endpoint.origin !== DEFAULT_BASE_URL &&
-          !(loopback && ['http:', 'https:'].includes(endpoint.protocol) && (!this.apiKey || opts.apiKey)))) {
-      throw makeError(ERROR_CODES.CLOUD_UNREACHABLE, 'Invalid Comfy Cloud API origin',
-        'Use https://cloud.comfy.org or an explicit loopback test endpoint and test key.');
+    if (
+      !endpoint ||
+      endpoint.username ||
+      endpoint.password ||
+      endpoint.search ||
+      endpoint.hash ||
+      endpoint.pathname !== '/' ||
+      (endpoint.origin !== DEFAULT_BASE_URL &&
+        !(loopback && ['http:', 'https:'].includes(endpoint.protocol) && (!this.apiKey || opts.apiKey)))
+    ) {
+      throw makeError(
+        ERROR_CODES.CLOUD_UNREACHABLE,
+        'Invalid Comfy Cloud API origin',
+        'Use https://cloud.comfy.org or an explicit loopback test endpoint and test key.',
+      );
     }
     this.baseUrl = endpoint.origin;
     this.fetchImpl = opts.fetchImpl ?? fetch;
@@ -124,8 +134,10 @@ export class CloudComfyBackend implements Backend {
     let current = new URL(url);
     let authenticated = true;
     for (let hop = 0; hop <= 5; hop++) {
-      const response = await this.fetchWithRetry(current.href,
-        authenticated ? { headers: this.authHeaders() } : {});
+      const response = await this.fetchWithRetry(
+        current.href,
+        authenticated ? { headers: this.authHeaders() } : {},
+      );
       if (![301, 302, 303, 307, 308].includes(response.status)) return response;
       await response.body?.cancel();
       const location = response.headers.get('location');
@@ -135,14 +147,21 @@ export class CloudComfyBackend implements Backend {
       if (current.origin !== this.baseUrl) authenticated = false;
       if (!authenticated && current.protocol !== 'https:') break;
     }
-    throw makeError(ERROR_CODES.GENERATION_FAILED, 'Invalid or excessive image redirects',
-      'Request a fresh signed HTTPS download URL.');
+    throw makeError(
+      ERROR_CODES.GENERATION_FAILED,
+      'Invalid or excessive image redirects',
+      'Request a fresh signed HTTPS download URL.',
+    );
   }
 
   async checkReady(requiredNodeClasses: string[]): Promise<void> {
     const res = await this.fetchWithRetry(`${this.baseUrl}/api/object_info`, { headers: this.authHeaders() });
     if (res.status === 401) {
-      throw makeError(ERROR_CODES.CLOUD_KEY_MISSING, 'portrait-forge: Comfy Cloud rejected the API key (401)', 'check COMFY_CLOUD_API_KEY');
+      throw makeError(
+        ERROR_CODES.CLOUD_KEY_MISSING,
+        'portrait-forge: Comfy Cloud rejected the API key (401)',
+        'check COMFY_CLOUD_API_KEY',
+      );
     }
     if (!res.ok) {
       throw makeError(
@@ -204,7 +223,11 @@ export class CloudComfyBackend implements Backend {
       body: JSON.stringify({ prompt: graph }),
     });
     if (submitRes.status === 402) {
-      throw makeError(ERROR_CODES.CLOUD_UNREACHABLE, 'portrait-forge: Comfy Cloud reports insufficient credits (402)', 'add credits to the Comfy Cloud account');
+      throw makeError(
+        ERROR_CODES.CLOUD_UNREACHABLE,
+        'portrait-forge: Comfy Cloud reports insufficient credits (402)',
+        'add credits to the Comfy Cloud account',
+      );
     }
     if (!submitRes.ok) {
       const text = await submitRes.text().catch(() => '');
@@ -216,27 +239,47 @@ export class CloudComfyBackend implements Backend {
     }
     const submitBody = (await submitRes.json()) as { prompt_id: string; error?: string };
     if (submitBody.error) {
-      throw makeError(ERROR_CODES.GENERATION_FAILED, `portrait-forge: Comfy Cloud rejected the graph: ${submitBody.error}`, 'fix the named node inputs in the workflow file');
+      throw makeError(
+        ERROR_CODES.GENERATION_FAILED,
+        `portrait-forge: Comfy Cloud rejected the graph: ${submitBody.error}`,
+        'fix the named node inputs in the workflow file',
+      );
     }
     const promptId = submitBody.prompt_id;
     if (typeof promptId !== 'string' || !promptId || promptId === '.' || promptId === '..') {
-      throw makeError(ERROR_CODES.GENERATION_FAILED, 'Invalid job identifier', 'Check the submission response.');
+      throw makeError(
+        ERROR_CODES.GENERATION_FAILED,
+        'Invalid job identifier',
+        'Check the submission response.',
+      );
     }
 
     const deadline = Date.now() + timeoutMs;
     let statusBody: JobStatusBody | undefined;
     while (Date.now() < deadline) {
       if (opts.signal?.aborted) {
-        throw makeError(ERROR_CODES.GENERATION_FAILED, 'portrait-forge: run aborted', 'the caller cancelled the request');
+        throw makeError(
+          ERROR_CODES.GENERATION_FAILED,
+          'portrait-forge: run aborted',
+          'the caller cancelled the request',
+        );
       }
-      const statusRes = await this.fetchWithRetry(`${this.baseUrl}/api/job/${encodeURIComponent(promptId)}/status`, { headers: this.authHeaders() });
+      const statusRes = await this.fetchWithRetry(
+        `${this.baseUrl}/api/job/${encodeURIComponent(promptId)}/status`,
+        { headers: this.authHeaders() },
+      );
       if (statusRes.ok) {
         const body = (await statusRes.json()) as JobStatusBody;
         if (body.status === 'success') {
           statusBody = body;
           break;
         }
-        if (body.status === 'error' || body.status === 'non_retryable_error' || body.status === 'lost' || body.status === 'cancelled') {
+        if (
+          body.status === 'error' ||
+          body.status === 'non_retryable_error' ||
+          body.status === 'lost' ||
+          body.status === 'cancelled'
+        ) {
           throw makeError(
             ERROR_CODES.GENERATION_FAILED,
             `portrait-forge: Comfy Cloud run ${promptId} ended in status '${body.status}'${body.error ? `: ${body.error}` : ''}`,
@@ -288,7 +331,7 @@ export class CloudComfyBackend implements Backend {
       throw makeError(
         ERROR_CODES.GENERATION_FAILED,
         `portrait-forge: Comfy Cloud run ${promptId} reported status 'success' but no output images were found in the status response`,
-        'this Cloud account\'s status response shape does not match the assumed `outputs` field -- see the UNVERIFIED LIVE note at the top of cloud.ts',
+        "this Cloud account's status response shape does not match the assumed `outputs` field -- see the UNVERIFIED LIVE note at the top of cloud.ts",
       );
     }
 

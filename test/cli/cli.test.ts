@@ -15,8 +15,18 @@ import { dirname } from 'node:path';
 import { main, type ComposedDeps } from '../../src/cli.js';
 import type { EntityDescription, Backend, Lens } from '../../src/contracts.js';
 import {
-  fakeDescriptionHash, fakeDeriveSeed, fakeBuildPrompt, fakeBuildQuestions, fakeBuildVariantQuestions,
-  makeFakeLens, fakeJudge, fakeStyleGate, makeFakePin, makeFakeBackend, makeThrowingBackend, makeFakeRegistry,
+  fakeDescriptionHash,
+  fakeDeriveSeed,
+  fakeBuildPrompt,
+  fakeBuildQuestions,
+  fakeBuildVariantQuestions,
+  makeFakeLens,
+  fakeJudge,
+  fakeStyleGate,
+  makeFakePin,
+  makeFakeBackend,
+  makeThrowingBackend,
+  makeFakeRegistry,
 } from '../ensure/fakes.js';
 import { defaultReslot, defaultEditPrompt, type EnsureDeps } from '../../src/ensure.js';
 
@@ -25,10 +35,20 @@ const fx = (name: string) => join(fixturesDir, name);
 
 function baseDesc(overrides: Partial<EntityDescription> = {}): EntityDescription {
   return {
-    id: 'brother-aldric', name: 'Brother Aldric', kind: 'npc',
-    species: 'human', bodyClass: 'stocky', age: 'elderly', face: 'weathered kind face',
-    hair: 'grey tonsure', garb: 'brown wool cassock', mood: 'serene', palette: 'muted brown and cream',
-    tags: [], packId: 'starter-fantasy', ...overrides,
+    id: 'brother-aldric',
+    name: 'Brother Aldric',
+    kind: 'npc',
+    species: 'human',
+    bodyClass: 'stocky',
+    age: 'elderly',
+    face: 'weathered kind face',
+    hair: 'grey tonsure',
+    garb: 'brown wool cassock',
+    mood: 'serene',
+    palette: 'muted brown and cream',
+    tags: [],
+    packId: 'starter-fantasy',
+    ...overrides,
   };
 }
 
@@ -42,8 +62,14 @@ let stderrSpy: any;
 beforeEach(() => {
   stdout = [];
   stderr = [];
-  stdoutSpy = vi.spyOn(process.stdout, 'write').mockImplementation((chunk: any) => { stdout.push(String(chunk)); return true; });
-  stderrSpy = vi.spyOn(process.stderr, 'write').mockImplementation((chunk: any) => { stderr.push(String(chunk)); return true; });
+  stdoutSpy = vi.spyOn(process.stdout, 'write').mockImplementation((chunk: any) => {
+    stdout.push(String(chunk));
+    return true;
+  });
+  stderrSpy = vi.spyOn(process.stderr, 'write').mockImplementation((chunk: any) => {
+    stderr.push(String(chunk));
+    return true;
+  });
 });
 afterEach(() => {
   stdoutSpy.mockRestore();
@@ -60,7 +86,19 @@ interface FakeCase {
 
 function makeComposed(fx_: FakeCase): ComposedDeps {
   const lenses: Lens[] = fx_.lensThrows
-    ? [makeFakeLens('siglip', 'siglip'), { name: 'ollama', family: 'ollama', ask: async () => { throw new Error('ollama down'); }, same: async () => { throw new Error('ollama down'); } }]
+    ? [
+        makeFakeLens('siglip', 'siglip'),
+        {
+          name: 'ollama',
+          family: 'ollama',
+          ask: async () => {
+            throw new Error('ollama down');
+          },
+          same: async () => {
+            throw new Error('ollama down');
+          },
+        },
+      ]
     : [makeFakeLens('siglip', 'siglip'), makeFakeLens('ollama', 'ollama')];
 
   const deps: EnsureDeps = {
@@ -70,9 +108,8 @@ function makeComposed(fx_: FakeCase): ComposedDeps {
     buildQuestions: fakeBuildQuestions,
     buildVariantQuestions: fakeBuildVariantQuestions,
     judge: fakeJudge,
-    styleGate: async (imagePath, plates) => fx_.styleGateRejectAll
-      ? { pass: false, score: 0.1 }
-      : fakeStyleGate(imagePath, plates),
+    styleGate: async (imagePath, plates) =>
+      fx_.styleGateRejectAll ? { pass: false, score: 0.1 } : fakeStyleGate(imagePath, plates),
     pin: makeFakePin(),
     registryOps: fx_.registry.ops,
     referencePlates: [fx('canonical.png')],
@@ -83,7 +120,9 @@ function makeComposed(fx_: FakeCase): ComposedDeps {
   return {
     workflowDir: '/wf',
     registryRootDefault: '/reg',
-    async buildEnsureDeps() { return { deps, lenses }; },
+    async buildEnsureDeps() {
+      return { deps, lenses };
+    },
     async makeBackend(name) {
       if (fx_.backendThrows) return makeThrowingBackend(name, fx_.backendThrows);
       return makeFakeBackend(name, () => fx('candidate-a.png'));
@@ -94,7 +133,10 @@ function makeComposed(fx_: FakeCase): ComposedDeps {
     },
     async checkLenses() {
       if (fx_.lensThrows) return [{ name: 'ollama', ok: false, detail: 'unreachable' }];
-      return [{ name: 'siglip', ok: true }, { name: 'ollama', ok: true }];
+      return [
+        { name: 'siglip', ok: true },
+        { name: 'ollama', ok: true },
+      ];
     },
   };
 }
@@ -207,12 +249,17 @@ describe('cli: variant', () => {
     const desc = baseDesc();
     const registry = makeFakeRegistry();
     await registry.ops.writeManifest('/reg', desc.packId, desc.id, {
-      descriptionHash: fakeDescriptionHash(desc), prompt: fakeBuildPrompt(desc),
+      descriptionHash: fakeDescriptionHash(desc),
+      prompt: fakeBuildPrompt(desc),
       seed: fakeDeriveSeed(desc.packId, desc.id, fakeDescriptionHash(desc)),
-      workflowId: 'qwen-sfhd.portrait', workflowSha256: 'fixture-workflow-sha256',
+      workflowId: 'qwen-sfhd.portrait',
+      workflowSha256: 'fixture-workflow-sha256',
       loras: [{ name: 'sfhd_style_v1', sha256: 'fixture-lora-sha256', strength: 0.8 }],
-      backend: 'local', model: 'qwen_image_2512_bf16.safetensors',
-      accepted: { questions: [], styleScore: 0.9 }, identity: {}, status: 'accepted',
+      backend: 'local',
+      model: 'qwen_image_2512_bf16.safetensors',
+      accepted: { questions: [], styleScore: 0.9 },
+      identity: {},
+      status: 'accepted',
     });
     const composed = makeComposed({ registry });
     const code = await main(['variant', '--entity', JSON.stringify(desc), '--kind', 'wounded'], composed);
@@ -301,7 +348,10 @@ describe('cli: accept', () => {
     const desc = baseDesc();
     const registry = makeFakeRegistry();
     const composed = makeComposed({ registry });
-    const code = await main(['accept', '--entity', JSON.stringify(desc), '--candidates', fixturesDir], composed);
+    const code = await main(
+      ['accept', '--entity', JSON.stringify(desc), '--candidates', fixturesDir],
+      composed,
+    );
     expect(code).toBe(0);
     const manifest = await registry.ops.readManifest('/reg', desc.packId, desc.id);
     expect(manifest?.backend).toBe('file');

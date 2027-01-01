@@ -144,7 +144,10 @@ export type Judge = (candidates: Candidate[], questions: Question[], lenses: Len
  *  This contract's `{ pass, score }` is Builder C's best guess; NEEDS:
  *  Builder B to confirm (ensure.ts reads both fields for the manifest's
  *  `accepted.styleScore`). */
-export type StyleGate = (imagePath: string, referencePlates: string[]) => Promise<{ pass: boolean; score: number }>;
+export type StyleGate = (
+  imagePath: string,
+  referencePlates: string[],
+) => Promise<{ pass: boolean; score: number }>;
 
 // ---------------------------------------------------------------------------
 // Builder A — src/backends/types.ts
@@ -282,7 +285,13 @@ export type RegistryOps = {
   /** `sourcePath` is a temp file the backend wrote; registry copies/moves it
    *  to `canonical.png` and returns the final path. */
   writeCanonical(root: string, packId: string, entityId: string, sourcePath: string): Promise<string>;
-  writeVariant(root: string, packId: string, entityId: string, kind: string, sourcePath: string): Promise<string>;
+  writeVariant(
+    root: string,
+    packId: string,
+    entityId: string,
+    kind: string,
+    sourcePath: string,
+  ): Promise<string>;
   writeManifest(root: string, packId: string, entityId: string, manifest: Manifest): Promise<string>;
   /** Writes the bundled placeholder silhouette and returns its path. */
   writeSilhouette(root: string, packId: string, entityId: string): Promise<string>;
