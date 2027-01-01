@@ -1,7 +1,6 @@
 // The portrait registry (design law §5; BUILD_SPEC.md Builder B,
-// src/registry/registry.ts). Filesystem layout and manifest shape exactly
-// as the design law lists; `ensure()`-style staleness decision (regenerate
-// only when `descriptionHash` changes) and the silhouette fallback (design
+// src/registry/registry.ts). Filesystem layout, cache eligibility
+// and the silhouette fallback (design
 // law §3, finding 36: "no wrong face ever ships") live here as primitives
 // that the orchestrator (Builder C's src/ensure.ts) calls -- this module
 // does not itself drive a backend or the gate.
@@ -110,14 +109,22 @@ export async function writeManifest(paths: RegistryPaths, manifest: Manifest): P
   await fs.writeFile(paths.manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, 'utf8');
 }
 
-/**
- * design law §5 / BUILD_SPEC.md Builder B: "`ensure()` semantics:
- * regenerate only when `descriptionHash` differs from the manifest." A
- * missing manifest always needs generation (brand-new entity).
- */
-export function needsRegeneration(existing: Manifest | null, descriptionHash: string): boolean {
-  if (!existing) return true;
-  return existing.descriptionHash !== descriptionHash;
+type RenderPin = Pick<Manifest, 'workflowSha256' | 'loras'>;
+
+/** The two-argument form checks acceptance and description. Renderers also
+ * supply their current pin so a changed workflow or LoRA stack invalidates the portrait. */
+export function needsRegeneration(
+  existing: (Pick<Manifest, 'descriptionHash' | 'status'> & RenderPin) | null,
+  descriptionHash: string,
+  current?: RenderPin,
+): boolean {
+  if (existing?.status !== 'accepted' || existing.descriptionHash !== descriptionHash) return true;
+  if (!current) return false;
+  if (existing.workflowSha256 !== current.workflowSha256 || !Array.isArray(existing.loras)) return true;
+  return current.loras.length !== existing.loras.length || current.loras.some((lora, i) => {
+    const saved = existing.loras[i];
+    return saved?.name !== lora.name || saved.sha256 !== lora.sha256 || saved.strength !== lora.strength;
+  });
 }
 
 export async function writeCanonical(paths: RegistryPaths, imageBytes: Uint8Array): Promise<void> {

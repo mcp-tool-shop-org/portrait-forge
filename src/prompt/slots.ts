@@ -102,6 +102,13 @@ const FROZEN_NEGATIVE =
 const BUST_SHOT = 'bust character concept, plain pale background';
 const THREE_QUARTER_SHOT = 'three-quarter character concept, plain pale background';
 
+function shotFor(desc: EntityDescription): string {
+  if (desc.tags?.includes('wide-shot')) {
+    return isMajor(desc) ? 'full-body character concept, plain pale background' : THREE_QUARTER_SHOT;
+  }
+  return isMajor(desc) ? THREE_QUARTER_SHOT : BUST_SHOT;
+}
+
 function isNonEmpty(value: string): boolean {
   return value.trim().length > 0;
 }
@@ -135,7 +142,7 @@ export function buildPrompt(desc: EntityDescription): BuiltPrompt {
   const garb = (desc.garb ?? '').trim();
   const mood = (desc.mood ?? '').trim();
   const paletteAccent = (desc.palette ?? '').trim();
-  const shot = isMajor(desc) ? THREE_QUARTER_SHOT : BUST_SHOT;
+  const shot = shotFor(desc);
 
   const slots: SlotValues = {
     styleToken: STYLE_TOKEN,
@@ -179,7 +186,7 @@ function buildContractPrompt(desc: EntityDescription): BuiltPrompt {
   const atoms = desc.contract?.atoms ?? [];
   const yes = atoms.filter((a) => a.expected === 'yes').map((a) => a.claim.trim()).filter(isNonEmpty);
   const no = atoms.filter((a) => a.expected === 'no').map((a) => a.claim.trim()).filter(isNonEmpty);
-  const shot = isMajor(desc) ? THREE_QUARTER_SHOT : BUST_SHOT;
+  const shot = shotFor(desc);
   const slots: SlotValues = {
     styleToken: STYLE_TOKEN,
     speciesBodyClass: yes.join(', '),
@@ -223,6 +230,7 @@ export function descriptionHash(desc: EntityDescription): string {
   // ignored by buildPrompt, so they must not move the hash either.
   const relevant = desc.contract ? {
     contract: { id: desc.contract.id, atoms: desc.contract.atoms },
+    ...(desc.tags?.includes('wide-shot') ? { wideShot: true } : {}),
     kind: desc.kind,
     major: isMajor(desc),
   } : {

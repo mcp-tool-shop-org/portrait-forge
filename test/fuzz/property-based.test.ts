@@ -285,8 +285,9 @@ describe('fuzz: registry path safety & staleness', () => {
     fc.assert(
       fc.property(fc.string({ maxLength: 64 }), fc.string({ maxLength: 64 }), (h1, h2) => {
         expect(needsRegeneration(null, h2)).toBe(true);
-        const fakeManifest = { descriptionHash: h1 } as Parameters<typeof needsRegeneration>[0];
+        const fakeManifest = { descriptionHash: h1, status: 'accepted' as const, workflowSha256: 'wf', loras: [] };
         expect(needsRegeneration(fakeManifest, h2)).toBe(h1 !== h2);
+        expect(needsRegeneration({ ...fakeManifest, status: 'silhouette' }, h1)).toBe(true);
       }),
       { numRuns: 100 },
     );
