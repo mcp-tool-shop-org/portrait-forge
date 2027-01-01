@@ -7,8 +7,15 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { composeRealDeps, main } from '../../src/cli.js';
 import { pinnedConstants } from '../../src/workflow/pin.js';
 
-vi.mock('node:fs', { spy: true });
-vi.mock('node:fs/promises', { spy: true });
+// Leave Node's stream constructors and internal filesystem methods intact.
+vi.mock(import('node:fs'), async (importOriginal) => {
+  const fs = await importOriginal();
+  return { ...fs, createReadStream: vi.fn(fs.createReadStream) };
+});
+vi.mock(import('node:fs/promises'), async (importOriginal) => {
+  const fs = await importOriginal();
+  return { ...fs, readFile: vi.fn(fs.readFile) };
+});
 
 let root: string;
 let override: string;
