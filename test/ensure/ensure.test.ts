@@ -15,6 +15,7 @@ import {
   type EnsureDeps, type EnsureOptions,
 } from '../../src/ensure.js';
 import type { EntityDescription } from '../../src/contracts.js';
+import { buildPrompt, descriptionHash } from '../../src/prompt/slots.js';
 import {
   fakeDescriptionHash, fakeDeriveSeed, fakeBuildPrompt, fakeBuildQuestions, fakeBuildVariantQuestions,
   makeFakeLens, makeThrowingLens, fakeJudge, fakeStyleGate, makeFakePin, makeFakeBackend, makeThrowingBackend,
@@ -131,9 +132,64 @@ describe('ensurePortrait — accept on round 1', () => {
     expect(second.manifest).toEqual(first.manifest);
     expect(backendCalls).toBe(callsAfterFirst); // no new renders
   });
+
+  it.each(['workflow', 'sha256', 'strength', 'name', 'removed'] as const)(
+    'rerenders for a changed pin (%s) and reuses the new accepted result', async change => {
+      const desc = baseDesc();
+      const deps = makeDeps();
+      const opts: EnsureOptions = {
+        deps, registryRoot: '/reg', workflowDir: '/wf', backend: makeFakeBackend('local', roundAwareImageFor),
+        lenses: [makeFakeLens('siglip', 'siglip'), makeFakeLens('ollama', 'ollama')],
+      };
+      expect((await ensurePortrait(desc, opts)).status).toBe('accepted');
+      const pin = makeFakePin();
+      const loras = pin.pinnedConstants().loras;
+      if (change === 'workflow') pin.sha256 = 'next-workflow';
+      else if (change === 'removed') loras.pop();
+      else if (change === 'strength') loras[0].strength += 0.1;
+      else loras[0][change] = 'new-value';
+      deps.pin = pin;
+      const result = await ensurePortrait(desc, opts);
+      expect(result.status).toBe('accepted');
+      expect(result.manifest.workflowSha256).toBe(pin.sha256);
+      expect(result.manifest.loras).toEqual(loras);
+      expect((await ensurePortrait(desc, opts)).status).toBe('cached');
+    },
+  );
 });
 
 describe('ensurePortrait — reject-then-accept on round 2 (re-slotted prompt)', () => {
+  it.each([false, true])('widens real contract prompts and gives retries fresh seeds (major=%s)', async major => {
+    const desc = { ...baseDesc(), major, contract: { id: 'char:aldric', atoms: [
+      { id: 'hair', claim: 'grey hair', expected: 'yes' as const, required: true },
+      { id: 'hat', claim: 'helmet', expected: 'no' as const, required: true },
+    ] } };
+    const seeds: number[] = [];
+    const deps = makeDeps({
+      buildPrompt: d => {
+        const built = buildPrompt(d);
+        return { ...built, slots: { ...built.slots } };
+      },
+      deriveSeed: () => Number.MAX_SAFE_INTEGER - 1,
+      styleGate: async path => ({ pass: path === fx('reslot-pass.png'), score: 1 }),
+    });
+    const result = await ensurePortrait(desc, {
+      deps, registryRoot: '/reg', workflowDir: '/wf',
+      backend: makeFakeBackend('local', (prefix, seed) => { seeds.push(seed); return roundAwareImageFor(prefix); }),
+      lenses: [makeFakeLens('siglip', 'siglip'), makeFakeLens('ollama', 'ollama')],
+    });
+    expect(result.status).toBe('accepted');
+    expect(seeds).toEqual([Number.MAX_SAFE_INTEGER - 1, Number.MAX_SAFE_INTEGER, 0, 1, 2, 3]);
+    expect(result.manifest.seed).toBe(1);
+    const first = buildPrompt(desc);
+    const retry = result.manifest.prompt;
+    expect(retry.positive).not.toBe(first.positive);
+    expect(retry.positive).toContain(major ? 'full-body' : 'three-quarter');
+    expect(retry.positive).toContain('grey hair');
+    expect(retry.negative).toEqual(first.negative);
+    expect(descriptionHash(desc)).not.toBe(descriptionHash(defaultReslot(desc)));
+  });
+
   it('rejects every round-1 candidate on a required question, then accepts round 2 after dropping the palette slot', async () => {
     const desc = baseDesc();
     const registry = makeFakeRegistry();

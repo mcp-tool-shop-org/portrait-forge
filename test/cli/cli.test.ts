@@ -168,6 +168,8 @@ describe('cli: ensure', () => {
     const code = await main(['ensure', '--entity', JSON.stringify(desc), '--backend', 'local'], composed);
     expect(code).toBe(4);
     expect(stdout.join('')).toContain('silhouette');
+    const retry = await main(['ensure', '--entity', JSON.stringify(desc), '--backend', 'local'], composed);
+    expect(retry).toBe(4);
   });
 
   it('exits 3 when the backend is unreachable', async () => {

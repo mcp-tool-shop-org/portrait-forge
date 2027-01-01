@@ -18,6 +18,7 @@
 import { createHash } from 'node:crypto';
 import { readdir } from 'node:fs/promises';
 import { join } from 'node:path';
+import { needsRegeneration } from './registry/registry.js';
 import type {
   EntityDescription, PromptResult, Candidate, Verdict, Lens, LensVote,
   Backend, WorkflowPin, Manifest, RegistryOps,
@@ -144,11 +145,7 @@ export interface EnsureResult {
 // Default helpers (Builder C's placeholders; overridable via EnsureDeps)
 // ---------------------------------------------------------------------------
 
-/** design §3: drop the palette slot, widen the shot. `desc.palette` is
- *  simply omitted; "widen the shot" has no dedicated EntityDescription field
- *  in the spec, so this default signals it via a convention tag
- *  (`wide-shot`) in `tags` — NEEDS: Builder B confirm the real convention
- *  buildPrompt(desc) reads for "widen the shot" if it differs. */
+/** Drop the palette slot and widen the framing without changing contract atoms. */
 export function defaultReslot(desc: EntityDescription): EntityDescription {
   const { palette: _palette, ...rest } = desc;
   const tags = Array.from(new Set([...(rest.tags ?? []), 'wide-shot']));
@@ -177,7 +174,9 @@ export async function ensurePortrait(desc: EntityDescription, opts: EnsureOption
 
   const hash = deps.descriptionHash(desc);
   const existing = await deps.registryOps.readManifest(opts.registryRoot, desc.packId, desc.id);
-  if (existing && existing.descriptionHash === hash) {
+  if (existing && !needsRegeneration(existing, hash, {
+    workflowSha256: deps.pin.sha256, loras: deps.pin.pinnedConstants().loras,
+  })) {
     const paths = deps.registryOps.paths(opts.registryRoot, desc.packId, desc.id);
     return { status: 'cached', manifest: existing, imagePath: paths.canonical };
   }
@@ -194,8 +193,9 @@ export async function ensurePortrait(desc: EntityDescription, opts: EnsureOption
 
     const candidates: Candidate[] = [];
     for (let i = 0; i < N; i++) {
-      // design §2: "generate N = 3 candidates (seed, seed+1, seed+2)".
-      const seed = seedBase + i;
+      // Allocate a fresh deterministic block per round, wrapping at 53 bits
+      // before converting back to a JSON number so adjacent seeds stay distinct.
+      const seed = Number(BigInt.asUintN(53, BigInt(seedBase) + BigInt(round * N + i)));
       const prefix = `${desc.packId}-${desc.id}-r${round}-${i}`;
       const graph = deps.pin.fillSlots({
         seed: String(seed),
