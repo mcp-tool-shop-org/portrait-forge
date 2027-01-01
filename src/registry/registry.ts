@@ -7,6 +7,7 @@
 import { promises as fs } from 'node:fs';
 import { join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import type { LensVote } from '../contracts.js';
 
 export interface LoraRef {
   name: string;
@@ -17,7 +18,7 @@ export interface LoraRef {
 export interface AcceptedQuestionRecord {
   q: string;
   expected: 'yes' | 'no';
-  answer: 'yes' | 'no';
+  answer: LensVote;
 }
 
 // design law §5: `manifest.json` = `{ descriptionHash, prompt, seed,

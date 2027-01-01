@@ -8,9 +8,10 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Readable, Writable } from 'node:stream';
 import type { Question } from './questions.js';
+import type { LensVote } from '../contracts.js';
 
 export interface LensAnswer {
-  answer: 'yes' | 'no';
+  answer: LensVote;
   score?: number;
 }
 
@@ -224,6 +225,13 @@ async function defaultReadImage(path: string): Promise<Buffer> {
   return readFile(path);
 }
 
+function parseVote(value: unknown): LensVote {
+  const token = typeof value === 'string' ? value.trim().toLowerCase() : value;
+  if (token === true || token === 'true' || token === 'yes') return 'yes';
+  if (token === false || token === 'false' || token === 'no') return 'no';
+  return 'unknown';
+}
+
 /**
  * `POST /api/chat` with `images: [base64]`, `format: 'json'`, `keep_alive` (5m default),
  * temperature 0, asking a strict yes/no JSON for a question; a same/different
@@ -250,7 +258,7 @@ export function createOllamaLens(options: OllamaLensOptions = {}): PairwiseLens 
       : {};
   }
 
-  async function chatJson(prompt: string, images: string[], numPredict = 64): Promise<Record<string, unknown>> {
+  async function chatJson(prompt: string, images: string[], numPredict = 64): Promise<Record<string, unknown> | undefined> {
     const res = await fetchFn(`${host}/api/chat`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
@@ -270,9 +278,16 @@ export function createOllamaLens(options: OllamaLensOptions = {}): PairwiseLens 
     if (!res.ok) {
       throw new Error(`ollama /api/chat failed: ${res.status} ${res.statusText}`);
     }
-    const body = (await res.json()) as { message?: { content?: string } };
-    const content = body?.message?.content ?? '{}';
-    return asRecord(JSON.parse(content));
+    try {
+      const body = (await res.json()) as { message?: { content?: unknown } };
+      const content = body?.message?.content;
+      if (typeof content !== 'string') return undefined;
+      return asRecord(JSON.parse(content));
+    } catch (err) {
+      // Token limits can cut off model output. Keep transport failures visible.
+      if (err instanceof SyntaxError) return undefined;
+      throw err;
+    }
   }
 
   return {
@@ -284,10 +299,7 @@ export function createOllamaLens(options: OllamaLensOptions = {}): PairwiseLens 
         'Answer strictly as JSON: {"answer": "yes" | "no"}. ' +
         `Question: ${question.text} Look only at what is visually depicted.`;
       const parsed = await chatJson(prompt, [b64]);
-      const answer = String(parsed.answer ?? '')
-        .trim()
-        .toLowerCase();
-      return { answer: answer === 'yes' ? 'yes' : 'no' };
+      return { answer: parseVote(parsed?.answer) };
     },
     async askMany(imagePath, questions) {
       if (questions.length === 0) return {};
@@ -298,14 +310,14 @@ export function createOllamaLens(options: OllamaLensOptions = {}): PairwiseLens 
         'strictly as JSON of the form {"answers": {"<id>": "yes" | "no", ...}} using the ids in brackets.\n' +
         list;
       const parsed = await chatJson(prompt, [b64], 16 * questions.length + 32);
+      if (!parsed) return {};
       const raw = parsed.answers !== undefined ? asRecord(parsed.answers) : parsed;
-      const out: Record<string, LensAnswer> = {};
+      const out: Record<string, LensAnswer> = Object.create(null);
       for (const q of questions) {
         if (!Object.hasOwn(raw, q.id)) continue;
-        const v = raw[q.id];
-        if (v === undefined || v === null) continue; // judge() falls back to ask() for this id
-        const answer = String(v).trim().toLowerCase();
-        out[q.id] = { answer: answer === 'yes' || answer === 'true' ? 'yes' : 'no' };
+        const answer = parseVote(raw[q.id]);
+        // judge() asks once more for each missing or ambiguous id.
+        if (answer !== 'unknown') out[q.id] = { answer };
       }
       return out;
     },
@@ -316,7 +328,7 @@ export function createOllamaLens(options: OllamaLensOptions = {}): PairwiseLens 
         'Are these two images the same individual character (allowing for a ' +
         'different pose, outfit, or damage), or a different character?';
       const parsed = await chatJson(prompt, [a, b]);
-      return { same: Boolean(parsed.same) };
+      return { same: parseVote(parsed?.same) === 'yes' };
     },
     async pairwise(imageA, imageB, description) {
       const [a, b] = await Promise.all([toBase64(imageA), toBase64(imageB)]);
@@ -325,6 +337,7 @@ export function createOllamaLens(options: OllamaLensOptions = {}): PairwiseLens 
         'Which of these two images (the first is "a", the second is "b") better ' +
         `matches this description: ${description}`;
       const parsed = await chatJson(prompt, [a, b]);
+      if (!parsed) throw new Error('ollama pairwise response was incomplete');
       const winner = parsed.winner === 'b' ? 'b' : 'a';
       return { winner, raw: parsed };
     },

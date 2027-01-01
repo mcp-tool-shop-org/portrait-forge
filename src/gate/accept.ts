@@ -5,6 +5,7 @@
 // ties break on the Ollama lens's pairwise call. Never an aesthetic score
 // anywhere in the ranking (finding 24, 28, 29).
 import type { Question, QuestionKind } from './questions.js';
+import type { LensVote } from '../contracts.js';
 import { hasPairwise, type Lens, type PairwiseLens } from './lenses.js';
 
 export interface Candidate {
@@ -17,7 +18,7 @@ export interface QuestionVerdict {
   kind: QuestionKind;
   expected: 'yes' | 'no';
   /** Each lens's family name -> its answer, e.g. `{ siglip: 'yes', ollama: 'yes' }`. */
-  answers: Record<string, 'yes' | 'no'>;
+  answers: Record<string, LensVote>;
   /** True only when every lens answered `expected` (design law §3: "both
    * lenses agree with `expected`"). */
   passed: boolean;
@@ -63,7 +64,7 @@ export async function judge(candidates: Candidate[], questions: Question[], lens
           return { family: lens.family, answer };
         }),
       );
-      const answers: Record<string, 'yes' | 'no'> = {};
+      const answers: Record<string, LensVote> = {};
       for (const r of perLens) answers[r.family] = r.answer;
       const allAgreeWithExpected = perLens.every((r) => r.answer === question.expected);
       questionResults.push({
