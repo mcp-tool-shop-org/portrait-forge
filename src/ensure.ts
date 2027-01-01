@@ -75,6 +75,10 @@ export class VariantRejectedError extends EnsureError {
   }
 }
 
+function attemptLenses(lenses: Lens[]): Lens[] {
+  return lenses.map(lens => lens.forAttempt?.() ?? lens);
+}
+
 function msgOf(err: unknown): string {
   return err instanceof Error ? err.message : String(err);
 }
@@ -247,7 +251,7 @@ export async function ensurePortrait(desc: EntityDescription, opts: EnsureOption
     const questions = deps.buildQuestions(desc);
     let verdicts: Verdict[];
     try {
-      verdicts = await deps.judge(styled, questions, opts.lenses);
+      verdicts = await deps.judge(styled, questions, attemptLenses(opts.lenses));
     } catch (err) {
       throw new LensFailureError(
         `judge failed (round ${round}): ${msgOf(err)}`,
@@ -360,9 +364,10 @@ export async function ensureVariant(
   }
 
   // design §2: "sameness check (both lenses)" — every lens must agree.
+  const lenses = attemptLenses(opts.lenses);
   let sameness: Array<{ same: boolean; score?: number }>;
   try {
-    sameness = await Promise.all(opts.lenses.map((l) => l.same(paths.canonical, image.path)));
+    sameness = await Promise.all(lenses.map((l) => l.same(paths.canonical, image.path)));
   } catch (err) {
     throw new LensFailureError(
       `sameness check failed for variant '${kind}': ${msgOf(err)}`,
@@ -375,7 +380,7 @@ export async function ensureVariant(
   const variantQuestions = deps.buildVariantQuestions(desc, kind);
   let verdicts: Verdict[];
   try {
-    verdicts = await deps.judge([{ index: 0, seed, imagePath: image.path }], variantQuestions, opts.lenses);
+    verdicts = await deps.judge([{ index: 0, seed, imagePath: image.path }], variantQuestions, lenses);
   } catch (err) {
     throw new LensFailureError(
       `variant question judge failed for '${kind}': ${msgOf(err)}`,
@@ -390,7 +395,7 @@ export async function ensureVariant(
 
   const identityScores: Record<string, number> = {};
   sameness.forEach((s, idx) => {
-    identityScores[opts.lenses[idx]?.name ?? `lens${idx}`] = s.score ?? (s.same ? 1 : 0);
+    identityScores[lenses[idx]?.name ?? `lens${idx}`] = s.score ?? (s.same ? 1 : 0);
   });
   const values = Object.values(identityScores);
   const avgIdentity = values.length > 0 ? values.reduce((a, b) => a + b, 0) / values.length : 1;
@@ -467,7 +472,7 @@ export async function acceptCandidates(
     const questions = deps.buildQuestions(desc);
     let verdicts: Verdict[];
     try {
-      verdicts = await deps.judge(styled, questions, opts.lenses);
+      verdicts = await deps.judge(styled, questions, attemptLenses(opts.lenses));
     } catch (err) {
       throw new LensFailureError(`judge failed: ${msgOf(err)}`, 'confirm both lenses (siglip, ollama) are reachable');
     }

@@ -884,49 +884,49 @@
                 {
                   "inner": [
                     {
-                      "line": 175,
+                      "line": 179,
                       "name": "descriptionHash",
                       "target": null
                     },
                     {
-                      "line": 177,
+                      "line": 181,
                       "name": "needsRegeneration",
                       "target": {
                         "file": "src/registry/registry.ts"
                       }
                     },
                     {
-                      "line": 184,
+                      "line": 188,
                       "name": "deriveSeed",
                       "target": null
                     },
                     {
-                      "line": 190,
+                      "line": 194,
                       "name": "reslot",
                       "target": null
                     },
                     {
-                      "line": 191,
+                      "line": 195,
                       "name": "buildPrompt",
                       "target": null
                     },
                     {
-                      "line": 233,
+                      "line": 237,
                       "name": "styleGate",
                       "target": null
                     },
                     {
-                      "line": 247,
+                      "line": 251,
                       "name": "buildQuestions",
                       "target": null
                     },
                     {
-                      "line": 250,
+                      "line": 254,
                       "name": "judge",
                       "target": null
                     },
                     {
-                      "line": 285,
+                      "line": 289,
                       "name": "buildPrompt",
                       "target": null
                     }
@@ -953,22 +953,22 @@
                 {
                   "inner": [
                     {
-                      "line": 335,
+                      "line": 339,
                       "name": "editPrompt",
                       "target": null
                     },
                     {
-                      "line": 336,
+                      "line": 340,
                       "name": "deriveSeed",
                       "target": null
                     },
                     {
-                      "line": 375,
+                      "line": 380,
                       "name": "buildVariantQuestions",
                       "target": null
                     },
                     {
-                      "line": 378,
+                      "line": 383,
                       "name": "judge",
                       "target": null
                     }
@@ -1007,49 +1007,49 @@
                 {
                   "inner": [
                     {
-                      "line": 175,
+                      "line": 179,
                       "name": "descriptionHash",
                       "target": null
                     },
                     {
-                      "line": 177,
+                      "line": 181,
                       "name": "needsRegeneration",
                       "target": {
                         "file": "src/registry/registry.ts"
                       }
                     },
                     {
-                      "line": 184,
+                      "line": 188,
                       "name": "deriveSeed",
                       "target": null
                     },
                     {
-                      "line": 190,
+                      "line": 194,
                       "name": "reslot",
                       "target": null
                     },
                     {
-                      "line": 191,
+                      "line": 195,
                       "name": "buildPrompt",
                       "target": null
                     },
                     {
-                      "line": 233,
+                      "line": 237,
                       "name": "styleGate",
                       "target": null
                     },
                     {
-                      "line": 247,
+                      "line": 251,
                       "name": "buildQuestions",
                       "target": null
                     },
                     {
-                      "line": 250,
+                      "line": 254,
                       "name": "judge",
                       "target": null
                     },
                     {
-                      "line": 285,
+                      "line": 289,
                       "name": "buildPrompt",
                       "target": null
                     }
@@ -1070,32 +1070,32 @@
                 {
                   "inner": [
                     {
-                      "line": 421,
+                      "line": 426,
                       "name": "descriptionHash",
                       "target": null
                     },
                     {
-                      "line": 422,
+                      "line": 427,
                       "name": "deriveSeed",
                       "target": null
                     },
                     {
-                      "line": 446,
+                      "line": 451,
                       "name": "buildPrompt",
                       "target": null
                     },
                     {
-                      "line": 453,
+                      "line": 458,
                       "name": "styleGate",
                       "target": null
                     },
                     {
-                      "line": 467,
+                      "line": 472,
                       "name": "buildQuestions",
                       "target": null
                     },
                     {
-                      "line": 470,
+                      "line": 475,
                       "name": "judge",
                       "target": null
                     }
@@ -1116,7 +1116,7 @@
           ]
         },
         {
-          "hash": "f009ef104b36dea7092430db39b3bad727bb67d914cb2ff9e4425a84735c8f6e",
+          "hash": "0bf8dc8cf1e385553db3efd1b6076d4646ba30ba818e4828e8ccd31a1973d891",
           "path": "src/contracts.ts"
         },
         {
@@ -1133,120 +1133,120 @@
             {
               "in": "ensurePortrait",
               "kind": "catch",
-              "line": 209
+              "line": 213
             },
             {
               "in": "ensurePortrait",
               "kind": "throw",
-              "line": 210
+              "line": 214
             },
             {
               "in": "ensurePortrait",
               "kind": "throw",
-              "line": 217
+              "line": 221
             },
             {
               "in": "ensurePortrait",
               "kind": "catch",
-              "line": 234
+              "line": 238
             },
             {
               "in": "ensurePortrait",
               "kind": "throw",
-              "line": 235
+              "line": 239
             },
             {
               "in": "ensurePortrait",
               "kind": "catch",
-              "line": 251
+              "line": 255
             },
             {
               "in": "ensurePortrait",
               "kind": "throw",
-              "line": 252
+              "line": 256
             },
             {
               "in": "ensureVariant",
               "kind": "throw",
-              "line": 332
-            },
-            {
-              "in": "ensureVariant",
-              "kind": "catch",
-              "line": 348
-            },
-            {
-              "in": "ensureVariant",
-              "kind": "throw",
-              "line": 349
-            },
-            {
-              "in": "ensureVariant",
-              "kind": "throw",
-              "line": 356
+              "line": 336
             },
             {
               "in": "ensureVariant",
               "kind": "catch",
-              "line": 366
+              "line": 352
             },
             {
               "in": "ensureVariant",
               "kind": "throw",
-              "line": 367
-            },
-            {
-              "in": "ensureVariant",
-              "kind": "catch",
-              "line": 379
+              "line": 353
             },
             {
               "in": "ensureVariant",
               "kind": "throw",
-              "line": 380
+              "line": 360
+            },
+            {
+              "in": "ensureVariant",
+              "kind": "catch",
+              "line": 371
             },
             {
               "in": "ensureVariant",
               "kind": "throw",
-              "line": 388
+              "line": 372
+            },
+            {
+              "in": "ensureVariant",
+              "kind": "catch",
+              "line": 384
+            },
+            {
+              "in": "ensureVariant",
+              "kind": "throw",
+              "line": 385
+            },
+            {
+              "in": "ensureVariant",
+              "kind": "throw",
+              "line": 393
             },
             {
               "in": "acceptCandidates",
               "kind": "catch",
-              "line": 427
+              "line": 432
             },
             {
               "in": "acceptCandidates",
               "kind": "throw",
-              "line": 428
+              "line": 433
             },
             {
               "in": "acceptCandidates",
               "kind": "throw",
-              "line": 434
+              "line": 439
             },
             {
               "in": "acceptCandidates",
               "kind": "catch",
-              "line": 454
+              "line": 459
             },
             {
               "in": "acceptCandidates",
               "kind": "throw",
-              "line": 455
+              "line": 460
             },
             {
               "in": "acceptCandidates",
               "kind": "catch",
-              "line": 471
+              "line": 476
             },
             {
               "in": "acceptCandidates",
               "kind": "throw",
-              "line": 472
+              "line": 477
             }
           ],
-          "hash": "cfbf4ac17ed29f8a61875e444fd38795f716fb466ba8a843cd3e74f058c3756a",
+          "hash": "a4879551089c66d4ee50eaa60247da373a2043779f7e679f56d17f5b6f00616c",
           "importsFiles": [
             "src/contracts.ts",
             "src/registry/registry.ts"
@@ -1256,49 +1256,49 @@
             {
               "calls": [
                 {
-                  "line": 175,
+                  "line": 179,
                   "name": "descriptionHash",
                   "target": null
                 },
                 {
-                  "line": 177,
+                  "line": 181,
                   "name": "needsRegeneration",
                   "target": {
                     "file": "src/registry/registry.ts"
                   }
                 },
                 {
-                  "line": 184,
+                  "line": 188,
                   "name": "deriveSeed",
                   "target": null
                 },
                 {
-                  "line": 190,
+                  "line": 194,
                   "name": "reslot",
                   "target": null
                 },
                 {
-                  "line": 191,
+                  "line": 195,
                   "name": "buildPrompt",
                   "target": null
                 },
                 {
-                  "line": 233,
+                  "line": 237,
                   "name": "styleGate",
                   "target": null
                 },
                 {
-                  "line": 247,
+                  "line": 251,
                   "name": "buildQuestions",
                   "target": null
                 },
                 {
-                  "line": 250,
+                  "line": 254,
                   "name": "judge",
                   "target": null
                 },
                 {
-                  "line": 285,
+                  "line": 289,
                   "name": "buildPrompt",
                   "target": null
                 }
@@ -1311,22 +1311,22 @@
             {
               "calls": [
                 {
-                  "line": 335,
+                  "line": 339,
                   "name": "editPrompt",
                   "target": null
                 },
                 {
-                  "line": 336,
+                  "line": 340,
                   "name": "deriveSeed",
                   "target": null
                 },
                 {
-                  "line": 375,
+                  "line": 380,
                   "name": "buildVariantQuestions",
                   "target": null
                 },
                 {
-                  "line": 378,
+                  "line": 383,
                   "name": "judge",
                   "target": null
                 }
@@ -1339,32 +1339,32 @@
             {
               "calls": [
                 {
-                  "line": 421,
+                  "line": 426,
                   "name": "descriptionHash",
                   "target": null
                 },
                 {
-                  "line": 422,
+                  "line": 427,
                   "name": "deriveSeed",
                   "target": null
                 },
                 {
-                  "line": 446,
+                  "line": 451,
                   "name": "buildPrompt",
                   "target": null
                 },
                 {
-                  "line": 453,
+                  "line": 458,
                   "name": "styleGate",
                   "target": null
                 },
                 {
-                  "line": 467,
+                  "line": 472,
                   "name": "buildQuestions",
                   "target": null
                 },
                 {
-                  "line": 470,
+                  "line": 475,
                   "name": "judge",
                   "target": null
                 }
@@ -1426,27 +1426,32 @@
               "line": 132
             },
             {
+              "in": "attemptReader",
+              "kind": "throw",
+              "line": 251
+            },
+            {
               "in": "chatJson",
               "kind": "throw",
-              "line": 279
+              "line": 302
             },
             {
               "in": "chatJson",
               "kind": "catch",
-              "line": 286
+              "line": 309
             },
             {
               "in": "chatJson",
               "kind": "throw",
-              "line": 289
+              "line": 312
             },
             {
               "in": "pairwise",
               "kind": "throw",
-              "line": 340
+              "line": 363
             }
           ],
-          "hash": "8d9fad8b26d983bef60b7f81a11249e290fb68480a66e35b6c9e49e63c3dff74",
+          "hash": "f772e8d38352e26c5e1216c3ce0d3c595c22d89f15b3d0ecf8d6fb03cd86b026",
           "importOrder": [
             "src/gate/questions.ts",
             "src/contracts.ts"
@@ -1583,7 +1588,7 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 14,
+          "reads": 15,
           "where": [
             "caller"
           ],
@@ -1598,13 +1603,13 @@
           "writes": 2
         }
       ],
-      "outsideReads": 14,
+      "outsideReads": 15,
       "outsideWrites": 17,
       "role": "code",
       "testRunners": [
         "vitest"
       ],
-      "testedBy": 16,
+      "testedBy": 17,
       "unresolvedSites": 0
     },
     {
@@ -1868,7 +1873,7 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "1428054633bafd4ff2aa7b545757b87258b2777bb47d55ab982525c8b9d2c8bb",
+          "hash": "7735a2b1b9d140f92feb64c0b5b3729fdbb1cc3678ac6165e94e2c316f4658c4",
           "importNames": [
             {
               "form": "import",
@@ -1909,11 +1914,11 @@
           "testFramework": "vitest"
         },
         {
-          "hash": "483d6108d282b2f71f4b0dbc97555095d187539f85a9746c61ec053cc0112549",
+          "hash": "64d63cff7b8c91d3b53490a05d427a65dab23acd091d1c1c53351fe6da2cdc83",
           "importNames": [
             {
               "form": "import",
-              "line": 8,
+              "line": 9,
               "names": [
                 {
                   "name": "describe"
@@ -1931,6 +1936,7 @@
             }
           ],
           "importOrder": [
+            "src/gate/lenses.ts",
             "src/ensure.ts",
             "src/contracts.ts",
             "src/prompt/slots.ts",
@@ -1939,6 +1945,7 @@
           "importsFiles": [
             "src/contracts.ts",
             "src/ensure.ts",
+            "src/gate/lenses.ts",
             "src/prompt/slots.ts",
             "test/ensure/fakes.ts"
           ],
@@ -2115,6 +2122,42 @@
             }
           ],
           "path": "test/gate/accept.test.ts",
+          "testFramework": "vitest"
+        },
+        {
+          "hash": "9722df4d9ab93efa9b64cd41b16355ad4ed02ce0dd07baa7a5e2367be1630ba3",
+          "importNames": [
+            {
+              "form": "import",
+              "line": 1,
+              "names": [
+                {
+                  "name": "expect"
+                },
+                {
+                  "name": "it"
+                },
+                {
+                  "name": "vi"
+                }
+              ],
+              "purl": "pkg:npm/vitest",
+              "specifier": "vitest",
+              "typeOnly": false
+            }
+          ],
+          "importsFiles": [
+            "src/gate/accept.ts",
+            "src/gate/lenses.ts",
+            "src/gate/questions.ts"
+          ],
+          "packages": [
+            {
+              "manifest": "package.json",
+              "purl": "pkg:npm/vitest"
+            }
+          ],
+          "path": "test/gate/image-reuse.test.ts",
           "testFramework": "vitest"
         },
         {
@@ -2537,7 +2580,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 18
+          "files": 19
         }
       ],
       "readers": [],
@@ -2654,7 +2697,7 @@
         },
         {
           "config": "vitest.config.ts",
-          "files": 15,
+          "files": 16,
           "job": "verify",
           "runner": "vitest",
           "step": "Verify (typecheck + test)",
@@ -2828,8 +2871,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "6d1cca5a1a2993d3514687198d8abe7bf62f8996",
-    "tracked": 79
+    "commit": "1fb3c38f30f68023a552f17e2084c1141dfc584a",
+    "tracked": 80
   },
   "landings": [
     {
@@ -3077,6 +3120,6 @@
   "packagesPublished": [],
   "submodules": [],
   "symlinks": [],
-  "testFiles": 27,
+  "testFiles": 28,
   "unassigned": []
 }

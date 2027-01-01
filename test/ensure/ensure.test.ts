@@ -5,6 +5,7 @@
 // shape; error normalization (backend/lens failures); ensureVariant's
 // sameness + own-questions path and its rejection; acceptCandidates.
 
+import { createOllamaLens } from '../../src/gate/lenses.js';
 import { describe, it, expect } from 'vitest';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -14,7 +15,7 @@ import {
   defaultReslot, defaultEditPrompt,
   type EnsureDeps, type EnsureOptions,
 } from '../../src/ensure.js';
-import type { EntityDescription } from '../../src/contracts.js';
+import type { EntityDescription, Lens } from '../../src/contracts.js';
 import { buildPrompt, descriptionHash } from '../../src/prompt/slots.js';
 import {
   fakeDescriptionHash, fakeDeriveSeed, fakeBuildPrompt, fakeBuildQuestions, fakeBuildVariantQuestions,
@@ -190,6 +191,33 @@ describe('ensurePortrait — reject-then-accept on round 2 (re-slotted prompt)',
     expect(descriptionHash(desc)).not.toBe(descriptionHash(defaultReslot(desc)));
   });
 
+  it('reads new bytes after a rejected render retries at the same path', async () => {
+    let round = 0;
+    const reads: number[] = [];
+    const backend = makeFakeBackend('local', () => {
+      round++;
+      return 'output.png';
+    });
+    const lens = createOllamaLens({
+      readImage: async () => {
+        reads.push(round);
+        return Buffer.from(String(round));
+      },
+      fetchFn: async (_, init) => {
+        const { images } = JSON.parse(String(init?.body)).messages[0];
+        const answer = Buffer.from(images[0], 'base64').toString() === '2' ? 'yes' : 'no';
+        return Response.json({ message: { content: JSON.stringify({ answer }) } });
+      },
+    });
+    const result = await ensurePortrait(baseDesc(), {
+      backend, registryRoot: '/reg', workflowDir: '/wf', N: 1,
+      lenses: [makeFakeLens('siglip', 'siglip'), lens as unknown as Lens],
+      deps: makeDeps({ buildQuestions: desc => fakeBuildQuestions(desc).slice(0, 2) }),
+    });
+    expect(result.status).toBe('accepted');
+    expect(reads).toEqual([1, 2]);
+  });
+
   it('rejects every round-1 candidate on a required question, then accepts round 2 after dropping the palette slot', async () => {
     const desc = baseDesc();
     const registry = makeFakeRegistry();
@@ -319,6 +347,35 @@ describe('ensureVariant — edit from canonical with sameness + the variant\'s o
     });
   }
 
+  it('reads each variant image once per render even when the backend overwrites the same path', async () => {
+    const desc = baseDesc();
+    const registry = makeFakeRegistry();
+    await seedCanonical(registry, desc);
+    const deps = makeDeps({ registryOps: registry.ops });
+    const backend = makeFakeBackend('file', () => 'variant.png');
+    const reads: string[] = [];
+    const payloads: string[][] = [];
+    let version = 0;
+    const lens = createOllamaLens({
+      readImage: async path => {
+        reads.push(path);
+        return Buffer.from(path === 'variant.png' ? String(version) : 'canonical');
+      },
+      fetchFn: async (_, init) => {
+        const { images } = JSON.parse(String(init?.body)).messages[0];
+        payloads.push(images.map((s: string) => Buffer.from(s, 'base64').toString()));
+        return Response.json({ message: { content: '{"same":true,"answer":"yes"}' } });
+      },
+    });
+    for (version = 1; version <= 2; version++) {
+      await ensureVariant(desc, 'wounded', {
+        backend, registryRoot: '/reg', lenses: [makeFakeLens('siglip', 'siglip'), lens as unknown as Lens],
+        workflowDir: '/wf', deps,
+      });
+    }
+    expect(payloads).toEqual([['canonical', '1'], ['1'], ['canonical', '2'], ['2']]);
+    expect(reads).toHaveLength(4);
+  });
   it('accepts a variant when both lenses agree on sameness and the variant question passes', async () => {
     const desc = baseDesc();
     const registry = makeFakeRegistry();
