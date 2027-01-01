@@ -18,7 +18,7 @@
 //   POST /api/prompt                  { prompt: <graph>, extra_data?: { api_key_comfy_org } } -> { prompt_id, error? }
 //   GET  /api/job/{prompt_id}/status  -> { status: 'success' | 'error' | 'non_retryable_error' | 'lost' | 'cancelled' | <in-flight> }
 //   POST /api/upload/image            multipart form (image, type, overwrite) -> { name, subfolder }
-//   GET  /api/view?filename=&subfolder=&type=  -> 302 redirect to a signed download URL (fetch follows it automatically)
+//   GET  /api/view?filename=&subfolder=&type=  -> 302 redirect to a signed download URL (manual redirects, no credentials on storage requests)
 //   GET  /api/object_info             -> same shape as local ComfyUI's /object_info
 //
 // The docs do not show what a "success" status response contains beyond the
@@ -68,8 +68,17 @@ export class CloudComfyBackend implements Backend {
   private readonly retryBaseDelayMs: number;
 
   constructor(opts: CloudBackendOptions = {}) {
-    this.baseUrl = (opts.baseUrl ?? process.env.COMFY_CLOUD_URL ?? DEFAULT_BASE_URL).replace(/\/$/, '');
     this.apiKey = opts.apiKey ?? process.env.COMFY_CLOUD_API_KEY;
+    const raw = opts.baseUrl ?? process.env.COMFY_CLOUD_URL ?? DEFAULT_BASE_URL;
+    const endpoint = URL.canParse(raw) ? new URL(raw) : null;
+    const loopback = endpoint && opts.baseUrl && ['127.0.0.1', '[::1]'].includes(endpoint.hostname);
+    if (!endpoint || endpoint.username || endpoint.password || endpoint.search || endpoint.hash ||
+        endpoint.pathname !== '/' || (endpoint.origin !== DEFAULT_BASE_URL &&
+          !(loopback && ['http:', 'https:'].includes(endpoint.protocol) && (!this.apiKey || opts.apiKey)))) {
+      throw makeError(ERROR_CODES.CLOUD_UNREACHABLE, 'Invalid Comfy Cloud API origin',
+        'Use https://cloud.comfy.org or an explicit loopback test endpoint and test key.');
+    }
+    this.baseUrl = endpoint.origin;
     this.fetchImpl = opts.fetchImpl ?? fetch;
     this.pollIntervalMs = opts.pollIntervalMs ?? 2000;
     this.defaultTimeoutMs = opts.defaultTimeoutMs ?? 10 * 60 * 1000;
@@ -96,7 +105,7 @@ export class CloudComfyBackend implements Backend {
     let lastErr: unknown;
     for (let attempt = 0; attempt <= this.maxRetries; attempt++) {
       try {
-        return await this.fetchImpl(url, init);
+        return await this.fetchImpl(url, { ...init, redirect: 'manual', credentials: 'omit' });
       } catch (err) {
         lastErr = err;
         if (attempt < this.maxRetries) {
@@ -109,6 +118,25 @@ export class CloudComfyBackend implements Backend {
       `portrait-forge: could not reach Comfy Cloud at ${this.baseUrl}: ${String((lastErr as Error)?.message ?? lastErr)}`,
       'confirm network access to cloud.comfy.org and that COMFY_CLOUD_URL (if set) is correct',
     );
+  }
+
+  private async download(url: string): Promise<Response> {
+    let current = new URL(url);
+    let authenticated = true;
+    for (let hop = 0; hop <= 5; hop++) {
+      const response = await this.fetchWithRetry(current.href,
+        authenticated ? { headers: this.authHeaders() } : {});
+      if (![301, 302, 303, 307, 308].includes(response.status)) return response;
+      await response.body?.cancel();
+      const location = response.headers.get('location');
+      if (!location || !URL.canParse(location, current)) break;
+      current = new URL(location, current);
+      if (current.username || current.password) break;
+      if (current.origin !== this.baseUrl) authenticated = false;
+      if (!authenticated && current.protocol !== 'https:') break;
+    }
+    throw makeError(ERROR_CODES.GENERATION_FAILED, 'Invalid or excessive image redirects',
+      'Request a fresh signed HTTPS download URL.');
   }
 
   async checkReady(requiredNodeClasses: string[]): Promise<void> {
@@ -191,6 +219,9 @@ export class CloudComfyBackend implements Backend {
       throw makeError(ERROR_CODES.GENERATION_FAILED, `portrait-forge: Comfy Cloud rejected the graph: ${submitBody.error}`, 'fix the named node inputs in the workflow file');
     }
     const promptId = submitBody.prompt_id;
+    if (typeof promptId !== 'string' || !promptId || promptId === '.' || promptId === '..') {
+      throw makeError(ERROR_CODES.GENERATION_FAILED, 'Invalid job identifier', 'Check the submission response.');
+    }
 
     const deadline = Date.now() + timeoutMs;
     let statusBody: JobStatusBody | undefined;
@@ -198,7 +229,7 @@ export class CloudComfyBackend implements Backend {
       if (opts.signal?.aborted) {
         throw makeError(ERROR_CODES.GENERATION_FAILED, 'portrait-forge: run aborted', 'the caller cancelled the request');
       }
-      const statusRes = await this.fetchWithRetry(`${this.baseUrl}/api/job/${promptId}/status`, { headers: this.authHeaders() });
+      const statusRes = await this.fetchWithRetry(`${this.baseUrl}/api/job/${encodeURIComponent(promptId)}/status`, { headers: this.authHeaders() });
       if (statusRes.ok) {
         const body = (await statusRes.json()) as JobStatusBody;
         if (body.status === 'success') {
@@ -218,7 +249,7 @@ export class CloudComfyBackend implements Backend {
     if (!statusBody) {
       throw makeError(
         ERROR_CODES.GENERATION_TIMEOUT,
-        `portrait-forge: timed out waiting for /api/job/${promptId}/status after ${timeoutMs}ms`,
+        `portrait-forge: timed out waiting for /api/job/${encodeURIComponent(promptId)}/status after ${timeoutMs}ms`,
         'increase RunOptions.timeoutMs, or check the Comfy Cloud dashboard for a stuck job',
       );
     }
@@ -231,7 +262,7 @@ export class CloudComfyBackend implements Backend {
         subfolder: imgRef.subfolder ?? '',
         type: imgRef.type ?? 'output',
       });
-      const viewRes = await this.fetchWithRetry(`${this.baseUrl}/api/view?${params.toString()}`, { headers: this.authHeaders() });
+      const viewRes = await this.download(this.baseUrl + '/api/view?' + params.toString());
       if (!viewRes.ok) {
         throw makeError(
           ERROR_CODES.GENERATION_FAILED,
