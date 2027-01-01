@@ -76,6 +76,22 @@ export async function judge(candidates: Candidate[], questions: Question[], lens
       });
     }
 
+    // A child cannot pass on its own if an ancestor failed. Keep the actual
+    // lens votes in the report even when a dependency disqualifies the result.
+    const indices = new Map(questions.map((question, i) => [question.id, i]));
+    for (const [index, question] of questions.entries()) {
+      const seen = new Set([question.id]);
+      let parent = question.depends_on;
+      while (parent) {
+        const parentIndex = indices.get(parent);
+        if (parentIndex === undefined || seen.has(parent) || !questionResults[parentIndex].passed) {
+          questionResults[index].passed = false;
+          break;
+        }
+        seen.add(parent);
+        parent = questions[parentIndex].depends_on;
+      }
+    }
     const requiredResults = questionResults.filter((_, i) => questions[i]?.required);
     const passedRequired = requiredResults.filter((r) => r.passed).length;
 
