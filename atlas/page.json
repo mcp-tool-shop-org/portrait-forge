@@ -21,57 +21,54 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 5,
+      "added": 4,
       "assigned": 0,
-      "changed": 15,
+      "changed": 19,
       "moved": 0,
-      "parts": 4,
+      "parts": 5,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "CI (.github/workflows/ci.yml) is a new door. It starts on a pull request to main touching 9 paths; on a push to main touching 9 paths; or by hand. It runs test/backends/cloud.test.ts, test/backends/file.test.ts, test/backends/local.test.ts and 7 more. It builds src/.",
+        "sentence": "CI's pull request trigger no longer names `.github/workflows/**`, `package-lock.json`, `package.json`, `references/**`, `src/**`, `test/**`, `tsconfig.json`, `vitest.config.ts` and `workflows/**`.",
         "subjects": [
-          ".github/workflows/ci.yml",
-          "src/",
-          "test/backends/cloud.test.ts",
-          "test/backends/file.test.ts",
-          "test/backends/local.test.ts",
-          "test/backends/pin.test.ts",
-          "test/cli/",
-          "test/ensure/ensure.test.ts",
-          "test/fuzz/",
-          "test/gate/",
-          "test/prompt/",
-          "test/registry/"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "OpenSSF Scorecard (.github/workflows/scorecard.yml) is a new door. It starts on a `branch_protection_rule` event; on a schedule (`23 11 * * 1`), Monday at 11:23 UTC; or by hand. It runs no file this map can see.",
-        "subjects": [
-          ".github/workflows/scorecard.yml"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "tsconfig.json is now read by .github/workflows/ci.yml.",
-        "subjects": [
-          "tsconfig.json",
           ".github/workflows/ci.yml"
         ]
       },
       {
+        "kind": "door",
+        "sentence": "CI's push trigger now also names `scripts/**`.",
+        "subjects": [
+          ".github/workflows/ci.yml"
+        ]
+      },
+      {
+        "kind": "door",
+        "sentence": "CI now also runs test/bridge/roster.mjs.",
+        "subjects": [
+          ".github/workflows/ci.yml",
+          "test/bridge/roster.mjs"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "scripts/from-contracts.mjs is now read by test/bridge/roster.mjs.",
+        "subjects": [
+          "scripts/from-contracts.mjs",
+          "test/bridge/roster.mjs"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "5 files added and 15 changed content, across 4 parts.",
+        "sentence": "4 files added and 19 changed content, across 5 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "30c8b9c758bcbc55607a09bf759d63bef4f27be7",
-      "generatedAt": "2026-12-05T18:33:04.523Z"
+      "commit": "6a925755946a43619b8b069241d0a15fbfef04a8",
+      "generatedAt": "2026-12-08T22:09:37.475Z"
     },
     "unchanged": false
   },
@@ -80,9 +77,9 @@
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "6a925755946a43619b8b069241d0a15fbfef04a8",
+  "commit": "6d1cca5a1a2993d3514687198d8abe7bf62f8996",
   "defaultBranch": "main",
-  "derived": "8 parts, mostly TypeScript (29 files), JavaScript (6), Python (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 2 parts. portrait-forge is a command of a private package (nothing ships it).",
+  "derived": "8 parts, mostly TypeScript (32 files), JavaScript (7), Python (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 2 parts. portrait-forge is a command of a private package (nothing ships it).",
   "doors": [
     {
       "builds": [
@@ -105,10 +102,11 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 14
+          "files": 18
         }
       ],
       "runs": [
+        "test/bridge/roster.mjs",
         "test/backends/cloud.test.ts",
         "test/backends/file.test.ts",
         "test/backends/local.test.ts",
@@ -120,13 +118,13 @@
         "test/prompt/",
         "test/registry/"
       ],
-      "runsCount": 10,
-      "runsMore": 9,
+      "runsCount": 11,
+      "runsMore": 13,
       "sends": [],
       "stages": [],
       "triggers": [
-        "on a pull request to main touching 9 paths",
-        "on a push to main touching 9 paths",
+        "on a pull request to main",
+        "on a push to main touching 10 paths",
         "or by hand"
       ]
     },
@@ -217,12 +215,12 @@
       ]
     }
   ],
-  "generatedAt": "2026-12-08T22:09:37.475Z",
+  "generatedAt": "2027-01-01T08:39:29.233Z",
   "limits": [
     "1 write and 1 read use paths built at run time and are not named here.",
-    "20 writes and 20 reads go to a path their caller passes, not to this repository.",
+    "20 writes and 18 reads go to a path their caller passes, not to this repository.",
     "2 writes go to the directory the command is run in (_smoke/) or a path their caller passes, not to this repository.",
-    "1 command is built at run time and not followed.",
+    "2 commands are built at run time and not followed.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
   ],
   "mainDoor": ".github/workflows/ci.yml",
@@ -240,32 +238,32 @@
   "readers": [],
   "repo": "mcp-tool-shop-org/portrait-forge",
   "sequences": [],
+  "spawnTested": [
+    "scripts"
+  ],
   "startDoor": ".github/workflows/ci.yml",
   "startHere": [
     ".github/workflows/ci.yml",
     "src/cli.ts",
     "src/ensure.ts",
+    "src/registry/registry.ts",
     "src/contracts.ts"
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 23,
+  "testFiles": 27,
   "testedBy": {
-    "scripts": 0,
-    "src": 13
+    "scripts": 1,
+    "src": 16
   },
   "testedCodeParts": 2,
   "unnamedWrites": 1,
   "unread": [],
   "unreadFiles": 0,
   "unreadNote": [],
-  "untested": [
-    {
-      "part": "scripts",
-      "partLabel": "scripts",
-      "testedBy": 0
-    }
+  "untested": [],
+  "untestedNote": [
+    "scripts is touched by tests only through a spawn: a test runs its files as a child process."
   ],
-  "untestedNote": [],
   "written": 1
 }
