@@ -21,65 +21,35 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 4,
+      "added": 1,
       "assigned": 0,
-      "changed": 19,
+      "changed": 5,
       "moved": 0,
-      "parts": 5,
+      "parts": 2,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
-        "kind": "door",
-        "sentence": "CI's pull request trigger no longer names `.github/workflows/**`, `package-lock.json`, `package.json`, `references/**`, `src/**`, `test/**`, `tsconfig.json`, `vitest.config.ts` and `workflows/**`.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI's push trigger now also names `scripts/**`.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also runs test/bridge/roster.mjs.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "test/bridge/roster.mjs"
-        ]
-      },
-      {
-        "kind": "landing",
-        "sentence": "scripts/from-contracts.mjs is now read by test/bridge/roster.mjs.",
-        "subjects": [
-          "scripts/from-contracts.mjs",
-          "test/bridge/roster.mjs"
-        ]
-      },
-      {
         "kind": "counts",
-        "sentence": "4 files added and 19 changed content, across 5 parts.",
+        "sentence": "Nothing structural changed since 2027-01-01; 1 file added and 5 changed content.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "6a925755946a43619b8b069241d0a15fbfef04a8",
-      "generatedAt": "2026-12-08T22:09:37.475Z"
+      "commit": "6d1cca5a1a2993d3514687198d8abe7bf62f8996",
+      "generatedAt": "2027-01-01T08:39:29.233Z"
     },
-    "unchanged": false
+    "unchanged": true
   },
   "changesTogether": [],
   "changesTogetherNote": [
     "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "6d1cca5a1a2993d3514687198d8abe7bf62f8996",
+  "commit": "1fb3c38f30f68023a552f17e2084c1141dfc584a",
   "defaultBranch": "main",
-  "derived": "8 parts, mostly TypeScript (32 files), JavaScript (7), Python (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 2 parts. portrait-forge is a command of a private package (nothing ships it).",
+  "derived": "8 parts, mostly TypeScript (33 files), JavaScript (7), Python (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 2 parts. portrait-forge is a command of a private package (nothing ships it).",
   "doors": [
     {
       "builds": [
@@ -102,7 +72,7 @@
         {
           "boundary": "test",
           "depth": 0,
-          "files": 18
+          "files": 19
         }
       ],
       "runs": [
@@ -119,7 +89,7 @@
         "test/registry/"
       ],
       "runsCount": 11,
-      "runsMore": 13,
+      "runsMore": 14,
       "sends": [],
       "stages": [],
       "triggers": [
@@ -215,10 +185,10 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-01T08:39:29.233Z",
+  "generatedAt": "2027-01-01T09:51:24.911Z",
   "limits": [
     "1 write and 1 read use paths built at run time and are not named here.",
-    "20 writes and 18 reads go to a path their caller passes, not to this repository.",
+    "20 writes and 19 reads go to a path their caller passes, not to this repository.",
     "2 writes go to the directory the command is run in (_smoke/) or a path their caller passes, not to this repository.",
     "2 commands are built at run time and not followed.",
     "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
@@ -251,10 +221,10 @@
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 27,
+  "testFiles": 28,
   "testedBy": {
     "scripts": 1,
-    "src": 16
+    "src": 17
   },
   "testedCodeParts": 2,
   "unnamedWrites": 1,
