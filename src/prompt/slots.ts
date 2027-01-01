@@ -51,6 +51,7 @@ export interface EntityDescription {
 
 /** One prompt-craft atom as this tool consumes it (must_have -> 'yes', must_not -> 'no'). */
 export interface ContractAtom {
+  depends_on?: string;
   id: string;
   claim: string;
   expected: 'yes' | 'no';

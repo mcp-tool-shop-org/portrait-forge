@@ -21,6 +21,7 @@ export type QuestionKind =
   | 'contract';
 
 export interface Question {
+  depends_on?: string;
   id: string;
   /** Full natural-language question text for a VLM lens. Positively
    * phrased -- design law §3, finding 30: negation never appears here. */
@@ -300,6 +301,7 @@ function buildContractQuestions(desc: EntityDescription): Question[] {
       contrastAlternatives: pad(a.expected === 'yes' ? noClaims : yesClaims, claim),
       expected: a.expected,
       required: a.required,
+      ...(a.depends_on ? { depends_on: a.depends_on } : {}),
       kind: 'contract' as const,
     };
   });

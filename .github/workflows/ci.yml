@@ -9,22 +9,14 @@ on:
       - 'tsconfig.json'
       - 'vitest.config.ts'
       - 'src/**'
+      - 'scripts/**'
       - 'test/**'
       - 'workflows/**'
       - 'references/**'
       - '.github/workflows/**'
+  # Required checks must also report for documentation-only changes.
   pull_request:
     branches: [main]
-    paths:
-      - 'package.json'
-      - 'package-lock.json'
-      - 'tsconfig.json'
-      - 'vitest.config.ts'
-      - 'src/**'
-      - 'test/**'
-      - 'workflows/**'
-      - 'references/**'
-      - '.github/workflows/**'
   workflow_dispatch:
 
 concurrency:
@@ -53,6 +45,12 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Exercise the real prompt-craft bridge
+        run: |
+          python3 -m venv "$RUNNER_TEMP/bridge"
+          "$RUNNER_TEMP/bridge/bin/pip" install prompt-crafter==1.0.2
+          PATH="$RUNNER_TEMP/bridge/bin:$PATH" node --test test/bridge/roster.mjs
 
       - name: Verify (typecheck + test)
         run: npm run verify

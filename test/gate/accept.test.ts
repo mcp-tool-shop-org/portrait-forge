@@ -3,6 +3,17 @@ import { accept, judge, rankCandidates, styleGate, type Candidate, type Verdict 
 import type { Lens, PairwiseLens } from '../../src/gate/lenses.js';
 import type { Question } from '../../src/gate/questions.js';
 
+it('keeps a positive child vote but rejects it when its optional parent fails', async () => {
+  const [parent, child] = makeQuestions();
+  const votes = { species: 'no', age: 'yes' } as const;
+  const [verdict] = await judge([{ id: 'candidate', imagePath: 'fixture.png' }], [
+    { ...child, depends_on: parent.id }, { ...parent, required: false },
+  ], [makeFakeLens('siglip', votes), makeFakeLens('ollama', votes)]);
+  expect(verdict.questionResults[0].answers.ollama).toBe('yes');
+  expect(verdict.questionResults[0].passed).toBe(false);
+  expect(verdict.allRequiredPassed).toBe(false);
+});
+
 function makeQuestions(): Question[] {
   return [
     { id: 'species', text: 'q1', targetPhrase: 'a human', contrastAlternatives: ['a dragon'], expected: 'yes', required: true, kind: 'species' },
