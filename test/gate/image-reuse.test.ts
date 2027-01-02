@@ -4,13 +4,23 @@ import { createOllamaLens, type Lens } from '../../src/gate/lenses.js';
 import type { Question } from '../../src/gate/questions.js';
 
 const question: Question = {
-  id: 'face', text: 'Face visible?', kind: 'contract', expected: 'yes',
-  required: true, targetPhrase: 'face', contrastAlternatives: [],
+  id: 'face',
+  text: 'Face visible?',
+  kind: 'contract',
+  expected: 'yes',
+  required: true,
+  targetPhrase: 'face',
+  contrastAlternatives: [],
 };
 const other: Lens = {
-  name: 'siglip', family: 'siglip',
-  async ask() { return { answer: 'yes' }; },
-  async same() { return { same: true }; },
+  name: 'siglip',
+  family: 'siglip',
+  async ask() {
+    return { answer: 'yes' };
+  },
+  async same() {
+    return { same: true };
+  },
 };
 
 function fixture() {
@@ -19,9 +29,13 @@ function fixture() {
   const fetchFn: typeof fetch = async (_, init) => {
     const { images, content } = JSON.parse(String(init?.body)).messages[0];
     payloads.push(images.map((s: string) => Buffer.from(s, 'base64').toString()));
-    const reply = content.includes('"answers"') ? { answers: {} }
-      : content.includes('"winner"') ? { winner: 'b' }
-      : content.includes('"same"') ? { same: true } : { answer: 'yes' };
+    const reply = content.includes('"answers"')
+      ? { answers: {} }
+      : content.includes('"winner"')
+        ? { winner: 'b' }
+        : content.includes('"same"')
+          ? { same: true }
+          : { answer: 'yes' };
     return Response.json({ message: { content: JSON.stringify(reply) } });
   };
   const base = createOllamaLens({ readImage, fetchFn });
@@ -30,11 +44,11 @@ function fixture() {
 
 it('shares reads across omitted answers and ranking without changing image order or verdicts', async () => {
   const { lens, payloads, readImage } = fixture();
-  const candidates = ['a', 'b', 'c'].map(id => ({ id, imagePath: id }));
+  const candidates = ['a', 'b', 'c'].map((id) => ({ id, imagePath: id }));
   const results = await judge(candidates, [question], [other, lens]);
   const ranked = await rankCandidates(results, lens, 'portrait');
-  expect(ranked.map(v => v.candidateId)).toEqual(['c', 'a', 'b']);
-  expect(results.every(v => v.allRequiredPassed)).toBe(true);
+  expect(ranked.map((v) => v.candidateId)).toEqual(['c', 'a', 'b']);
+  expect(results.every((v) => v.allRequiredPassed)).toBe(true);
   expect(payloads).toEqual([['a'], ['a'], ['b'], ['b'], ['c'], ['c'], ['a', 'b'], ['b', 'c']]);
   expect(readImage).toHaveBeenCalledTimes(3);
 });

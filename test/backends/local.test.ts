@@ -47,7 +47,9 @@ describe('LocalComfyBackend.checkReady', () => {
   });
 
   it('throws E_COMFY_NODE_MISSING naming the missing class', async () => {
-    server = await startFakeComfyServer({ objectInfoClasses: REQUIRED_CLASSES.filter((c) => c !== 'KSampler') });
+    server = await startFakeComfyServer({
+      objectInfoClasses: REQUIRED_CLASSES.filter((c) => c !== 'KSampler'),
+    });
     const backend = new LocalComfyBackend({ baseUrl: server.url, pollIntervalMs: 10 });
     await expect(backend.checkReady(REQUIRED_CLASSES)).rejects.toMatchObject({
       code: 'E_COMFY_NODE_MISSING',
@@ -56,7 +58,11 @@ describe('LocalComfyBackend.checkReady', () => {
   });
 
   it('throws E_COMFY_UNREACHABLE after retries are exhausted when the server is down', async () => {
-    const backend = new LocalComfyBackend({ baseUrl: 'http://127.0.0.1:1', maxRetries: 1, retryBaseDelayMs: 1 });
+    const backend = new LocalComfyBackend({
+      baseUrl: 'http://127.0.0.1:1',
+      maxRetries: 1,
+      retryBaseDelayMs: 1,
+    });
     await expect(backend.checkReady(['KSampler'])).rejects.toMatchObject({ code: 'E_COMFY_UNREACHABLE' });
   });
 });
@@ -112,7 +118,9 @@ describe('LocalComfyBackend.run', () => {
     const backend = new LocalComfyBackend({ baseUrl: `http://127.0.0.1:${addr.port}`, pollIntervalMs: 10 });
     outDir = await fs.mkdtemp(path.join(os.tmpdir(), 'pf-local-err-'));
     const pinned = await pinWorkflow(portraitPath, { seed: 1, positive: 'x', negative: 'y', prefix: 'p' });
-    await expect(backend.run(pinned.graph, { outDir })).rejects.toMatchObject({ code: 'E_GENERATION_FAILED' });
+    await expect(backend.run(pinned.graph, { outDir })).rejects.toMatchObject({
+      code: 'E_GENERATION_FAILED',
+    });
     await new Promise<void>((resolve) => errServer.close(() => resolve()));
   });
 
@@ -121,7 +129,9 @@ describe('LocalComfyBackend.run', () => {
     const backend = new LocalComfyBackend({ baseUrl: server.url, pollIntervalMs: 10 });
     outDir = await fs.mkdtemp(path.join(os.tmpdir(), 'pf-local-timeout-'));
     const pinned = await pinWorkflow(portraitPath, { seed: 1, positive: 'x', negative: 'y', prefix: 'p' });
-    await expect(backend.run(pinned.graph, { outDir, timeoutMs: 60 })).rejects.toMatchObject({ code: 'E_GENERATION_TIMEOUT' });
+    await expect(backend.run(pinned.graph, { outDir, timeoutMs: 60 })).rejects.toMatchObject({
+      code: 'E_GENERATION_TIMEOUT',
+    });
   });
 });
 
@@ -143,6 +153,8 @@ describe('LocalComfyBackend.uploadImage', () => {
   it('throws E_UPLOAD_FAILED when the local file does not exist', async () => {
     server = await startFakeComfyServer({ objectInfoClasses: REQUIRED_CLASSES });
     const backend = new LocalComfyBackend({ baseUrl: server.url, pollIntervalMs: 10 });
-    await expect(backend.uploadImage('/does/not/exist.png')).rejects.toMatchObject({ code: 'E_UPLOAD_FAILED' });
+    await expect(backend.uploadImage('/does/not/exist.png')).rejects.toMatchObject({
+      code: 'E_UPLOAD_FAILED',
+    });
   });
 });

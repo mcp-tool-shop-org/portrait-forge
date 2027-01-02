@@ -13,13 +13,31 @@ const workflowsDir = path.join(root, 'workflows');
 const smokeDir = path.join(root, '_smoke');
 
 const REQUIRED_PORTRAIT_CLASSES = [
-  'UNETLoader', 'CLIPLoader', 'VAELoader', 'LoraLoaderModelOnly', 'CLIPTextEncode',
-  'ModelSamplingAuraFlow', 'KSampler', 'EmptySD3LatentImage', 'VAEDecode', 'SaveImage',
+  'UNETLoader',
+  'CLIPLoader',
+  'VAELoader',
+  'LoraLoaderModelOnly',
+  'CLIPTextEncode',
+  'ModelSamplingAuraFlow',
+  'KSampler',
+  'EmptySD3LatentImage',
+  'VAEDecode',
+  'SaveImage',
 ];
 const REQUIRED_VARIANT_CLASSES = [
-  'LoadImage', 'UNETLoader', 'CLIPLoader', 'VAELoader', 'ModelSamplingAuraFlow', 'CFGNorm',
-  'FluxKontextImageScale', 'TextEncodeQwenImageEditPlus', 'FluxKontextMultiReferenceLatentMethod',
-  'VAEEncode', 'KSampler', 'VAEDecode', 'SaveImage',
+  'LoadImage',
+  'UNETLoader',
+  'CLIPLoader',
+  'VAELoader',
+  'ModelSamplingAuraFlow',
+  'CFGNorm',
+  'FluxKontextImageScale',
+  'TextEncodeQwenImageEditPlus',
+  'FluxKontextMultiReferenceLatentMethod',
+  'VAEEncode',
+  'KSampler',
+  'VAEDecode',
+  'SaveImage',
 ];
 
 const backend = new LocalComfyBackend();
@@ -36,14 +54,18 @@ async function main() {
   console.log('== portrait smoke ==');
   const portraitPinned = await pinWorkflow(path.join(workflowsDir, 'qwen-sfhd.portrait.json'), {
     seed: 4242,
-    positive: 'sfhd style, a suspicious pilgrim character concept, a wary hooded traveler in a dust-worn brown cloak clutching a wooden staff, wary watchful mood, plain pale background, bust shot',
-    negative: 'low resolution, low quality, deformed limbs, deformed fingers, oversaturated, waxy skin, no facial detail, over-smoothed, ai look, chaotic composition, blurry text, distorted text',
+    positive:
+      'sfhd style, a suspicious pilgrim character concept, a wary hooded traveler in a dust-worn brown cloak clutching a wooden staff, wary watchful mood, plain pale background, bust shot',
+    negative:
+      'low resolution, low quality, deformed limbs, deformed fingers, oversaturated, waxy skin, no facial detail, over-smoothed, ai look, chaotic composition, blurry text, distorted text',
     prefix: 'portrait-smoke',
   });
   const portraitStart = Date.now();
   const portraitResult = await backend.run(portraitPinned.graph, { outDir: smokeDir });
   const portraitMs = Date.now() - portraitStart;
-  console.log(`portrait OK: ${portraitResult.images[0].path} (${portraitMs}ms, promptId=${portraitResult.promptId})`);
+  console.log(
+    `portrait OK: ${portraitResult.images[0].path} (${portraitMs}ms, promptId=${portraitResult.promptId})`,
+  );
 
   console.log('== upload canonical for variant ==');
   const uploaded = await backend.uploadImage(portraitResult.images[0].path);
@@ -57,9 +79,14 @@ async function main() {
     prefix: 'variant-smoke',
   });
   const variantStart = Date.now();
-  const variantResult = await backend.run(variantPinned.graph, { outDir: smokeDir, timeoutMs: 15 * 60 * 1000 });
+  const variantResult = await backend.run(variantPinned.graph, {
+    outDir: smokeDir,
+    timeoutMs: 15 * 60 * 1000,
+  });
   const variantMs = Date.now() - variantStart;
-  console.log(`variant OK: ${variantResult.images[0].path} (${variantMs}ms, promptId=${variantResult.promptId})`);
+  console.log(
+    `variant OK: ${variantResult.images[0].path} (${variantMs}ms, promptId=${variantResult.promptId})`,
+  );
 
   console.log('\n=== SUMMARY ===');
   console.log(`portrait: ${portraitMs}ms -> ${portraitResult.images[0].path}`);

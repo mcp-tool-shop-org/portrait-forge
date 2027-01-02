@@ -62,7 +62,7 @@ describe('buildQuestions', () => {
     }
   });
 
-  it('distractors never overlap the entity\'s own description', () => {
+  it("distractors never overlap the entity's own description", () => {
     const desc = makeDesc();
     const questions = buildQuestions(desc);
     const distractors = questions.filter((q) => q.kind === 'distractor');
@@ -88,7 +88,10 @@ describe('buildQuestions', () => {
 
   it('covers all six structural categories exactly once', () => {
     const questions = buildQuestions(makeDesc());
-    const kinds = questions.filter((q) => q.kind !== 'distractor').map((q) => q.kind).sort();
+    const kinds = questions
+      .filter((q) => q.kind !== 'distractor')
+      .map((q) => q.kind)
+      .sort();
     expect(kinds).toEqual(['age', 'garment', 'hair', 'mood', 'prop', 'species'].sort());
   });
 
@@ -109,7 +112,11 @@ describe('buildQuestions', () => {
 describe('contract path (Director ruling 2026-09-02)', () => {
   it('asks one positively phrased question per atom, must_not atoms expecting no, required per severity', () => {
     const desc: EntityDescription = {
-      id: 'pilgrim', name: 'Suspicious Pilgrim', kind: 'npc', tags: [], packId: 'starter-fantasy',
+      id: 'pilgrim',
+      name: 'Suspicious Pilgrim',
+      kind: 'npc',
+      tags: [],
+      packId: 'starter-fantasy',
       contract: {
         id: 'char:pilgrim',
         atoms: [
@@ -123,7 +130,12 @@ describe('contract path (Director ruling 2026-09-02)', () => {
     const qs = buildQuestions(desc);
     expect(qs.map((q) => q.id)).toEqual(['sex_age', 'staff', 'no_wimple', 'no_weapon']);
     expect(qs.every((q) => q.kind === 'contract')).toBe(true);
-    expect(qs.every((q) => !/\b(not|never|no)\b/i.test(q.text.replace(/^This portrait shows /, '')) || q.expected === 'no')).toBe(true);
+    expect(
+      qs.every(
+        (q) =>
+          !/\b(not|never|no)\b/i.test(q.text.replace(/^This portrait shows /, '')) || q.expected === 'no',
+      ),
+    ).toBe(true);
     expect(qs.filter((q) => q.expected === 'no').length).toBe(2);
     expect(qs.find((q) => q.id === 'no_weapon')?.required).toBe(false);
     expect(qs[0].contrastAlternatives.length).toBeGreaterThanOrEqual(3);

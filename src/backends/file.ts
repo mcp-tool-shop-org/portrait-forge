@@ -161,7 +161,11 @@ export class FileDropBackend implements Backend {
     let foundPath: string | undefined;
     while (Date.now() < deadline) {
       if (opts.signal?.aborted) {
-        throw makeError(ERROR_CODES.GENERATION_FAILED, 'portrait-forge: run aborted', 'the caller cancelled the request');
+        throw makeError(
+          ERROR_CODES.GENERATION_FAILED,
+          'portrait-forge: run aborted',
+          'the caller cancelled the request',
+        );
       }
       foundPath = await this.findOutput(opts.outDir, prefix);
       if (foundPath) break;

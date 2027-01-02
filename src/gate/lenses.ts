@@ -105,7 +105,8 @@ export interface SiglipLensOptions {
 export function createSiglipLens(options: SiglipLensOptions = {}): Lens {
   const pythonPath = options.pythonPath ?? process.env.SIGLIP_PYTHON ?? DEFAULT_PYTHON_PATH;
   const scriptPath = options.scriptPath ?? DEFAULT_SCRIPT_PATH;
-  const spawnFn: SpawnFn = options.spawnFn ?? ((cmd, args) => spawn(cmd, args, { stdio: ['pipe', 'pipe', 'pipe'] }));
+  const spawnFn: SpawnFn =
+    options.spawnFn ?? ((cmd, args) => spawn(cmd, args, { stdio: ['pipe', 'pipe', 'pipe'] }));
 
   let child: ChildProcessLike | null = null;
   let buffer = '';
@@ -238,18 +239,21 @@ type EncodeImage = (path: string) => Promise<string>;
 // retain at most eight base64 strings of up to 4 MiB each (ASCII).
 function attemptReader(encode: EncodeImage): EncodeImage {
   const images = new Map<string, Promise<string>>();
-  return path => {
+  return (path) => {
     const hit = images.get(path);
     if (hit) return hit;
     if (images.size >= 8) return encode(path);
 
-    const pending = encode(path).then(data => {
-      if (data.length > 4 * 1024 * 1024) images.delete(path);
-      return data;
-    }, error => {
-      images.delete(path);
-      throw error;
-    });
+    const pending = encode(path).then(
+      (data) => {
+        if (data.length > 4 * 1024 * 1024) images.delete(path);
+        return data;
+      },
+      (error) => {
+        images.delete(path);
+        throw error;
+      },
+    );
     images.set(path, pending);
     return pending;
   };
@@ -261,14 +265,17 @@ function attemptReader(encode: EncodeImage): EncodeImage {
  * JSON for sameness; and a pairwise a/b JSON for the tie-break (module
  * contract, BUILD_SPEC.md Builder B).
  */
-export function createOllamaLens(options: OllamaLensOptions = {}): PairwiseLens & { forAttempt(): PairwiseLens } {
+export function createOllamaLens(
+  options: OllamaLensOptions = {},
+): PairwiseLens & { forAttempt(): PairwiseLens } {
   const host = options.host ?? process.env.OLLAMA_HOST ?? 'http://localhost:11434';
   const model = options.model ?? process.env.OLLAMA_VISION_MODEL ?? DEFAULT_OLLAMA_MODEL;
   const fetchFn = options.fetchFn ?? fetch;
   const readImage = options.readImage ?? defaultReadImage;
   const envKeepAlive = process.env.PORTRAIT_FORGE_OLLAMA_KEEP_ALIVE;
   const keepAlive: string | number =
-    options.keepAlive ?? (envKeepAlive === undefined ? '5m' : /^\d+$/.test(envKeepAlive) ? Number(envKeepAlive) : envKeepAlive);
+    options.keepAlive ??
+    (envKeepAlive === undefined ? '5m' : /^\d+$/.test(envKeepAlive) ? Number(envKeepAlive) : envKeepAlive);
 
   async function encode(imagePath: string): Promise<string> {
     const buf = await readImage(imagePath);
@@ -281,7 +288,11 @@ export function createOllamaLens(options: OllamaLensOptions = {}): PairwiseLens 
       : {};
   }
 
-  async function chatJson(prompt: string, images: string[], numPredict = 64): Promise<Record<string, unknown> | undefined> {
+  async function chatJson(
+    prompt: string,
+    images: string[],
+    numPredict = 64,
+  ): Promise<Record<string, unknown> | undefined> {
     const res = await fetchFn(`${host}/api/chat`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
