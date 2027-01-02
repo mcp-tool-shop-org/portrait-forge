@@ -6,3 +6,7 @@ dist/
 _smoke/
 registry/
 _cloud/
+site/.astro/
+site/dist/
+site/node_modules/
+.polyglot-cache.json

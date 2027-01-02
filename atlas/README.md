@@ -1,25 +1,32 @@
 # portrait-forge: how it works
 
-Mapped at 2027-01-02 from commit af5cad1 by Atlas 1.28.0.
+Mapped at 2027-01-02 from commit 40f1e7e by Atlas 1.28.0.
 
 ## What this is
 
-9 parts, mostly TypeScript (33 files), JavaScript (7), Python (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 3 parts. portrait-forge is a command of a private package (nothing ships it).
+9 parts, mostly TypeScript (35 files), JavaScript (8), Astro (3), CSS (2), Python (1) and shell (1). Work enters through 5 doors; the busiest is CI, which reaches 3 parts. It deploys a site to GitHub Pages. portrait-forge is a command of a private package (nothing ships it).
 
-## What changed since 2027-01-02 (8b88cc1)
+## What changed since 2027-01-01 (1fb3c38)
 
-- portrait-forge now also runs src/cli.ts.
-- references/sfhd/ is now also read by src/cli.ts.
-- workflows/qwen-edit.variant.json is now also read by src/cli.ts.
-- workflows/qwen-sfhd.portrait.json is now also read by src/cli.ts.
-- 1 file added, across 1 part.
+- CI's push trigger now also names `.githooks/**` and `.prettierrc.json`.
+- CI now also checks vitest.config.ts.
+- Deploy site to GitHub Pages (.github/workflows/pages.yml) is a new door. It starts on a push to main touching 2 paths; or by hand. It runs site/astro.config.mjs and site/src/.
+- site/src/content/docs/ is now read by site/astro.config.mjs.
+- site/src/content/docs/handbook/ is now read by site/astro.config.mjs.
+- .githooks is a new part, drawn from `.githooks/**`.
+- site/astro.config.mjs is new and belongs to no part, so atlas check fails on it against the previous map.
+- site/package-lock.json is new and belongs to no part, so atlas check fails on it against the previous map.
+- site/package.json is new and belongs to no part, so atlas check fails on it against the previous map.
+- And 14 more new files that belong to no part.
+- 22 files added and 39 changed content, across 6 parts.
 
 ## What comes in
 
 1. **CI.** On a pull request to main; on a push to main touching 12 paths; or by hand. Runs test/bridge/roster.mjs, test/backends/cloud.test.ts, test/backends/file.test.ts and 14 more; builds src/; checks vitest.config.ts.
 2. **Atlas.** On a pull request to main except when only **/*.md changes; on a push to main except when only **/*.md changes; or by hand. Runs no file this map can see.
-3. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`23 11 * * 1`), Monday at 11:23 UTC; or by hand. Runs no file this map can see.
-4. **portrait-forge** (a command of a private package, which nothing ships). Runs src/cli.ts.
+3. **Deploy site to GitHub Pages.** On a push to main touching 2 paths; or by hand. Runs site/astro.config.mjs and site/src/.
+4. **OpenSSF Scorecard.** On a `branch_protection_rule` event; on a schedule (`23 11 * * 1`), Monday at 11:23 UTC; or by hand. Runs no file this map can see.
+5. **portrait-forge** (a command of a private package, which nothing ships). Runs src/cli.ts.
 
 ## What happens through CI
 
@@ -33,6 +40,8 @@ CI writes nothing this map can see.
 
 **Atlas** runs no file this map can see.
 
+**Deploy site to GitHub Pages** runs site/astro.config.mjs and site/src/, and deploys the site.
+
 **OpenSSF Scorecard** runs no file this map can see and uploads a SARIF report to code scanning.
 
 **portrait-forge** (a command of a private package, which nothing ships) runs src/cli.ts.
@@ -43,7 +52,11 @@ CI writes nothing this map can see.
 
 ## What tends to change together
 
-No two source files changed together often enough to name.
+- **src/gate/accept.ts** and **src/gate/lenses.ts** changed together in 4 of 8 commits, inside the src part.
+
+1 file changed together with its own test, as expected.
+
+Confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do.
 
@@ -81,6 +94,7 @@ Read those in order to follow one pull request end to end.
 - 20 writes and 19 reads go to a path their caller passes, not to this repository.
 - 2 writes go to the directory the command is run in (_smoke/) or a path their caller passes, not to this repository.
 - 2 commands are built at run time and not followed.
+- 17 files belong to no part: site/astro.config.mjs, site/package-lock.json, site/package.json and 14 more.
 - Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window.
 
 Regenerate with `npx --yes @dogfood-lab/atlas map`.
