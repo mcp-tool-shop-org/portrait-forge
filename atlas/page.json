@@ -8,7 +8,7 @@
   ],
   "breaks": [
     {
-      "doors": 1,
+      "doors": 2,
       "importedBy": [
         "scripts"
       ],
@@ -22,61 +22,67 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 2,
+      "added": 1,
       "assigned": 0,
-      "changed": 4,
+      "changed": 0,
       "moved": 0,
-      "parts": 2,
-      "removed": 1,
+      "parts": 1,
+      "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "portrait-forge no longer runs src/cli.ts.",
+        "sentence": "portrait-forge now also runs src/cli.ts.",
         "subjects": [
           "package.json",
           "src/cli.ts"
         ]
       },
       {
+        "kind": "landing",
+        "sentence": "references/sfhd/ is now also read by src/cli.ts.",
+        "subjects": [
+          "references/sfhd/",
+          "src/cli.ts"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "workflows/qwen-edit.variant.json is now also read by src/cli.ts.",
+        "subjects": [
+          "workflows/qwen-edit.variant.json",
+          "src/cli.ts"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "workflows/qwen-sfhd.portrait.json is now also read by src/cli.ts.",
+        "subjects": [
+          "workflows/qwen-sfhd.portrait.json",
+          "src/cli.ts"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "2 files added, 1 removed and 4 changed content, across 2 parts.",
+        "sentence": "1 file added, across 1 part.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "0e88b8da0127df6ffb6e8cb2f0a3e39b9696c11c",
-      "generatedAt": "2027-01-01T03:40:25.816Z"
+      "commit": "8b88cc14f0af38d83c1ad5a70c277d0f5e8fcb4d",
+      "generatedAt": "2027-01-02T17:50:25.662Z"
     },
     "unchanged": false
   },
-  "changesTogether": [
-    {
-      "a": "src/gate/accept.ts",
-      "b": "src/gate/lenses.ts",
-      "either": 7,
-      "partLabels": [
-        "src",
-        "src"
-      ],
-      "parts": [
-        "src",
-        "src"
-      ],
-      "relation": "inside",
-      "shared": 4
-    }
-  ],
+  "changesTogether": [],
   "changesTogetherNote": [
-    "1 file changed together with its own test, as expected.",
-    "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
     "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
-  "changesTogetherWithTests": 1,
-  "commit": "8b88cc14f0af38d83c1ad5a70c277d0f5e8fcb4d",
+  "changesTogetherWithTests": 0,
+  "commit": "af5cad1b14f12707c1c0814b5ccc004432f8ca3e",
   "defaultBranch": "main",
-  "derived": "9 parts, mostly TypeScript (32 files), JavaScript (7), Python (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 3 parts. portrait-forge is a command of a private package (nothing ships it).",
+  "derived": "9 parts, mostly TypeScript (33 files), JavaScript (7), Python (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 3 parts. portrait-forge is a command of a private package (nothing ships it).",
   "doors": [
     {
       "builds": [
@@ -101,7 +107,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 13
+          "files": 14
         },
         {
           "boundary": "test",
@@ -188,14 +194,21 @@
       "name": "portrait-forge",
       "privatePackage": true,
       "pushes": false,
-      "reach": [],
-      "runs": [],
-      "runsCount": 0,
+      "reach": [
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 13
+        }
+      ],
+      "runs": [
+        "src/cli.ts"
+      ],
+      "runsCount": 1,
       "runsMore": 0,
       "sends": [],
       "stages": [],
       "triggers": [],
-      "unplaced": "dist/cli.js",
       "unshipped": true
     }
   ],
@@ -212,11 +225,10 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-02T17:50:25.662Z",
+  "generatedAt": "2027-01-02T17:55:32.139Z",
   "limits": [
-    "6 imports could not be resolved: `src/index.ts` imports `./cli.js`, which is not in this repository, twice; `test/cli/cache-file.test.ts` imports `../../src/cli.js`, which is not in this repository; `test/cli/cli.test.ts` imports `../../src/cli.js`, which is not in this repository; and 2 more.",
-    "1 write uses a path built at run time and is not named here.",
-    "19 writes and 13 reads go to a path their caller passes, not to this repository.",
+    "1 write and 1 read use paths built at run time and are not named here.",
+    "20 writes and 19 reads go to a path their caller passes, not to this repository.",
     "2 writes go to the directory the command is run in (_smoke/) or a path their caller passes, not to this repository.",
     "2 commands are built at run time and not followed.",
     "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
@@ -243,7 +255,7 @@
   "startDoor": ".github/workflows/ci.yml",
   "startHere": [
     ".github/workflows/ci.yml",
-    "src/index.ts",
+    "src/cli.ts",
     "src/ensure.ts",
     "src/registry/registry.ts",
     "src/contracts.ts"

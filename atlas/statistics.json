@@ -81,7 +81,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "root",
-      "qualifyingSourceCommits": 3,
+      "qualifyingSourceCommits": 1,
       "rebaseline": null
     },
     {
@@ -97,7 +97,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "scripts",
-      "qualifyingSourceCommits": 6,
+      "qualifyingSourceCommits": 5,
       "rebaseline": null
     },
     {
@@ -105,37 +105,34 @@
         "coChangesOnly": [],
         "collapsed": false,
         "confidence": "low",
-        "importsAndCoChanges": [
-          "test"
-        ],
+        "importsAndCoChanges": [],
         "importsOnly": [
-          "scripts"
+          "scripts",
+          "test"
         ]
       },
-      "cohesion": 0.40678,
+      "cohesion": null,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 13,
+      "qualifyingSourceCommits": 14,
       "rebaseline": null
     },
     {
       "breakage": {
-        "coChangesOnly": [
-          "src"
-        ],
+        "coChangesOnly": [],
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
       },
-      "cohesion": 0,
+      "cohesion": null,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "test",
-      "qualifyingSourceCommits": 13,
+      "qualifyingSourceCommits": 12,
       "rebaseline": null
     },
     {
@@ -224,8 +221,8 @@
         "path": "SECURITY.md"
       },
       {
-        "commits": 3,
-        "lines": 148,
+        "commits": 6,
+        "lines": 237,
         "path": "atlas/README.md"
       },
       {
@@ -234,18 +231,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 3,
-        "lines": 488,
+        "commits": 6,
+        "lines": 754,
         "path": "atlas/page.json"
       },
       {
-        "commits": 3,
-        "lines": 842,
+        "commits": 6,
+        "lines": 1129,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 3,
-        "lines": 3702,
+        "commits": 6,
+        "lines": 5300,
         "path": "atlas/structure.json"
       },
       {
@@ -384,18 +381,18 @@
         "path": "src/backends/types.ts"
       },
       {
-        "commits": 6,
-        "lines": 1488,
+        "commits": 8,
+        "lines": 1532,
         "path": "src/cli.ts"
       },
       {
-        "commits": 4,
-        "lines": 597,
+        "commits": 6,
+        "lines": 601,
         "path": "src/contracts.ts"
       },
       {
-        "commits": 5,
-        "lines": 1137,
+        "commits": 7,
+        "lines": 1167,
         "path": "src/ensure.ts"
       },
       {
@@ -404,8 +401,8 @@
         "path": "src/gate/accept.ts"
       },
       {
-        "commits": 8,
-        "lines": 687,
+        "commits": 10,
+        "lines": 758,
         "path": "src/gate/lenses.ts"
       },
       {
@@ -474,8 +471,13 @@
         "path": "test/cli/cli.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 1038,
+        "commits": 2,
+        "lines": 173,
+        "path": "test/cli/lora-digest.test.ts"
+      },
+      {
+        "commits": 6,
+        "lines": 1162,
         "path": "test/ensure/ensure.test.ts"
       },
       {
@@ -539,6 +541,11 @@
         "path": "test/gate/accept.test.ts"
       },
       {
+        "commits": 2,
+        "lines": 158,
+        "path": "test/gate/image-reuse.test.ts"
+      },
+      {
         "commits": 7,
         "lines": 485,
         "path": "test/gate/lenses.test.ts"
@@ -589,9 +596,9 @@
     "level": "low",
     "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-02T17:50:25.662Z",
+  "generatedAt": "2027-01-02T17:55:32.139Z",
   "generatedFrom": {
-    "commit": "8b88cc14f0af38d83c1ad5a70c277d0f5e8fcb4d"
+    "commit": "af5cad1b14f12707c1c0814b5ccc004432f8ca3e"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -601,31 +608,9 @@
     "namesLeftOut": {},
     "namesLeftOutOmitted": 0
   },
-  "pairs": [
-    {
-      "a": "package-lock.json",
-      "b": "package.json",
-      "either": 7,
-      "shared": 6,
-      "strength": 0.857143
-    },
-    {
-      "a": "src/gate/accept.ts",
-      "b": "src/gate/lenses.ts",
-      "either": 7,
-      "shared": 4,
-      "strength": 0.571429
-    },
-    {
-      "a": "src/gate/lenses.ts",
-      "b": "test/gate/lenses.test.ts",
-      "either": 6,
-      "shared": 5,
-      "strength": 0.833333
-    }
-  ],
+  "pairs": [],
   "parameters": {
-    "appliedChangesetLimit": 24.25,
+    "appliedChangesetLimit": 21.75,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -634,16 +619,16 @@
     "floor": "fallen",
     "floorHeld": false,
     "floorTrigger": "revision-depth",
-    "headDate": "2026-12-31T22:40:45-05:00",
-    "inScopeFiles": 97,
+    "headDate": "2027-01-02T12:50:53-05:00",
+    "inScopeFiles": 87,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 33,
+    "qualifyingCommits": 32,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-05T03:40:45.000Z",
+    "since": "2026-07-06T17:50:53.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

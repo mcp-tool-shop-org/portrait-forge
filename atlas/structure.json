@@ -372,12 +372,12 @@
       "unresolvedSites": 0
     },
     {
-      "dynamicReads": 0,
+      "dynamicReads": 1,
       "dynamicSpawns": 1,
       "dynamicSpawnsInTests": 0,
       "dynamicWrites": 1,
       "entryPoints": [
-        "src/index.ts"
+        "src/cli.ts"
       ],
       "externals": 0,
       "files": [
@@ -626,10 +626,529 @@
           "path": "src/backends/types.ts"
         },
         {
+          "entry": "main",
+          "entryRule": 1,
+          "exports": [
+            "composeRealDeps",
+            "main"
+          ],
+          "failurePaths": [
+            {
+              "in": "readEntity",
+              "kind": "throw",
+              "line": 105
+            },
+            {
+              "in": "readEntity",
+              "kind": "catch",
+              "line": 114
+            },
+            {
+              "in": "readEntity",
+              "kind": "throw",
+              "line": 115
+            },
+            {
+              "in": "readEntity",
+              "kind": "catch",
+              "line": 124
+            },
+            {
+              "in": "readEntity",
+              "kind": "throw",
+              "line": 125
+            },
+            {
+              "in": "readEntity",
+              "kind": "throw",
+              "line": 139
+            },
+            {
+              "in": "readEntities",
+              "kind": "throw",
+              "line": 152
+            },
+            {
+              "in": "readEntities",
+              "kind": "catch",
+              "line": 156
+            },
+            {
+              "in": "readEntities",
+              "kind": "throw",
+              "line": 157
+            },
+            {
+              "in": "readEntities",
+              "kind": "catch",
+              "line": 165
+            },
+            {
+              "in": "readEntities",
+              "kind": "throw",
+              "line": 166
+            },
+            {
+              "in": "readEntities",
+              "kind": "throw",
+              "line": 172
+            },
+            {
+              "in": "readEntities",
+              "kind": "throw",
+              "line": 185
+            },
+            {
+              "in": "listPlates",
+              "kind": "catch",
+              "line": 301
+            },
+            {
+              "in": "loraSha256",
+              "kind": "catch",
+              "line": 317
+            },
+            {
+              "in": "checkBackend",
+              "kind": "catch",
+              "line": 551
+            },
+            {
+              "in": "parsePositiveIntFlag",
+              "kind": "throw",
+              "line": 577
+            },
+            {
+              "in": "parseWaitMsFlag",
+              "kind": "throw",
+              "line": 586
+            },
+            {
+              "in": "cmdEnsure",
+              "kind": "throw",
+              "line": 594
+            },
+            {
+              "in": "cmdVariant",
+              "kind": "throw",
+              "line": 620
+            },
+            {
+              "in": "cmdVariant",
+              "kind": "throw",
+              "line": 622
+            },
+            {
+              "in": "cmdCheck",
+              "kind": "throw",
+              "line": 645
+            },
+            {
+              "in": "cmdCast",
+              "kind": "throw",
+              "line": 664
+            },
+            {
+              "in": "cmdAccept",
+              "kind": "throw",
+              "line": 691
+            },
+            {
+              "in": "main",
+              "kind": "catch",
+              "line": 717
+            },
+            {
+              "in": "main",
+              "kind": "catch",
+              "line": 744
+            }
+          ],
+          "hash": "0954c709740cf159ffa533d42b9d72143711a9a0d4bdb4a9d4da2431aa5942c2",
+          "importsFiles": [
+            "src/backends/cloud.ts",
+            "src/backends/file.ts",
+            "src/backends/local.ts",
+            "src/backends/types.ts",
+            "src/contracts.ts",
+            "src/ensure.ts",
+            "src/gate/accept.ts",
+            "src/gate/lenses.ts",
+            "src/gate/questions.ts",
+            "src/prompt/slots.ts",
+            "src/registry/registry.ts",
+            "src/workflow/pin.ts"
+          ],
+          "path": "src/cli.ts",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 600,
+                  "name": "makeBackend",
+                  "target": null
+                },
+                {
+                  "line": 601,
+                  "name": "buildEnsureDeps",
+                  "target": null
+                },
+                {
+                  "line": 605,
+                  "name": "ensurePortrait",
+                  "target": {
+                    "file": "src/ensure.ts"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "cmdEnsure"
+            },
+            {
+              "calls": [
+                {
+                  "line": 627,
+                  "name": "makeBackend",
+                  "target": null
+                },
+                {
+                  "line": 628,
+                  "name": "buildEnsureDeps",
+                  "target": null
+                },
+                {
+                  "line": 632,
+                  "name": "ensureVariant",
+                  "target": {
+                    "file": "src/ensure.ts"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "cmdVariant"
+            },
+            {
+              "calls": [
+                {
+                  "line": 647,
+                  "name": "checkBackend",
+                  "target": null
+                },
+                {
+                  "line": 653,
+                  "name": "checkLenses",
+                  "target": null
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "cmdCheck"
+            },
+            {
+              "calls": [
+                {
+                  "line": 667,
+                  "name": "makeBackend",
+                  "target": null
+                },
+                {
+                  "line": 669,
+                  "name": "buildEnsureDeps",
+                  "target": null
+                },
+                {
+                  "line": 675,
+                  "name": "ensurePortrait",
+                  "target": {
+                    "file": "src/ensure.ts"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "cmdCast"
+            },
+            {
+              "calls": [
+                {
+                  "line": 694,
+                  "name": "buildEnsureDeps",
+                  "target": null
+                },
+                {
+                  "line": 698,
+                  "name": "acceptCandidates",
+                  "target": {
+                    "file": "src/ensure.ts"
+                  }
+                }
+              ],
+              "exported": false,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "cmdAccept"
+            },
+            {
+              "calls": [
+                {
+                  "line": 600,
+                  "name": "makeBackend",
+                  "target": null,
+                  "via": "cmdEnsure"
+                },
+                {
+                  "line": 601,
+                  "name": "buildEnsureDeps",
+                  "target": null,
+                  "via": "cmdEnsure"
+                },
+                {
+                  "inner": [
+                    {
+                      "line": 202,
+                      "name": "descriptionHash",
+                      "target": null
+                    },
+                    {
+                      "line": 206,
+                      "name": "needsRegeneration",
+                      "target": {
+                        "file": "src/registry/registry.ts"
+                      }
+                    },
+                    {
+                      "line": 215,
+                      "name": "deriveSeed",
+                      "target": null
+                    },
+                    {
+                      "line": 221,
+                      "name": "reslot",
+                      "target": null
+                    },
+                    {
+                      "line": 222,
+                      "name": "buildPrompt",
+                      "target": null
+                    },
+                    {
+                      "line": 264,
+                      "name": "styleGate",
+                      "target": null
+                    },
+                    {
+                      "line": 278,
+                      "name": "buildQuestions",
+                      "target": null
+                    },
+                    {
+                      "line": 281,
+                      "name": "judge",
+                      "target": null
+                    },
+                    {
+                      "line": 323,
+                      "name": "buildPrompt",
+                      "target": null
+                    }
+                  ],
+                  "line": 605,
+                  "name": "ensurePortrait",
+                  "target": {
+                    "file": "src/ensure.ts"
+                  },
+                  "via": "cmdEnsure"
+                },
+                {
+                  "line": 627,
+                  "name": "makeBackend",
+                  "target": null,
+                  "via": "cmdVariant"
+                },
+                {
+                  "line": 628,
+                  "name": "buildEnsureDeps",
+                  "target": null,
+                  "via": "cmdVariant"
+                },
+                {
+                  "inner": [
+                    {
+                      "line": 378,
+                      "name": "editPrompt",
+                      "target": null
+                    },
+                    {
+                      "line": 380,
+                      "name": "deriveSeed",
+                      "target": null
+                    },
+                    {
+                      "line": 420,
+                      "name": "buildVariantQuestions",
+                      "target": null
+                    },
+                    {
+                      "line": 423,
+                      "name": "judge",
+                      "target": null
+                    }
+                  ],
+                  "line": 632,
+                  "name": "ensureVariant",
+                  "target": {
+                    "file": "src/ensure.ts"
+                  },
+                  "via": "cmdVariant"
+                },
+                {
+                  "line": 647,
+                  "name": "checkBackend",
+                  "target": null,
+                  "via": "cmdCheck"
+                },
+                {
+                  "line": 653,
+                  "name": "checkLenses",
+                  "target": null,
+                  "via": "cmdCheck"
+                },
+                {
+                  "line": 667,
+                  "name": "makeBackend",
+                  "target": null,
+                  "via": "cmdCast"
+                },
+                {
+                  "line": 669,
+                  "name": "buildEnsureDeps",
+                  "target": null,
+                  "via": "cmdCast"
+                },
+                {
+                  "inner": [
+                    {
+                      "line": 202,
+                      "name": "descriptionHash",
+                      "target": null
+                    },
+                    {
+                      "line": 206,
+                      "name": "needsRegeneration",
+                      "target": {
+                        "file": "src/registry/registry.ts"
+                      }
+                    },
+                    {
+                      "line": 215,
+                      "name": "deriveSeed",
+                      "target": null
+                    },
+                    {
+                      "line": 221,
+                      "name": "reslot",
+                      "target": null
+                    },
+                    {
+                      "line": 222,
+                      "name": "buildPrompt",
+                      "target": null
+                    },
+                    {
+                      "line": 264,
+                      "name": "styleGate",
+                      "target": null
+                    },
+                    {
+                      "line": 278,
+                      "name": "buildQuestions",
+                      "target": null
+                    },
+                    {
+                      "line": 281,
+                      "name": "judge",
+                      "target": null
+                    },
+                    {
+                      "line": 323,
+                      "name": "buildPrompt",
+                      "target": null
+                    }
+                  ],
+                  "line": 675,
+                  "name": "ensurePortrait",
+                  "target": {
+                    "file": "src/ensure.ts"
+                  },
+                  "via": "cmdCast"
+                },
+                {
+                  "line": 694,
+                  "name": "buildEnsureDeps",
+                  "target": null,
+                  "via": "cmdAccept"
+                },
+                {
+                  "inner": [
+                    {
+                      "line": 472,
+                      "name": "descriptionHash",
+                      "target": null
+                    },
+                    {
+                      "line": 473,
+                      "name": "deriveSeed",
+                      "target": null
+                    },
+                    {
+                      "line": 497,
+                      "name": "buildPrompt",
+                      "target": null
+                    },
+                    {
+                      "line": 504,
+                      "name": "styleGate",
+                      "target": null
+                    },
+                    {
+                      "line": 518,
+                      "name": "buildQuestions",
+                      "target": null
+                    },
+                    {
+                      "line": 521,
+                      "name": "judge",
+                      "target": null
+                    }
+                  ],
+                  "line": 698,
+                  "name": "acceptCandidates",
+                  "target": {
+                    "file": "src/ensure.ts"
+                  },
+                  "via": "cmdAccept"
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": true,
+              "isDefaultExport": false,
+              "name": "main"
+            }
+          ]
+        },
+        {
           "hash": "45ad7ebc13bf0ca8980508f92508ace8bb17d902ec7feb60d4bcf60e15b01dee",
           "path": "src/contracts.ts"
         },
         {
+          "entry": "ensurePortrait",
+          "entryRule": 4,
           "exports": [
             "acceptCandidates",
             "defaultEditPrompt",
@@ -755,15 +1274,134 @@
             }
           ],
           "hash": "b8cfd69ff86b36a0848579aa1cedebd3353d6dd958d3b4251e51855fe1a877a3",
-          "importOrder": [
-            "src/registry/registry.ts",
-            "src/contracts.ts"
-          ],
           "importsFiles": [
             "src/contracts.ts",
             "src/registry/registry.ts"
           ],
-          "path": "src/ensure.ts"
+          "path": "src/ensure.ts",
+          "sequences": [
+            {
+              "calls": [
+                {
+                  "line": 202,
+                  "name": "descriptionHash",
+                  "target": null
+                },
+                {
+                  "line": 206,
+                  "name": "needsRegeneration",
+                  "target": {
+                    "file": "src/registry/registry.ts"
+                  }
+                },
+                {
+                  "line": 215,
+                  "name": "deriveSeed",
+                  "target": null
+                },
+                {
+                  "line": 221,
+                  "name": "reslot",
+                  "target": null
+                },
+                {
+                  "line": 222,
+                  "name": "buildPrompt",
+                  "target": null
+                },
+                {
+                  "line": 264,
+                  "name": "styleGate",
+                  "target": null
+                },
+                {
+                  "line": 278,
+                  "name": "buildQuestions",
+                  "target": null
+                },
+                {
+                  "line": 281,
+                  "name": "judge",
+                  "target": null
+                },
+                {
+                  "line": 323,
+                  "name": "buildPrompt",
+                  "target": null
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "ensurePortrait"
+            },
+            {
+              "calls": [
+                {
+                  "line": 378,
+                  "name": "editPrompt",
+                  "target": null
+                },
+                {
+                  "line": 380,
+                  "name": "deriveSeed",
+                  "target": null
+                },
+                {
+                  "line": 420,
+                  "name": "buildVariantQuestions",
+                  "target": null
+                },
+                {
+                  "line": 423,
+                  "name": "judge",
+                  "target": null
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "ensureVariant"
+            },
+            {
+              "calls": [
+                {
+                  "line": 472,
+                  "name": "descriptionHash",
+                  "target": null
+                },
+                {
+                  "line": 473,
+                  "name": "deriveSeed",
+                  "target": null
+                },
+                {
+                  "line": 497,
+                  "name": "buildPrompt",
+                  "target": null
+                },
+                {
+                  "line": 504,
+                  "name": "styleGate",
+                  "target": null
+                },
+                {
+                  "line": 518,
+                  "name": "buildQuestions",
+                  "target": null
+                },
+                {
+                  "line": 521,
+                  "name": "judge",
+                  "target": null
+                }
+              ],
+              "exported": true,
+              "invokedAtTopLevel": false,
+              "isDefaultExport": false,
+              "name": "acceptCandidates"
+            }
+          ]
         },
         {
           "exports": [
@@ -872,9 +1510,11 @@
           "hash": "729747fb59a9c92ffe86964b6552f2f71f07c2e81cbddf2ebc83b1adc0eca265",
           "importOrder": [
             "src/ensure.ts",
+            "src/cli.ts",
             "src/contracts.ts"
           ],
           "importsFiles": [
+            "src/cli.ts",
             "src/contracts.ts",
             "src/ensure.ts"
           ],
@@ -975,11 +1615,11 @@
       "origin": "authored",
       "outsidePlaces": [
         {
-          "reads": 9,
+          "reads": 15,
           "where": [
             "caller"
           ],
-          "writes": 14
+          "writes": 15
         },
         {
           "reads": 0,
@@ -990,26 +1630,14 @@
           "writes": 2
         }
       ],
-      "outsideReads": 9,
-      "outsideWrites": 16,
+      "outsideReads": 15,
+      "outsideWrites": 17,
       "role": "code",
       "testRunners": [
         "vitest"
       ],
       "testedBy": 17,
-      "unresolvedNamed": [
-        {
-          "path": "src/index.ts",
-          "specifier": "./cli.js",
-          "why": "missing"
-        },
-        {
-          "path": "src/index.ts",
-          "specifier": "./cli.js",
-          "why": "missing"
-        }
-      ],
-      "unresolvedSites": 2
+      "unresolvedSites": 0
     },
     {
       "dynamicReads": 0,
@@ -1207,6 +1835,7 @@
             }
           ],
           "importsFiles": [
+            "src/cli.ts",
             "src/registry/registry.ts"
           ],
           "packages": [
@@ -1250,11 +1879,13 @@
             }
           ],
           "importOrder": [
+            "src/cli.ts",
             "src/contracts.ts",
             "test/ensure/fakes.ts",
             "src/ensure.ts"
           ],
           "importsFiles": [
+            "src/cli.ts",
             "src/contracts.ts",
             "src/ensure.ts",
             "test/ensure/fakes.ts"
@@ -1297,6 +1928,7 @@
             }
           ],
           "importsFiles": [
+            "src/cli.ts",
             "src/workflow/pin.ts"
           ],
           "packages": [
@@ -1455,10 +2087,12 @@
             "src/registry/registry.ts",
             "src/gate/accept.ts",
             "src/gate/lenses.ts",
+            "src/cli.ts",
             "test/ensure/fakes.ts",
             "src/ensure.ts"
           ],
           "importsFiles": [
+            "src/cli.ts",
             "src/ensure.ts",
             "src/gate/accept.ts",
             "src/gate/lenses.ts",
@@ -1746,24 +2380,7 @@
         "vitest"
       ],
       "testedBy": 0,
-      "unresolvedNamed": [
-        {
-          "path": "test/cli/cache-file.test.ts",
-          "specifier": "../../src/cli.js",
-          "why": "missing"
-        },
-        {
-          "path": "test/cli/cli.test.ts",
-          "specifier": "../../src/cli.js",
-          "why": "missing"
-        },
-        {
-          "path": "test/cli/lora-digest.test.ts",
-          "specifier": "../../src/cli.js",
-          "why": "missing"
-        }
-      ],
-      "unresolvedSites": 4
+      "unresolvedSites": 0
     },
     {
       "dynamicReads": 0,
@@ -1998,7 +2615,7 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 13
+          "files": 14
         },
         {
           "boundary": "test",
@@ -2253,10 +2870,21 @@
       "permissions": [],
       "privatePackage": true,
       "pushes": false,
-      "reach": [],
+      "reach": [
+        {
+          "boundary": "src",
+          "depth": 0,
+          "files": 13
+        }
+      ],
       "readers": [],
-      "runs": [],
-      "runsCount": 0,
+      "runs": [
+        {
+          "path": "src/cli.ts",
+          "runKind": "executes"
+        }
+      ],
+      "runsCount": 1,
       "secrets": [],
       "sends": {
         "deploysPages": false,
@@ -2270,7 +2898,6 @@
       },
       "stages": [],
       "triggers": [],
-      "unplaced": "dist/cli.js",
       "unshipped": true,
       "uses": [],
       "usesWorkflowToken": false
@@ -2291,8 +2918,8 @@
   ],
   "engine": "1.28.0",
   "generatedFrom": {
-    "commit": "8b88cc14f0af38d83c1ad5a70c277d0f5e8fcb4d",
-    "tracked": 81
+    "commit": "af5cad1b14f12707c1c0814b5ccc004432f8ca3e",
+    "tracked": 82
   },
   "landings": [
     {
@@ -2326,6 +2953,11 @@
       "readers": [
         {
           "by": "scripts/gate-diag.mjs",
+          "call": "readdir",
+          "confidence": "ast"
+        },
+        {
+          "by": "src/cli.ts",
           "call": "readdir",
           "confidence": "ast"
         }
@@ -2408,6 +3040,11 @@
           "confidence": "ast"
         },
         {
+          "by": "src/cli.ts",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
           "by": "src/workflow/pin.ts",
           "call": "readFile",
           "confidence": "ast"
@@ -2431,6 +3068,11 @@
         },
         {
           "by": "scripts/smoke-local.mjs",
+          "call": "literal",
+          "confidence": "ast"
+        },
+        {
+          "by": "src/cli.ts",
           "call": "literal",
           "confidence": "ast"
         },
