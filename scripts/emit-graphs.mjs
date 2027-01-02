@@ -27,7 +27,9 @@ const n = Number(flag('--n', '3'));
 const loraName = flag('--lora-name');
 const only = flag('--only') ? new Set(flag('--only').split(',')) : null;
 if (!castPath || !outDir) {
-  console.error('usage: emit-graphs --cast <json array> --out <dir> [--n 3] [--lora-name <name>] [--only id,id]');
+  console.error(
+    'usage: emit-graphs --cast <json array> --out <dir> [--n 3] [--lora-name <name>] [--only id,id]',
+  );
   process.exit(1);
 }
 
@@ -55,9 +57,22 @@ for (const desc of cast) {
       }
     }
     await writeFile(join(outDir, `${prefix}.graph.json`), JSON.stringify(graph, null, 2));
-    index.push({ entityId: desc.id, prefix, seed, descriptionHash: hash, workflowSha256: sha, loraNameOverride: loraName ?? null });
+    index.push({
+      entityId: desc.id,
+      prefix,
+      seed,
+      descriptionHash: hash,
+      workflowSha256: sha,
+      loraNameOverride: loraName ?? null,
+    });
   }
-  await writeFile(join(outDir, `${desc.packId}-${desc.id}.prompt.json`), JSON.stringify({ descriptionHash: hash, seedBase, ...prompt }, null, 2));
+  await writeFile(
+    join(outDir, `${desc.packId}-${desc.id}.prompt.json`),
+    JSON.stringify({ descriptionHash: hash, seedBase, ...prompt }, null, 2),
+  );
 }
-await writeFile(join(outDir, 'index.json'), JSON.stringify({ emittedAt: new Date().toISOString(), workflowSha256: sha, graphs: index }, null, 2));
+await writeFile(
+  join(outDir, 'index.json'),
+  JSON.stringify({ emittedAt: new Date().toISOString(), workflowSha256: sha, graphs: index }, null, 2),
+);
 console.log(`emitted ${index.length} graphs to ${outDir} (workflow ${sha.slice(0, 12)})`);

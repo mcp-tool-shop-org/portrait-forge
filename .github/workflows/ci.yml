@@ -6,6 +6,8 @@ on:
     paths:
       - 'package.json'
       - 'package-lock.json'
+      - '.prettierrc.json'
+      - '.githooks/**'
       - 'tsconfig.json'
       - 'vitest.config.ts'
       - 'src/**'
@@ -45,6 +47,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Check formatting
+        run: npm run format:check
 
       - name: Exercise the real prompt-craft bridge
         run: |

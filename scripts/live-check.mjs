@@ -4,7 +4,10 @@
 import { createSiglipLens, createOllamaLens } from '../dist/gate/lenses.js';
 import { buildQuestions } from '../dist/gate/questions.js';
 
-const image = new URL('../references/sfhd/knight.png', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const image = new URL('../references/sfhd/knight.png', import.meta.url).pathname.replace(
+  /^\/([A-Za-z]:)/,
+  '$1',
+);
 
 const desc = {
   id: 'live-check-knight',
@@ -25,8 +28,22 @@ const trueQuestion = questions.find((q) => q.kind === 'garment'); // expected 'y
 const distractorQuestion = questions.find((q) => q.kind === 'distractor' && q.id === 'distractor-species'); // expected 'no'
 
 console.log('image:', image);
-console.log('true question:', trueQuestion.text, '| target:', trueQuestion.targetPhrase, '| alternatives:', trueQuestion.contrastAlternatives);
-console.log('distractor question:', distractorQuestion.text, '| target:', distractorQuestion.targetPhrase, '| alternatives:', distractorQuestion.contrastAlternatives);
+console.log(
+  'true question:',
+  trueQuestion.text,
+  '| target:',
+  trueQuestion.targetPhrase,
+  '| alternatives:',
+  trueQuestion.contrastAlternatives,
+);
+console.log(
+  'distractor question:',
+  distractorQuestion.text,
+  '| target:',
+  distractorQuestion.targetPhrase,
+  '| alternatives:',
+  distractorQuestion.contrastAlternatives,
+);
 
 async function timed(label, fn) {
   const t0 = Date.now();

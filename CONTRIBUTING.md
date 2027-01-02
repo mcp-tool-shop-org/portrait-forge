@@ -18,6 +18,9 @@ All automated tests run against deterministic fakes and offline fixtures — no 
 
 ## Coding Conventions
 
+Run `npm run format:check` to check formatting or `npm run format` to apply it.
+After `npm ci`, opt into staged file checks with `git config --local core.hooksPath .githooks`.
+
 - **TypeScript (`strict: true`) & ESM**: All modules use `.js` import specifiers per `NodeNext` module resolution.
 - **No runtime dependencies**: Keep `package.json` free of external runtime `dependencies` unless explicitly justified.
 - **Frozen wording & design laws**: Prompt slot order (`src/prompt/slots.ts`), positive-only atomic gate questions (`src/gate/questions.ts`), and dual-lens acceptance without aesthetic scoring (`src/gate/accept.ts`) follow the contracts documented in `BUILD_SPEC.md` and `README.md`.

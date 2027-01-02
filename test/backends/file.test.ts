@@ -55,7 +55,12 @@ describe('FileDropBackend.run', () => {
   it('accepts a ComfyUI-suffixed filename (<prefix>_00001_.png)', async () => {
     outDir = await fs.mkdtemp(path.join(os.tmpdir(), 'pf-file-suffix-'));
     const backend = new FileDropBackend({ pollIntervalMs: 20 });
-    const pinned = await pinWorkflow(portraitPath, { seed: 1, positive: 'a', negative: 'b', prefix: 'suffix_test' });
+    const pinned = await pinWorkflow(portraitPath, {
+      seed: 1,
+      positive: 'a',
+      negative: 'b',
+      prefix: 'suffix_test',
+    });
 
     const runPromise = backend.run(pinned.graph, { outDir, timeoutMs: 3000 });
     await new Promise((resolve) => setTimeout(resolve, 80));
@@ -68,7 +73,12 @@ describe('FileDropBackend.run', () => {
   it('times out with E_GENERATION_TIMEOUT and a hint naming the graph file', async () => {
     outDir = await fs.mkdtemp(path.join(os.tmpdir(), 'pf-file-timeout-'));
     const backend = new FileDropBackend({ pollIntervalMs: 10 });
-    const pinned = await pinWorkflow(portraitPath, { seed: 1, positive: 'a', negative: 'b', prefix: 'timeout_test' });
+    const pinned = await pinWorkflow(portraitPath, {
+      seed: 1,
+      positive: 'a',
+      negative: 'b',
+      prefix: 'timeout_test',
+    });
 
     await expect(backend.run(pinned.graph, { outDir, timeoutMs: 60 })).rejects.toMatchObject({
       code: 'E_GENERATION_TIMEOUT',
@@ -94,7 +104,9 @@ describe('FileDropBackend.uploadImage', () => {
 
   it('throws E_UPLOAD_FAILED when the local file does not exist', async () => {
     const backend = new FileDropBackend();
-    await expect(backend.uploadImage('/does/not/exist.png')).rejects.toMatchObject({ code: 'E_UPLOAD_FAILED' });
+    await expect(backend.uploadImage('/does/not/exist.png')).rejects.toMatchObject({
+      code: 'E_UPLOAD_FAILED',
+    });
   });
 });
 

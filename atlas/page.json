@@ -1,5 +1,6 @@
 {
   "authored": [
+    ".githooks/",
     ".github/",
     "casts/",
     "root",
@@ -23,40 +24,74 @@
     "fileCounts": {
       "added": 1,
       "assigned": 0,
-      "changed": 5,
+      "changed": 0,
       "moved": 0,
-      "parts": 2,
+      "parts": 1,
       "removed": 0,
       "unassigned": 0
     },
     "items": [
       {
+        "kind": "door",
+        "sentence": "portrait-forge now also runs src/cli.ts.",
+        "subjects": [
+          "package.json",
+          "src/cli.ts"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "references/sfhd/ is now also read by src/cli.ts.",
+        "subjects": [
+          "references/sfhd/",
+          "src/cli.ts"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "workflows/qwen-edit.variant.json is now also read by src/cli.ts.",
+        "subjects": [
+          "workflows/qwen-edit.variant.json",
+          "src/cli.ts"
+        ]
+      },
+      {
+        "kind": "landing",
+        "sentence": "workflows/qwen-sfhd.portrait.json is now also read by src/cli.ts.",
+        "subjects": [
+          "workflows/qwen-sfhd.portrait.json",
+          "src/cli.ts"
+        ]
+      },
+      {
         "kind": "counts",
-        "sentence": "Nothing structural changed since 2027-01-01; 1 file added and 5 changed content.",
+        "sentence": "1 file added, across 1 part.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "6d1cca5a1a2993d3514687198d8abe7bf62f8996",
-      "generatedAt": "2027-01-01T08:39:29.233Z"
+      "commit": "8b88cc14f0af38d83c1ad5a70c277d0f5e8fcb4d",
+      "generatedAt": "2027-01-02T17:50:25.662Z"
     },
-    "unchanged": true
+    "unchanged": false
   },
   "changesTogether": [],
   "changesTogetherNote": [
-    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
+    "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
   ],
   "changesTogetherWithTests": 0,
-  "commit": "1fb3c38f30f68023a552f17e2084c1141dfc584a",
+  "commit": "af5cad1b14f12707c1c0814b5ccc004432f8ca3e",
   "defaultBranch": "main",
-  "derived": "8 parts, mostly TypeScript (33 files), JavaScript (7), Python (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 2 parts. portrait-forge is a command of a private package (nothing ships it).",
+  "derived": "9 parts, mostly TypeScript (33 files), JavaScript (7), Python (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 3 parts. portrait-forge is a command of a private package (nothing ships it).",
   "doors": [
     {
       "builds": [
         "src/"
       ],
-      "checks": [],
-      "checksCount": 0,
+      "checks": [
+        "vitest.config.ts"
+      ],
+      "checksCount": 1,
       "checksMore": 0,
       "file": ".github/workflows/ci.yml",
       "id": ".github/workflows/ci.yml",
@@ -64,6 +99,11 @@
       "name": "CI",
       "pushes": false,
       "reach": [
+        {
+          "boundary": "root",
+          "depth": 0,
+          "files": 1
+        },
         {
           "boundary": "src",
           "depth": 0,
@@ -94,7 +134,7 @@
       "stages": [],
       "triggers": [
         "on a pull request to main",
-        "on a push to main touching 10 paths",
+        "on a push to main touching 12 paths",
         "or by hand"
       ]
     },
@@ -185,16 +225,17 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-01T09:51:24.911Z",
+  "generatedAt": "2027-01-02T17:55:32.139Z",
   "limits": [
     "1 write and 1 read use paths built at run time and are not named here.",
     "20 writes and 19 reads go to a path their caller passes, not to this repository.",
     "2 writes go to the directory the command is run in (_smoke/) or a path their caller passes, not to this repository.",
     "2 commands are built at run time and not followed.",
-    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
+    "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": ".github/workflows/ci.yml",
   "partLabels": {
+    ".githooks": ".githooks",
     ".github": ".github",
     "casts": "casts",
     "references": "references",
@@ -204,7 +245,7 @@
     "test": "test",
     "workflows": "workflows"
   },
-  "parts": 8,
+  "parts": 9,
   "readers": [],
   "repo": "mcp-tool-shop-org/portrait-forge",
   "sequences": [],

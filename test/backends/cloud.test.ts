@@ -43,8 +43,13 @@ afterEach(async () => {
 });
 
 describe('CloudComfyBackend key handling', () => {
-  it.each(['http://cloud.comfy.org', 'https://unrelated.example', 'https://cloud.comfy.org/path',
-    'https://user@cloud.comfy.org', 'invalid'])('rejects an untrusted API endpoint %s', baseUrl => {
+  it.each([
+    'http://cloud.comfy.org',
+    'https://unrelated.example',
+    'https://cloud.comfy.org/path',
+    'https://user@cloud.comfy.org',
+    'invalid',
+  ])('rejects an untrusted API endpoint %s', (baseUrl) => {
     expect(() => new CloudComfyBackend({ baseUrl, apiKey: API_KEY })).toThrow(/origin/);
   });
 
@@ -59,7 +64,8 @@ describe('CloudComfyBackend key handling', () => {
       new Response('fixture'),
     ];
     const backend = new CloudComfyBackend({
-      apiKey: API_KEY, maxRetries: 0,
+      apiKey: API_KEY,
+      maxRetries: 0,
       fetchImpl: async (input, init) => {
         requests.push(new Request(input, init));
         return replies.shift()!;
@@ -69,8 +75,8 @@ describe('CloudComfyBackend key handling', () => {
     const result = await backend.run({}, { outDir });
     expect(await fs.readFile(result.images[0].path, 'utf8')).toBe('fixture');
     expect(requests[1].url).toContain('/api/job/job%2Fpart%201/status');
-    expect(requests.every(r => r.redirect === 'manual')).toBe(true);
-    expect(requests.map(r => r.headers.has('X-API-Key'))).toEqual([true, true, true, true, false, false]);
+    expect(requests.every((r) => r.redirect === 'manual')).toBe(true);
+    expect(requests.map((r) => r.headers.has('X-API-Key'))).toEqual([true, true, true, true, false, false]);
   });
 
   it('refuses a plaintext storage redirect without issuing another request', async () => {
@@ -81,7 +87,8 @@ describe('CloudComfyBackend key handling', () => {
     ];
     let calls = 0;
     const backend = new CloudComfyBackend({
-      apiKey: API_KEY, maxRetries: 0,
+      apiKey: API_KEY,
+      maxRetries: 0,
       fetchImpl: async () => replies[calls++],
     });
     outDir = await fs.mkdtemp(path.join(os.tmpdir(), 'pf-storage-'));
@@ -100,7 +107,11 @@ describe('CloudComfyBackend key handling', () => {
   });
 
   it('throws E_CLOUD_KEY_MISSING (401) when the server rejects the key', async () => {
-    server = await startFakeComfyServer({ objectInfoClasses: REQUIRED_CLASSES, apiPrefix: '/api', requireApiKey: API_KEY });
+    server = await startFakeComfyServer({
+      objectInfoClasses: REQUIRED_CLASSES,
+      apiPrefix: '/api',
+      requireApiKey: API_KEY,
+    });
     const backend = new CloudComfyBackend({ baseUrl: server.url, apiKey: 'wrong-key', pollIntervalMs: 10 });
     await expect(backend.checkReady(REQUIRED_CLASSES)).rejects.toMatchObject({ code: 'E_CLOUD_KEY_MISSING' });
   });
@@ -108,7 +119,11 @@ describe('CloudComfyBackend key handling', () => {
 
 describe('CloudComfyBackend.checkReady', () => {
   it('resolves when every required node class is present', async () => {
-    server = await startFakeComfyServer({ objectInfoClasses: REQUIRED_CLASSES, apiPrefix: '/api', requireApiKey: API_KEY });
+    server = await startFakeComfyServer({
+      objectInfoClasses: REQUIRED_CLASSES,
+      apiPrefix: '/api',
+      requireApiKey: API_KEY,
+    });
     const backend = new CloudComfyBackend({ baseUrl: server.url, apiKey: API_KEY, pollIntervalMs: 10 });
     await expect(backend.checkReady(REQUIRED_CLASSES)).resolves.toBeUndefined();
   });
@@ -155,17 +170,28 @@ describe('CloudComfyBackend.run', () => {
   });
 
   it('times out with E_GENERATION_TIMEOUT when status never reaches success', async () => {
-    server = await startFakeComfyServer({ objectInfoClasses: REQUIRED_CLASSES, apiPrefix: '/api', requireApiKey: API_KEY, readyAfterMs: 10_000 });
+    server = await startFakeComfyServer({
+      objectInfoClasses: REQUIRED_CLASSES,
+      apiPrefix: '/api',
+      requireApiKey: API_KEY,
+      readyAfterMs: 10_000,
+    });
     const backend = new CloudComfyBackend({ baseUrl: server.url, apiKey: API_KEY, pollIntervalMs: 10 });
     outDir = await fs.mkdtemp(path.join(os.tmpdir(), 'pf-cloud-timeout-'));
     const pinned = await pinWorkflow(portraitPath, { seed: 1, positive: 'x', negative: 'y', prefix: 'p' });
-    await expect(backend.run(pinned.graph, { outDir, timeoutMs: 60 })).rejects.toMatchObject({ code: 'E_GENERATION_TIMEOUT' });
+    await expect(backend.run(pinned.graph, { outDir, timeoutMs: 60 })).rejects.toMatchObject({
+      code: 'E_GENERATION_TIMEOUT',
+    });
   });
 });
 
 describe('CloudComfyBackend.uploadImage', () => {
   it('uploads a local file via POST /api/upload/image', async () => {
-    server = await startFakeComfyServer({ objectInfoClasses: REQUIRED_CLASSES, apiPrefix: '/api', requireApiKey: API_KEY });
+    server = await startFakeComfyServer({
+      objectInfoClasses: REQUIRED_CLASSES,
+      apiPrefix: '/api',
+      requireApiKey: API_KEY,
+    });
     const backend = new CloudComfyBackend({ baseUrl: server.url, apiKey: API_KEY, pollIntervalMs: 10 });
     outDir = await fs.mkdtemp(path.join(os.tmpdir(), 'pf-cloud-up-'));
     const srcPath = path.join(outDir, 'canonical.png');

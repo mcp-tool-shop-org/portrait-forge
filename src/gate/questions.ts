@@ -258,7 +258,9 @@ export function buildQuestions(desc: EntityDescription): Question[] {
   if (questions.length !== FIXED_QUESTION_COUNT) {
     // Defensive -- this can only happen if the list above is edited without
     // updating FIXED_QUESTION_COUNT. The module contract requires exactly 8.
-    throw new Error(`buildQuestions must produce exactly ${FIXED_QUESTION_COUNT} questions, got ${questions.length}`);
+    throw new Error(
+      `buildQuestions must produce exactly ${FIXED_QUESTION_COUNT} questions, got ${questions.length}`,
+    );
   }
 
   return questions;

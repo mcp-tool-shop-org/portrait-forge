@@ -16,20 +16,39 @@ it('uses the real file backend to request a new render for failed or stale portr
     const real = await composeRealDeps();
     const { deps } = await real.buildEnsureDeps(join(real.workflowDir, 'qwen-sfhd.portrait.json'));
     const manifest = {
-      descriptionHash: deps.descriptionHash(entity), status: 'accepted' as const,
-      workflowSha256: deps.pin.sha256, loras: deps.pin.pinnedConstants().loras,
-      workflowId: 'qwen-sfhd.portrait', model: deps.pin.pinnedConstants().models[0],
-      prompt: 'hero', seed: '1', backend: 'file', identity: {},
+      descriptionHash: deps.descriptionHash(entity),
+      status: 'accepted' as const,
+      workflowSha256: deps.pin.sha256,
+      loras: deps.pin.pinnedConstants().loras,
+      workflowId: 'qwen-sfhd.portrait',
+      model: deps.pin.pinnedConstants().models[0],
+      prompt: 'hero',
+      seed: '1',
+      backend: 'file',
+      identity: {},
     };
     await writeCanonical(paths, Buffer.from('fixture'));
     await writeManifest(paths, manifest);
     const run = async (label: string, expectedExit: number) => {
       const out = join(root, label);
       // A zero wait emits the request and immediately reports the absent renderer.
-      const code = await main(['ensure', '--entity', JSON.stringify(entity), '--registry', root,
-        '--backend', 'file', '--wait-ms', '0', '--out', out, '--n', '1']);
+      const code = await main([
+        'ensure',
+        '--entity',
+        JSON.stringify(entity),
+        '--registry',
+        root,
+        '--backend',
+        'file',
+        '--wait-ms',
+        '0',
+        '--out',
+        out,
+        '--n',
+        '1',
+      ]);
       expect(code).toBe(expectedExit);
-      const requests = (await readdir(out)).filter(name => name.endsWith('.request.json'));
+      const requests = (await readdir(out)).filter((name) => name.endsWith('.request.json'));
       expect(requests).toHaveLength(expectedExit === 0 ? 0 : 1);
     };
     await run('hit', 0);

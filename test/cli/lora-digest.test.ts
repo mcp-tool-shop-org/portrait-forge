@@ -68,7 +68,8 @@ it('streams one exact digest per portrait pin and detects same-size replacements
 it('tries the local file after a missing override and keeps unknown when both are absent', async () => {
   const real = await composeRealDeps();
   const workflow = join(real.workflowDir, 'qwen-sfhd.portrait.json');
-  const digest = async () => (await real.buildEnsureDeps(workflow)).deps.pin.pinnedConstants().loras[0].sha256;
+  const digest = async () =>
+    (await real.buildEnsureDeps(workflow)).deps.pin.pinnedConstants().loras[0].sha256;
   expect(await digest()).toBe('unknown');
   const bytes = Buffer.from([0, 128, 255]);
   await writeFile(fallback, bytes);

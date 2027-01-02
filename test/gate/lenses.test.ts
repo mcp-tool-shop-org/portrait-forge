@@ -1,6 +1,11 @@
 import { EventEmitter } from 'node:events';
 import { describe, expect, it, vi } from 'vitest';
-import { createOllamaLens, createSiglipLens, hasPairwise, type ChildProcessLike } from '../../src/gate/lenses.js';
+import {
+  createOllamaLens,
+  createSiglipLens,
+  hasPairwise,
+  type ChildProcessLike,
+} from '../../src/gate/lenses.js';
 import type { Question } from '../../src/gate/questions.js';
 
 function makeQuestion(overrides: Partial<Question> = {}): Question {
@@ -51,7 +56,13 @@ describe('createSiglipLens', () => {
       expect(req.op).toBe('verify');
       expect(req.target).toBe('a human');
       expect(req.alternatives).toEqual(['a dragon', 'a robot']);
-      return { present: true, target_score: 0.7, best_alternative: 'a dragon', margin: 0.5, confidence: 'high' };
+      return {
+        present: true,
+        target_score: 0.7,
+        best_alternative: 'a dragon',
+        margin: 0.5,
+        confidence: 'high',
+      };
     });
     const lens = createSiglipLens({ spawnFn: () => proc });
     const result = await lens.ask('/fake/image.png', makeQuestion());
@@ -139,7 +150,10 @@ describe('createOllamaLens', () => {
     await lens.ask('/fake/image.png', makeQuestion());
 
     expect(fetchFn).toHaveBeenCalledTimes(1);
-    const [url, init] = (fetchFn as unknown as ReturnType<typeof vi.fn>).mock.calls[0] as [string, RequestInit];
+    const [url, init] = (fetchFn as unknown as ReturnType<typeof vi.fn>).mock.calls[0] as [
+      string,
+      RequestInit,
+    ];
     expect(url).toBe('http://localhost:11434/api/chat');
     const body = JSON.parse(String(init.body));
     expect(body.format).toBe('json');
@@ -157,17 +171,27 @@ describe('createOllamaLens', () => {
     expect((await lensNo.ask('/a.png', makeQuestion())).answer).toBe('no');
   });
 
-  it.each([null, 'maybe', '', 0, 1, ['no'], { answer: true }].map(value => ({ value })))('rejects ambiguous value $value', async ({ value }) => {
-    const lens = createOllamaLens({ fetchFn: makeFetch({ answer: value, same: value }), readImage });
-    expect((await lens.ask('/a.png', makeQuestion())).answer).toBe('unknown');
-    expect((await lens.same('/a.png', '/b.png')).same).toBe(false);
-  });
+  it.each([null, 'maybe', '', 0, 1, ['no'], { answer: true }].map((value) => ({ value })))(
+    'rejects ambiguous value $value',
+    async ({ value }) => {
+      const lens = createOllamaLens({ fetchFn: makeFetch({ answer: value, same: value }), readImage });
+      expect((await lens.ask('/a.png', makeQuestion())).answer).toBe('unknown');
+      expect((await lens.same('/a.png', '/b.png')).same).toBe(false);
+    },
+  );
 
   it.each([
-    [false, 'no'], [' False ', 'no'], ['NO', 'no'],
-    [true, 'yes'], [' TRUE ', 'yes'], ['Yes', 'yes'],
+    [false, 'no'],
+    [' False ', 'no'],
+    ['NO', 'no'],
+    [true, 'yes'],
+    [' TRUE ', 'yes'],
+    ['Yes', 'yes'],
   ])('reads %j consistently in single, batch and identity replies', async (value, expected) => {
-    const lens = createOllamaLens({ fetchFn: makeFetch({ answer: value, same: value, answers: { species: value } }), readImage });
+    const lens = createOllamaLens({
+      fetchFn: makeFetch({ answer: value, same: value, answers: { species: value } }),
+      readImage,
+    });
     expect((await lens.ask('/a.png', makeQuestion())).answer).toBe(expected);
     expect((await lens.askMany!('/a.png', [makeQuestion()])).species.answer).toBe(expected);
     expect((await lens.same('/a.png', '/b.png')).same).toBe(expected === 'yes');
@@ -186,7 +210,11 @@ describe('createOllamaLens', () => {
   });
 
   it('throws a descriptive error on a non-ok HTTP response', async () => {
-    const fetchFn = vi.fn(async () => ({ ok: false, status: 500, statusText: 'Internal Server Error' })) as unknown as typeof fetch;
+    const fetchFn = vi.fn(async () => ({
+      ok: false,
+      status: 500,
+      statusText: 'Internal Server Error',
+    })) as unknown as typeof fetch;
     const lens = createOllamaLens({ fetchFn, readImage });
     await expect(lens.ask('/a.png', makeQuestion())).rejects.toThrow(/500/);
     await expect(lens.askMany!('/a.png', [makeQuestion()])).rejects.toThrow(/500/);
@@ -198,16 +226,37 @@ describe('ollama lens askMany', () => {
     const seen: Array<Record<string, unknown>> = [];
     const fetchFn = (async (_url: string, init: RequestInit) => {
       seen.push(JSON.parse(String(init.body)));
-      return { ok: true, json: async () => ({ message: { content: JSON.stringify({ answers: { a: 'yes', b: 'no' } }) } }) } as unknown as Response;
+      return {
+        ok: true,
+        json: async () => ({ message: { content: JSON.stringify({ answers: { a: 'yes', b: 'no' } }) } }),
+      } as unknown as Response;
     }) as unknown as typeof fetch;
     const lens = createOllamaLens({ fetchFn, readImage: async () => Buffer.from('png') });
     const qs = [
-      { id: 'a', text: 'This portrait shows a man.', targetPhrase: 'a man', contrastAlternatives: [], expected: 'yes' as const, required: true, kind: 'contract' as const },
-      { id: 'b', text: 'This portrait shows a hat.', targetPhrase: 'a hat', contrastAlternatives: [], expected: 'no' as const, required: true, kind: 'contract' as const },
+      {
+        id: 'a',
+        text: 'This portrait shows a man.',
+        targetPhrase: 'a man',
+        contrastAlternatives: [],
+        expected: 'yes' as const,
+        required: true,
+        kind: 'contract' as const,
+      },
+      {
+        id: 'b',
+        text: 'This portrait shows a hat.',
+        targetPhrase: 'a hat',
+        contrastAlternatives: [],
+        expected: 'no' as const,
+        required: true,
+        kind: 'contract' as const,
+      },
     ];
     const out = await lens.askMany!('/x.png', qs);
     expect(seen.length).toBe(1);
-    expect(String(seen[0].messages && (seen[0].messages as Array<{ content: string }>)[0].content)).toContain('[a]');
+    expect(String(seen[0].messages && (seen[0].messages as Array<{ content: string }>)[0].content)).toContain(
+      '[a]',
+    );
     expect((seen[0].options as { num_predict: number }).num_predict).toBe(16 * 2 + 32);
     expect(out).toEqual({ a: { answer: 'yes' }, b: { answer: 'no' } });
   });

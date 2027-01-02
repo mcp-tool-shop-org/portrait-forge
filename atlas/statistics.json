@@ -16,6 +16,22 @@
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
+      "name": ".githooks",
+      "qualifyingSourceCommits": 0,
+      "rebaseline": null
+    },
+    {
+      "breakage": {
+        "coChangesOnly": [],
+        "collapsed": false,
+        "confidence": "low",
+        "importsAndCoChanges": [],
+        "importsOnly": []
+      },
+      "cohesion": null,
+      "cohesionDropped": false,
+      "confidence": "low",
+      "highWater": null,
       "name": ".github",
       "qualifyingSourceCommits": 0,
       "rebaseline": null
@@ -100,7 +116,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 13,
+      "qualifyingSourceCommits": 14,
       "rebaseline": null
     },
     {
@@ -116,7 +132,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "test",
-      "qualifyingSourceCommits": 11,
+      "qualifyingSourceCommits": 12,
       "rebaseline": null
     },
     {
@@ -141,6 +157,11 @@
     "files": [
       {
         "commits": 1,
+        "lines": 10,
+        "path": ".githooks/pre-commit"
+      },
+      {
+        "commits": 1,
         "lines": 22,
         "path": ".github/dependabot.yml"
       },
@@ -150,8 +171,8 @@
         "path": ".github/workflows/atlas.yml"
       },
       {
-        "commits": 2,
-        "lines": 82,
+        "commits": 3,
+        "lines": 87,
         "path": ".github/workflows/ci.yml"
       },
       {
@@ -166,6 +187,11 @@
       },
       {
         "commits": 1,
+        "lines": 5,
+        "path": ".prettierrc.json"
+      },
+      {
+        "commits": 1,
         "lines": 155,
         "path": "BUILD_SPEC.md"
       },
@@ -175,8 +201,8 @@
         "path": "CHANGELOG.md"
       },
       {
-        "commits": 1,
-        "lines": 37,
+        "commits": 2,
+        "lines": 40,
         "path": "CONTRIBUTING.md"
       },
       {
@@ -195,28 +221,28 @@
         "path": "SECURITY.md"
       },
       {
-        "commits": 3,
-        "lines": 144,
+        "commits": 6,
+        "lines": 237,
         "path": "atlas/README.md"
       },
       {
-        "commits": 1,
-        "lines": 34,
+        "commits": 2,
+        "lines": 38,
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 3,
-        "lines": 463,
+        "commits": 6,
+        "lines": 754,
         "path": "atlas/page.json"
       },
       {
-        "commits": 3,
-        "lines": 768,
+        "commits": 6,
+        "lines": 1129,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 3,
-        "lines": 3530,
+        "commits": 6,
+        "lines": 5300,
         "path": "atlas/structure.json"
       },
       {
@@ -260,13 +286,13 @@
         "path": "casts/starter-fantasy/sister-maren.json"
       },
       {
-        "commits": 7,
-        "lines": 7896,
+        "commits": 8,
+        "lines": 7913,
         "path": "package-lock.json"
       },
       {
-        "commits": 7,
-        "lines": 148,
+        "commits": 8,
+        "lines": 151,
         "path": "package.json"
       },
       {
@@ -295,13 +321,13 @@
         "path": "references/silhouette.png"
       },
       {
-        "commits": 1,
-        "lines": 63,
+        "commits": 2,
+        "lines": 86,
         "path": "scripts/emit-graphs.mjs"
       },
       {
-        "commits": 3,
-        "lines": 158,
+        "commits": 4,
+        "lines": 209,
         "path": "scripts/from-contracts.mjs"
       },
       {
@@ -310,18 +336,18 @@
         "path": "scripts/gate-cast.sh"
       },
       {
-        "commits": 1,
-        "lines": 42,
+        "commits": 2,
+        "lines": 90,
         "path": "scripts/gate-diag.mjs"
       },
       {
-        "commits": 2,
-        "lines": 122,
+        "commits": 3,
+        "lines": 145,
         "path": "scripts/live-check.mjs"
       },
       {
-        "commits": 2,
-        "lines": 180,
+        "commits": 3,
+        "lines": 184,
         "path": "scripts/make-silhouette.mjs"
       },
       {
@@ -330,23 +356,23 @@
         "path": "scripts/siglip_lens.py"
       },
       {
-        "commits": 2,
-        "lines": 150,
+        "commits": 3,
+        "lines": 197,
         "path": "scripts/smoke-local.mjs"
       },
       {
-        "commits": 4,
-        "lines": 593,
+        "commits": 5,
+        "lines": 670,
         "path": "src/backends/cloud.ts"
       },
       {
-        "commits": 3,
-        "lines": 361,
+        "commits": 4,
+        "lines": 367,
         "path": "src/backends/file.ts"
       },
       {
-        "commits": 3,
-        "lines": 446,
+        "commits": 4,
+        "lines": 452,
         "path": "src/backends/local.ts"
       },
       {
@@ -355,33 +381,33 @@
         "path": "src/backends/types.ts"
       },
       {
-        "commits": 6,
-        "lines": 1295,
+        "commits": 8,
+        "lines": 1532,
         "path": "src/cli.ts"
       },
       {
-        "commits": 3,
-        "lines": 584,
+        "commits": 6,
+        "lines": 601,
         "path": "src/contracts.ts"
       },
       {
-        "commits": 4,
-        "lines": 1032,
+        "commits": 7,
+        "lines": 1167,
         "path": "src/ensure.ts"
       },
       {
-        "commits": 6,
-        "lines": 382,
+        "commits": 7,
+        "lines": 396,
         "path": "src/gate/accept.ts"
       },
       {
-        "commits": 7,
-        "lines": 675,
+        "commits": 10,
+        "lines": 758,
         "path": "src/gate/lenses.ts"
       },
       {
-        "commits": 5,
-        "lines": 604,
+        "commits": 6,
+        "lines": 608,
         "path": "src/gate/questions.ts"
       },
       {
@@ -390,8 +416,8 @@
         "path": "src/index.ts"
       },
       {
-        "commits": 6,
-        "lines": 470,
+        "commits": 7,
+        "lines": 530,
         "path": "src/prompt/slots.ts"
       },
       {
@@ -405,8 +431,8 @@
         "path": "src/workflow/pin.ts"
       },
       {
-        "commits": 3,
-        "lines": 313,
+        "commits": 4,
+        "lines": 361,
         "path": "test/backends/cloud.test.ts"
       },
       {
@@ -415,48 +441,48 @@
         "path": "test/backends/fakeComfyServer.ts"
       },
       {
-        "commits": 2,
-        "lines": 212,
+        "commits": 3,
+        "lines": 230,
         "path": "test/backends/file.test.ts"
       },
       {
-        "commits": 2,
-        "lines": 296,
+        "commits": 3,
+        "lines": 318,
         "path": "test/backends/local.test.ts"
       },
       {
-        "commits": 3,
-        "lines": 282,
+        "commits": 4,
+        "lines": 305,
         "path": "test/backends/pin.test.ts"
       },
       {
-        "commits": 1,
-        "lines": 33,
+        "commits": 2,
+        "lines": 87,
         "path": "test/bridge/roster.mjs"
       },
       {
-        "commits": 1,
-        "lines": 47,
+        "commits": 2,
+        "lines": 80,
         "path": "test/cli/cache-file.test.ts"
       },
       {
-        "commits": 3,
-        "lines": 654,
+        "commits": 4,
+        "lines": 742,
         "path": "test/cli/cli.test.ts"
       },
       {
-        "commits": 1,
-        "lines": 86,
+        "commits": 2,
+        "lines": 173,
         "path": "test/cli/lora-digest.test.ts"
       },
       {
-        "commits": 3,
-        "lines": 764,
+        "commits": 6,
+        "lines": 1162,
         "path": "test/ensure/ensure.test.ts"
       },
       {
-        "commits": 2,
-        "lines": 484,
+        "commits": 3,
+        "lines": 636,
         "path": "test/ensure/fakes.ts"
       },
       {
@@ -505,33 +531,38 @@
         "path": "test/fixtures/variant-wounded.png"
       },
       {
-        "commits": 3,
-        "lines": 506,
+        "commits": 4,
+        "lines": 590,
         "path": "test/fuzz/property-based.test.ts"
       },
       {
-        "commits": 4,
-        "lines": 408,
+        "commits": 5,
+        "lines": 594,
         "path": "test/gate/accept.test.ts"
       },
       {
-        "commits": 6,
-        "lines": 404,
+        "commits": 2,
+        "lines": 158,
+        "path": "test/gate/image-reuse.test.ts"
+      },
+      {
+        "commits": 7,
+        "lines": 485,
         "path": "test/gate/lenses.test.ts"
       },
       {
-        "commits": 1,
-        "lines": 58,
+        "commits": 2,
+        "lines": 101,
         "path": "test/gate/ollama-http.test.ts"
       },
       {
-        "commits": 3,
-        "lines": 239,
+        "commits": 4,
+        "lines": 259,
         "path": "test/gate/questions.test.ts"
       },
       {
-        "commits": 3,
-        "lines": 351,
+        "commits": 4,
+        "lines": 382,
         "path": "test/prompt/slots.test.ts"
       },
       {
@@ -563,11 +594,11 @@
   },
   "confidence": {
     "level": "low",
-    "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
+    "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-01T09:51:24.911Z",
+  "generatedAt": "2027-01-02T17:55:32.139Z",
   "generatedFrom": {
-    "commit": "1fb3c38f30f68023a552f17e2084c1141dfc584a"
+    "commit": "af5cad1b14f12707c1c0814b5ccc004432f8ca3e"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -579,7 +610,7 @@
   },
   "pairs": [],
   "parameters": {
-    "appliedChangesetLimit": 21.25,
+    "appliedChangesetLimit": 21.75,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -587,17 +618,17 @@
     "fallenShared": 3,
     "floor": "fallen",
     "floorHeld": false,
-    "floorTrigger": "both",
-    "headDate": "2027-01-01T03:55:40-05:00",
-    "inScopeFiles": 85,
+    "floorTrigger": "revision-depth",
+    "headDate": "2027-01-02T12:50:53-05:00",
+    "inScopeFiles": 87,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 29,
+    "qualifyingCommits": 32,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-05T08:55:40.000Z",
+    "since": "2026-07-06T17:50:53.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",

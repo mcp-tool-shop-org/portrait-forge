@@ -42,9 +42,15 @@ export interface Verdict {
  * Requires at least two lenses so a required question can require
  * agreement (design law §3).
  */
-export async function judge(candidates: Candidate[], questions: Question[], lenses: Lens[]): Promise<Verdict[]> {
+export async function judge(
+  candidates: Candidate[],
+  questions: Question[],
+  lenses: Lens[],
+): Promise<Verdict[]> {
   if (lenses.length < 2) {
-    throw new Error('judge requires at least two lenses so a required question can require agreement (design law §3)');
+    throw new Error(
+      'judge requires at least two lenses so a required question can require agreement (design law §3)',
+    );
   }
 
   const verdicts: Verdict[] = [];
@@ -130,7 +136,9 @@ export async function rankCandidates(
   if (tiedForTop.length < 2) return sorted;
 
   if (!hasPairwise(ollamaLens)) {
-    throw new Error('rankCandidates needs a lens implementing pairwise() to break a tie (design law §3, finding 28)');
+    throw new Error(
+      'rankCandidates needs a lens implementing pairwise() to break a tie (design law §3, finding 28)',
+    );
   }
   const pairwiseLens: PairwiseLens = ollamaLens;
 

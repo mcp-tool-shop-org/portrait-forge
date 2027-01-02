@@ -7,7 +7,14 @@
 import { describe, it, expect } from 'vitest';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadWorkflow, workflowSha256, fillSlots, pinWorkflow, pinnedConstants, STYLE_STRENGTH } from '../../src/workflow/pin.js';
+import {
+  loadWorkflow,
+  workflowSha256,
+  fillSlots,
+  pinWorkflow,
+  pinnedConstants,
+  STYLE_STRENGTH,
+} from '../../src/workflow/pin.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const workflowsDir = path.join(here, '..', '..', 'workflows');
@@ -103,13 +110,23 @@ describe('pin.ts: SHA-256', () => {
 
   it('does not change when slot fill values differ (hash is over the unfilled file)', async () => {
     const pinnedA = await pinWorkflow(portraitPath, { seed: 1, positive: 'a', negative: 'b', prefix: 'p1' });
-    const pinnedB = await pinWorkflow(portraitPath, { seed: 999, positive: 'totally different', negative: 'd', prefix: 'p2' });
+    const pinnedB = await pinWorkflow(portraitPath, {
+      seed: 999,
+      positive: 'totally different',
+      negative: 'd',
+      prefix: 'p2',
+    });
     expect(pinnedA.sha256).toBe(pinnedB.sha256);
   });
 
   it('differs between the two workflow files', async () => {
     const portrait = await pinWorkflow(portraitPath, { seed: 1, positive: 'a', negative: 'b', prefix: 'p' });
-    const variant = await pinWorkflow(variantPath, { canonical_image: 'c.png', edit_prompt: 'e', seed: 1, prefix: 'p' });
+    const variant = await pinWorkflow(variantPath, {
+      canonical_image: 'c.png',
+      edit_prompt: 'e',
+      seed: 1,
+      prefix: 'p',
+    });
     expect(portrait.sha256).not.toBe(variant.sha256);
   });
 });
