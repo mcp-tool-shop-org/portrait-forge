@@ -95,6 +95,8 @@ export type BuildVariantQuestions = (desc: EntityDescription, kind: string) => Q
 export type LensVote = 'yes' | 'no' | 'unknown';
 
 export type Lens = {
+  /** Create fresh state for one set of rendered images, including tie breaks. */
+  forAttempt?(): Lens;
   name: string;
   family: 'siglip' | 'ollama';
   ask(imagePath: string, q: Question): Promise<{ answer: LensVote; score?: number }>;

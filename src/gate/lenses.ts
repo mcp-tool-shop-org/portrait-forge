@@ -233,13 +233,41 @@ function parseVote(value: unknown): LensVote {
   return 'unknown';
 }
 
+type EncodeImage = (path: string) => Promise<string>;
+
+// Within one render attempt paths are stable. Share pending work too, but
+// retain at most eight base64 strings of up to 4 MiB each (ASCII).
+function attemptReader(encode: EncodeImage): EncodeImage {
+  const images = new Map<string, Promise<string>>();
+  return (path) => {
+    const hit = images.get(path);
+    if (hit) return hit;
+    if (images.size >= 8) return encode(path);
+
+    const pending = encode(path).then(
+      (data) => {
+        if (data.length > 4 * 1024 * 1024) images.delete(path);
+        return data;
+      },
+      (error) => {
+        images.delete(path);
+        throw error;
+      },
+    );
+    images.set(path, pending);
+    return pending;
+  };
+}
+
 /**
  * `POST /api/chat` with `images: [base64]`, `format: 'json'`, `keep_alive` (5m default),
  * temperature 0, asking a strict yes/no JSON for a question; a same/different
  * JSON for sameness; and a pairwise a/b JSON for the tie-break (module
  * contract, BUILD_SPEC.md Builder B).
  */
-export function createOllamaLens(options: OllamaLensOptions = {}): PairwiseLens {
+export function createOllamaLens(
+  options: OllamaLensOptions = {},
+): PairwiseLens & { forAttempt(): PairwiseLens } {
   const host = options.host ?? process.env.OLLAMA_HOST ?? 'http://localhost:11434';
   const model = options.model ?? process.env.OLLAMA_VISION_MODEL ?? DEFAULT_OLLAMA_MODEL;
   const fetchFn = options.fetchFn ?? fetch;
@@ -249,7 +277,7 @@ export function createOllamaLens(options: OllamaLensOptions = {}): PairwiseLens 
     options.keepAlive ??
     (envKeepAlive === undefined ? '5m' : /^\d+$/.test(envKeepAlive) ? Number(envKeepAlive) : envKeepAlive);
 
-  async function toBase64(imagePath: string): Promise<string> {
+  async function encode(imagePath: string): Promise<string> {
     const buf = await readImage(imagePath);
     return buf.toString('base64');
   }
@@ -296,7 +324,7 @@ export function createOllamaLens(options: OllamaLensOptions = {}): PairwiseLens 
     }
   }
 
-  return {
+  const requests = (toBase64: EncodeImage): PairwiseLens => ({
     name: 'ollama',
     family: 'ollama',
     async ask(imagePath, question) {
@@ -347,5 +375,7 @@ export function createOllamaLens(options: OllamaLensOptions = {}): PairwiseLens 
       const winner = parsed.winner === 'b' ? 'b' : 'a';
       return { winner, raw: parsed };
     },
-  };
+  });
+
+  return { ...requests(encode), forAttempt: () => requests(attemptReader(encode)) };
 }

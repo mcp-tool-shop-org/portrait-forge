@@ -19,8 +19,9 @@
 // injected `ComposedDeps` interface, so tests call `main(argv, overrides)`
 // with fakes and never touch `composeRealDeps` at all.
 
+import { createReadStream } from 'node:fs';
 import { readFile, mkdir } from 'node:fs/promises';
-import { join, dirname, resolve } from 'node:path';
+import { basename, join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   ensurePortrait,
@@ -308,9 +309,11 @@ export async function composeRealDeps(): Promise<ComposedDeps> {
     );
     for (const candidate of paths) {
       try {
-        return createHash('sha256')
-          .update(await readFile(candidate))
-          .digest('hex');
+        const hash = createHash('sha256');
+        for await (const chunk of createReadStream(candidate, { highWaterMark: 64 * 1024 })) {
+          hash.update(chunk);
+        }
+        return hash.digest('hex');
       } catch {
         /* try the next location */
       }
@@ -333,8 +336,7 @@ export async function composeRealDeps(): Promise<ComposedDeps> {
     const template = await loadWorkflow(workflowPath);
     const sha256 = workflowSha256(template);
     const constants = pinnedConstants();
-    const isVariant = /variant/i.test(workflowPath);
-    const loraSha = await loraSha256(constants.portrait.lora);
+    const isVariant = /variant/i.test(basename(workflowPath));
     const siglip = createSiglipLens();
     const ollama = createOllamaLens();
     const realLenses: RealLens[] = [siglip, ollama];
@@ -353,8 +355,14 @@ export async function composeRealDeps(): Promise<ComposedDeps> {
         }
       : {
           models: [constants.portrait.baseModel],
+          // One exact digest per portrait pin, shared by the cast. A new pin must
+          // recheck the bytes even if the file name, size and timestamps match.
           loras: [
-            { name: constants.portrait.lora, sha256: loraSha, strength: constants.portrait.styleStrength },
+            {
+              name: constants.portrait.lora,
+              sha256: await loraSha256(constants.portrait.lora),
+              strength: constants.portrait.styleStrength,
+            },
           ],
           sampler: constants.portrait.sampler,
           scheduler: constants.portrait.scheduler,
@@ -657,6 +665,7 @@ async function cmdCast(args: string[], composed: ComposedDeps): Promise<number> 
   const registryRoot = flag(args, '--registry') ?? composed.registryRootDefault;
 
   const backend = await composed.makeBackend(backendName, {});
+  if (entities.length === 0) return 0;
   const { deps, lenses } = await composed.buildEnsureDeps(
     join(composed.workflowDir, 'qwen-sfhd.portrait.json'),
   );

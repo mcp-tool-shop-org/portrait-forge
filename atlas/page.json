@@ -8,7 +8,7 @@
   ],
   "breaks": [
     {
-      "doors": 2,
+      "doors": 1,
       "importedBy": [
         "scripts"
       ],
@@ -22,77 +22,61 @@
   ],
   "changes": {
     "fileCounts": {
-      "added": 5,
+      "added": 2,
       "assigned": 0,
-      "changed": 35,
+      "changed": 4,
       "moved": 0,
-      "parts": 6,
-      "removed": 0,
+      "parts": 2,
+      "removed": 1,
       "unassigned": 0
     },
     "items": [
       {
         "kind": "door",
-        "sentence": "CI's pull request trigger no longer names `.github/workflows/**`, `package-lock.json`, `package.json`, `references/**`, `src/**`, `test/**`, `tsconfig.json`, `vitest.config.ts` and `workflows/**`.",
+        "sentence": "portrait-forge no longer runs src/cli.ts.",
         "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI's push trigger now also names `.githooks/**`, `.prettierrc.json` and `scripts/**`.",
-        "subjects": [
-          ".github/workflows/ci.yml"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "CI now also runs test/bridge/roster.mjs.",
-        "subjects": [
-          ".github/workflows/ci.yml",
-          "test/bridge/roster.mjs"
-        ]
-      },
-      {
-        "kind": "door",
-        "sentence": "And 1 more change to a door.",
-        "subjects": []
-      },
-      {
-        "kind": "landing",
-        "sentence": "scripts/from-contracts.mjs is now read by test/bridge/roster.mjs.",
-        "subjects": [
-          "scripts/from-contracts.mjs",
-          "test/bridge/roster.mjs"
-        ]
-      },
-      {
-        "kind": "part",
-        "sentence": ".githooks is a new part, drawn from `.githooks/**`.",
-        "subjects": [
-          ".githooks"
+          "package.json",
+          "src/cli.ts"
         ]
       },
       {
         "kind": "counts",
-        "sentence": "5 files added and 35 changed content, across 6 parts.",
+        "sentence": "2 files added, 1 removed and 4 changed content, across 2 parts.",
         "subjects": []
       }
     ],
     "since": {
-      "commit": "6a925755946a43619b8b069241d0a15fbfef04a8",
-      "generatedAt": "2026-12-08T22:09:37.475Z"
+      "commit": "0e88b8da0127df6ffb6e8cb2f0a3e39b9696c11c",
+      "generatedAt": "2027-01-01T03:40:25.816Z"
     },
     "unchanged": false
   },
-  "changesTogether": [],
-  "changesTogetherNote": [
-    "Window: 180 days; a pair counts from 3 shared commits, since the window holds fewer than 30 qualifying commits."
+  "changesTogether": [
+    {
+      "a": "src/gate/accept.ts",
+      "b": "src/gate/lenses.ts",
+      "either": 7,
+      "partLabels": [
+        "src",
+        "src"
+      ],
+      "parts": [
+        "src",
+        "src"
+      ],
+      "relation": "inside",
+      "shared": 4
+    }
   ],
-  "changesTogetherWithTests": 0,
-  "commit": "0e88b8da0127df6ffb6e8cb2f0a3e39b9696c11c",
+  "changesTogetherNote": [
+    "1 file changed together with its own test, as expected.",
+    "Confidence is low: fewer than 25 source files reach 10 revisions in the window.",
+    "Window: 180 days; a pair counts from 3 shared commits, since 0 source files reach 10 revisions; the floor rises to 10 when 25 do."
+  ],
+  "changesTogetherWithTests": 1,
+  "commit": "8b88cc14f0af38d83c1ad5a70c277d0f5e8fcb4d",
   "defaultBranch": "main",
-  "derived": "9 parts, mostly TypeScript (31 files), JavaScript (7), Python (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 3 parts. portrait-forge is a command of a private package (nothing ships it).",
+  "derived": "9 parts, mostly TypeScript (32 files), JavaScript (7), Python (1) and shell (1). Work enters through 4 doors; the busiest is CI, which reaches 3 parts. portrait-forge is a command of a private package (nothing ships it).",
   "doors": [
     {
       "builds": [
@@ -117,12 +101,12 @@
         {
           "boundary": "src",
           "depth": 0,
-          "files": 14
+          "files": 13
         },
         {
           "boundary": "test",
           "depth": 0,
-          "files": 17
+          "files": 19
         }
       ],
       "runs": [
@@ -139,7 +123,7 @@
         "test/registry/"
       ],
       "runsCount": 11,
-      "runsMore": 12,
+      "runsMore": 14,
       "sends": [],
       "stages": [],
       "triggers": [
@@ -204,21 +188,14 @@
       "name": "portrait-forge",
       "privatePackage": true,
       "pushes": false,
-      "reach": [
-        {
-          "boundary": "src",
-          "depth": 0,
-          "files": 13
-        }
-      ],
-      "runs": [
-        "src/cli.ts"
-      ],
-      "runsCount": 1,
+      "reach": [],
+      "runs": [],
+      "runsCount": 0,
       "runsMore": 0,
       "sends": [],
       "stages": [],
       "triggers": [],
+      "unplaced": "dist/cli.js",
       "unshipped": true
     }
   ],
@@ -235,13 +212,14 @@
       ]
     }
   ],
-  "generatedAt": "2027-01-01T03:40:25.816Z",
+  "generatedAt": "2027-01-02T17:50:25.662Z",
   "limits": [
-    "1 write and 1 read use paths built at run time and are not named here.",
-    "20 writes and 18 reads go to a path their caller passes, not to this repository.",
+    "6 imports could not be resolved: `src/index.ts` imports `./cli.js`, which is not in this repository, twice; `test/cli/cache-file.test.ts` imports `../../src/cli.js`, which is not in this repository; `test/cli/cli.test.ts` imports `../../src/cli.js`, which is not in this repository; and 2 more.",
+    "1 write uses a path built at run time and is not named here.",
+    "19 writes and 13 reads go to a path their caller passes, not to this repository.",
     "2 writes go to the directory the command is run in (_smoke/) or a path their caller passes, not to this repository.",
     "2 commands are built at run time and not followed.",
-    "Statistics confidence is low: fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions."
+    "Statistics confidence is low: fewer than 25 source files reach 10 revisions in the window."
   ],
   "mainDoor": ".github/workflows/ci.yml",
   "partLabels": {
@@ -265,17 +243,17 @@
   "startDoor": ".github/workflows/ci.yml",
   "startHere": [
     ".github/workflows/ci.yml",
-    "src/cli.ts",
+    "src/index.ts",
     "src/ensure.ts",
     "src/registry/registry.ts",
     "src/contracts.ts"
   ],
   "summary": null,
   "summaryFrom": null,
-  "testFiles": 26,
+  "testFiles": 28,
   "testedBy": {
     "scripts": 1,
-    "src": 15
+    "src": 17
   },
   "testedCodeParts": 2,
   "unnamedWrites": 1,

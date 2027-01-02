@@ -81,7 +81,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "root",
-      "qualifyingSourceCommits": 1,
+      "qualifyingSourceCommits": 3,
       "rebaseline": null
     },
     {
@@ -97,7 +97,7 @@
       "confidence": "low",
       "highWater": null,
       "name": "scripts",
-      "qualifyingSourceCommits": 5,
+      "qualifyingSourceCommits": 6,
       "rebaseline": null
     },
     {
@@ -105,34 +105,37 @@
         "coChangesOnly": [],
         "collapsed": false,
         "confidence": "low",
-        "importsAndCoChanges": [],
-        "importsOnly": [
-          "scripts",
+        "importsAndCoChanges": [
           "test"
+        ],
+        "importsOnly": [
+          "scripts"
         ]
       },
-      "cohesion": null,
+      "cohesion": 0.40678,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "src",
-      "qualifyingSourceCommits": 12,
+      "qualifyingSourceCommits": 13,
       "rebaseline": null
     },
     {
       "breakage": {
-        "coChangesOnly": [],
+        "coChangesOnly": [
+          "src"
+        ],
         "collapsed": false,
         "confidence": "low",
         "importsAndCoChanges": [],
         "importsOnly": []
       },
-      "cohesion": null,
+      "cohesion": 0,
       "cohesionDropped": false,
       "confidence": "low",
       "highWater": null,
       "name": "test",
-      "qualifyingSourceCommits": 10,
+      "qualifyingSourceCommits": 13,
       "rebaseline": null
     },
     {
@@ -221,8 +224,8 @@
         "path": "SECURITY.md"
       },
       {
-        "commits": 2,
-        "lines": 115,
+        "commits": 3,
+        "lines": 148,
         "path": "atlas/README.md"
       },
       {
@@ -231,18 +234,18 @@
         "path": "atlas/boundaries.yaml"
       },
       {
-        "commits": 2,
-        "lines": 377,
+        "commits": 3,
+        "lines": 488,
         "path": "atlas/page.json"
       },
       {
-        "commits": 2,
-        "lines": 605,
+        "commits": 3,
+        "lines": 842,
         "path": "atlas/statistics.json"
       },
       {
-        "commits": 2,
-        "lines": 3045,
+        "commits": 3,
+        "lines": 3702,
         "path": "atlas/structure.json"
       },
       {
@@ -584,11 +587,11 @@
   },
   "confidence": {
     "level": "low",
-    "reason": "fewer than 30 qualifying commits in the window, and fewer than 25 source files reach 10 revisions"
+    "reason": "fewer than 25 source files reach 10 revisions in the window"
   },
-  "generatedAt": "2027-01-01T03:40:25.816Z",
+  "generatedAt": "2027-01-02T17:50:25.662Z",
   "generatedFrom": {
-    "commit": "0e88b8da0127df6ffb6e8cb2f0a3e39b9696c11c"
+    "commit": "8b88cc14f0af38d83c1ad5a70c277d0f5e8fcb4d"
   },
   "packageImports": {
     "filesWithLeftOutImports": 0,
@@ -598,9 +601,31 @@
     "namesLeftOut": {},
     "namesLeftOutOmitted": 0
   },
-  "pairs": [],
+  "pairs": [
+    {
+      "a": "package-lock.json",
+      "b": "package.json",
+      "either": 7,
+      "shared": 6,
+      "strength": 0.857143
+    },
+    {
+      "a": "src/gate/accept.ts",
+      "b": "src/gate/lenses.ts",
+      "either": 7,
+      "shared": 4,
+      "strength": 0.571429
+    },
+    {
+      "a": "src/gate/lenses.ts",
+      "b": "test/gate/lenses.test.ts",
+      "either": 6,
+      "shared": 5,
+      "strength": 0.833333
+    }
+  ],
   "parameters": {
-    "appliedChangesetLimit": 21.25,
+    "appliedChangesetLimit": 24.25,
     "changeset": 50,
     "changesetFraction": 0.25,
     "cohesionDrop": 0.2,
@@ -608,17 +633,17 @@
     "fallenShared": 3,
     "floor": "fallen",
     "floorHeld": false,
-    "floorTrigger": "both",
-    "headDate": "2026-12-31T22:39:44-05:00",
-    "inScopeFiles": 85,
+    "floorTrigger": "revision-depth",
+    "headDate": "2026-12-31T22:40:45-05:00",
+    "inScopeFiles": 97,
     "pinnedStart": null,
     "priorFloor": "fallen",
-    "qualifyingCommits": 29,
+    "qualifyingCommits": 33,
     "qualifyingMinimum": 30,
     "revisions": 5,
     "shared": 10,
     "sharedFloorUsed": 3,
-    "since": "2026-07-05T03:39:44.000Z",
+    "since": "2026-07-05T03:40:45.000Z",
     "sourceExtensions": [
       ".js",
       ".mjs",
